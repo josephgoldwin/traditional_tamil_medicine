@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>பதிவு - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url('assets/img/register.gif');
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 200px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .registration-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: white;
+        }
+        
+        .registration-header {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .registration-body {
+            padding: 30px;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(44, 120, 115, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step-indicator:before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step.active {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .step.completed {
+            background: var(--gold);
+            color: white;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .weak {
+            background: #ff4757;
+            width: 25%;
+        }
+        
+        .medium {
+            background: #ffa502;
+            width: 50%;
+        }
+        
+        .strong {
+            background: #2ed573;
+            width: 75%;
+        }
+        
+        .very-strong {
+            background: var(--primary-green);
+            width: 100%;
+        }
+        
+        .login-redirect {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            width: 140px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .language-selector option {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .registration-body {
+                padding: 20px;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="about-link" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="herbs.html" id="herbs-link" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="remedies.html" id="remedies-link" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link" data-tamil="தொடர்பு" data-english="Contact" data-hindi="संपर्क">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="register.html" id="register-link" data-tamil="பதிவு" data-english="Register" data-hindi="पंजीकरण">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link" data-tamil="உள்நுழைவு" data-english="Login" data-hindi="लॉगिन">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title" data-tamil="புதிய கணக்கு பதிவு" data-english="New Account Registration" data-hindi="नया खाता पंजीकरण">புதிய கணக்கு பதிவு</h1>
+            <p class="lead mb-4" id="hero-subtitle" data-tamil="நாட்டுமருந்து வைத்திய சேவைகளை முழுமையாக அனுபவிக்க பதிவு செய்யுங்கள்" data-english="Register to fully experience Traditional Tamil Medicine services" data-hindi="पारंपरिक तमिल चिकित्सा सेवाओं का पूरी तरह से अनुभव करने के लिए पंजीकरण करें">நாட்டுமருந்து வைத்திய சேவைகளை முழுமையாக அனுபவிக்க பதிவு செய்யுங்கள்</p>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="registration-card">
+                        <div class="registration-header">
+                            <h3 class="tamil-font mb-0" id="registration-title" data-tamil="புதிய கணக்கு உருவாக்கம்" data-english="New Account Creation" data-hindi="नया खाता निर्माण"><i class="fas fa-user-plus me-2"></i>புதிய கணக்கு உருவாக்கம்</h3>
+                        </div>
+                        <div class="registration-body">
+                            <!-- Step Indicator -->
+                            <div class="step-indicator">
+                                <div class="step active" id="step1">1</div>
+                                <div class="step" id="step2">2</div>
+                                <div class="step" id="step3">3</div>
+                                <div class="step" id="step4">4</div>
+                            </div>
+
+                            <form id="registrationForm">
+                                <!-- Step 1: Personal Information -->
+                                <div class="form-section active" id="section1">
+                                    <h4 class="tamil-font mb-4" data-tamil="தனிப்பட்ட தகவல்கள்" data-english="Personal Information" data-hindi="व्यक्तिगत जानकारी"><i class="fas fa-user me-2"></i>தனிப்பட்ட தகவல்கள்</h4>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label tamil-font" data-tamil="முதல் பெயர் *" data-english="First Name *" data-hindi="पहला नाम *">முதல் பெயர் *</label>
+                                            <input type="text" class="form-control" id="firstName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label tamil-font" data-tamil="கடைசி பெயர் *" data-english="Last Name *" data-hindi="अंतिम नाम *">கடைசி பெயர் *</label>
+                                            <input type="text" class="form-control" id="lastName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="email" class="form-label tamil-font" data-tamil="மின்னஞ்சல் முகவரி *" data-english="Email Address *" data-hindi="ईमेल पता *">மின்னஞ்சல் முகவரி *</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="phone" class="form-label tamil-font" data-tamil="தொலைபேசி எண் *" data-english="Phone Number *" data-hindi="फोन नंबर *">தொலைபேசி எண் *</label>
+                                            <input type="tel" class="form-control" id="phone" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="dob" class="form-label tamil-font" data-tamil="பிறந்த தேதி *" data-english="Date of Birth *" data-hindi="जन्म तिथि *">பிறந்த தேதி *</label>
+                                            <input type="date" class="form-control" id="dob" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="gender" class="form-label tamil-font" data-tamil="பாலினம் *" data-english="Gender *" data-hindi="लिंग *">பாலினம் *</label>
+                                            <select class="form-select" id="gender" required>
+                                                <option value="" selected data-tamil="தேர்ந்தெடுக்கவும்" data-english="Select" data-hindi="चुनें">தேர்ந்தெடுக்கவும்</option>
+                                                <option value="male" class="tamil-font" data-tamil="ஆண்" data-english="Male" data-hindi="पुरुष">ஆண்</option>
+                                                <option value="female" class="tamil-font" data-tamil="பெண்" data-english="Female" data-hindi="महिला">பெண்</option>
+                                                <option value="other" class="tamil-font" data-tamil="மற்றவை" data-english="Other" data-hindi="अन्य">மற்றவை</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <div></div>
+                                        <!-- Empty div for spacing -->
+                                        <button type="button" class="btn btn-primary tamil-font" id="next-btn-1" onclick="nextStep(2)" data-tamil="அடுத்தது" data-english="Next" data-hindi="अगला">
+                                            அடுத்தது <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Account Details -->
+                                <div class="form-section" id="section2">
+                                    <h4 class="tamil-font mb-4" data-tamil="கணக்கு விவரங்கள்" data-english="Account Details" data-hindi="खाता विवरण"><i class="fas fa-lock me-2"></i>கணக்கு விவரங்கள்</h4>
+
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label for="username" class="form-label tamil-font" data-tamil="பயனர் பெயர் *" data-english="Username *" data-hindi="उपयोगकर्ता नाम *">பயனர் பெயர் *</label>
+                                            <input type="text" class="form-control" id="username" required>
+                                            <div class="form-text tamil-font" data-tamil="உங்கள் பயனர் பெயர் தனித்துவமாக இருக்க வேண்டும்" data-english="Your username must be unique" data-hindi="आपका उपयोगकर्ता नाम अद्वितीय होना चाहिए">உங்கள் பயனர் பெயர் தனித்துவமாக இருக்க வேண்டும்</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="password" class="form-label tamil-font" data-tamil="கடவுச்சொல் *" data-english="Password *" data-hindi="पासवर्ड *">கடவுச்சொல் *</label>
+                                            <input type="password" class="form-control" id="password" required>
+                                            <div class="password-strength">
+                                                <div class="password-strength-bar" id="passwordStrength"></div>
+                                            </div>
+                                            <div class="form-text tamil-font" data-tamil="குறைந்தது 8 எழுத்துகள், 1 பெரிய எழுத்து, 1 எண் மற்றும் 1 சிறப்பு எழுத்து" data-english="Minimum 8 characters, 1 uppercase, 1 number and 1 special character" data-hindi="न्यूनतम 8 वर्ण, 1 अपरकेस, 1 नंबर और 1 विशेष वर्ण">குறைந்தது 8 எழுத்துகள், 1 பெரிய எழுத்து, 1 எண் மற்றும் 1 சிறப்பு எழுத்து</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="confirmPassword" class="form-label tamil-font" data-tamil="கடவுச்சொல்லை உறுதிப்படுத்துக *" data-english="Confirm Password *" data-hindi="पासवर्ड की पुष्टि करें *">கடவுச்சொல்லை உறுதிப்படுத்துக *</label>
+                                            <input type="password" class="form-control" id="confirmPassword" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="securityQuestion" class="form-label tamil-font" data-tamil="பாதுகாப்பு கேள்வி *" data-english="Security Question *" data-hindi="सुरक्षा प्रश्न *">பாதுகாப்பு கேள்வி *</label>
+                                            <select class="form-select" id="securityQuestion" required>
+                                                <option value="" selected data-tamil="தேர்ந்தெடுக்கவும்" data-english="Select" data-hindi="चुनें">தேர்ந்தெடுக்கவும்</option>
+                                                <option value="pet" class="tamil-font" data-tamil="உங்கள் முதல் செல்லப்பிராணியின் பெயர் என்ன?" data-english="What is your first pet's name?" data-hindi="आपके पहले पालतू जानवर का नाम क्या है?">உங்கள் முதல் செல்லப்பிராணியின் பெயர் என்ன?</option>
+                                                <option value="school" class="tamil-font" data-tamil="உங்கள் முதல் பள்ளியின் பெயர் என்ன?" data-english="What is your first school's name?" data-hindi="आपके पहले स्कूल का नाम क्या है?">உங்கள் முதல் பள்ளியின் பெயர் என்ன?</option>
+                                                <option value="city" class="tamil-font" data-tamil="நீங்கள் பிறந்த நகரம் எது?" data-english="What city were you born in?" data-hindi="आप किस शहर में पैदा हुए थे?">நீங்கள் பிறந்த நகரம் எது?</option>
+                                                <option value="mother" class="tamil-font" data-tamil="உங்கள் தாய婚前 பெயர் என்ன?" data-english="What is your mother's maiden name?" data-hindi="आपकी माँ का सहूलियत नाम क्या है?">உங்கள் தாய婚前 பெயர் என்ன?</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="securityAnswer" class="form-label tamil-font" data-tamil="பாதுகாப்பு பதில் *" data-english="Security Answer *" data-hindi="सुरक्षा उत्तर *">பாதுகாப்பு பதில் *</label>
+                                            <input type="text" class="form-control" id="securityAnswer" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary tamil-font" id="prev-btn-2" onclick="prevStep(1)" data-tamil="முந்தையது" data-english="Previous" data-hindi="पिछला">
+                                            <i class="fas fa-arrow-left me-2"></i> முந்தையது
+                                        </button>
+                                        <button type="button" class="btn btn-primary tamil-font" id="next-btn-2" onclick="nextStep(3)" data-tamil="அடுத்தது" data-english="Next" data-hindi="अगला">
+                                            அடுத்தது <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Health Information -->
+                                <div class="form-section" id="section3">
+                                    <h4 class="tamil-font mb-4" data-tamil="ஆரோக்கிய தகவல்கள்" data-english="Health Information" data-hindi="स्वास्थ्य जानकारी"><i class="fas fa-heartbeat me-2"></i>ஆரோக்கிய தகவல்கள்</h4>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="height" class="form-label tamil-font" data-tamil="உயரம் (செ.மீ)" data-english="Height (cm)" data-hindi="ऊंचाई (सेमी)">உயரம் (செ.மீ)</label>
+                                            <input type="number" class="form-control" id="height" min="100" max="250">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="weight" class="form-label tamil-font" data-tamil="எடை (கி.கி)" data-english="Weight (kg)" data-hindi="वजन (किलो)">எடை (கி.கி)</label>
+                                            <input type="number" class="form-control" id="weight" min="30" max="200">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label tamil-font" data-tamil="ஏதேனும் நாள்பட்ட நோய்கள் உள்ளனவா?" data-english="Do you have any chronic diseases?" data-hindi="क्या आपको कोई पुरानी बीमारी है?">ஏதேனும் நாள்பட்ட நோய்கள் உள்ளனவா?</label>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="diabetes">
+                                                        <label class="form-check-label tamil-font" for="diabetes" data-tamil="சர்க்கரை நோய்" data-english="Diabetes" data-hindi="मधुमेह">சர்க்கரை நோய்</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="bloodPressure">
+                                                        <label class="form-check-label tamil-font" for="bloodPressure" data-tamil="இரத்த அழுத்தம்" data-english="Blood Pressure" data-hindi="रक्तचाप">இரத்த அழுத்தம்</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="asthma">
+                                                        <label class="form-check-label tamil-font" for="asthma" data-tamil="ஆஸ்துமா" data-english="Asthma" data-hindi="दमा">ஆஸ்துமா</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="heartDisease">
+                                                        <label class="form-check-label tamil-font" for="heartDisease" data-tamil="இதய நோய்" data-english="Heart Disease" data-hindi="हृदय रोग">இதய நோய்</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="thyroid">
+                                                        <label class="form-check-label tamil-font" for="thyroid" data-tamil="தைராய்டு" data-english="Thyroid" data-hindi="थायराइड">தைராய்டு</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="arthritis">
+                                                        <label class="form-check-label tamil-font" for="arthritis" data-tamil="மூட்டு வலி" data-english="Arthritis" data-hindi="गठिया">மூட்டு வலி</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="allergies" class="form-label tamil-font" data-tamil="அலர்ஜிகள்" data-english="Allergies" data-hindi="एलर्जी">அலர்ஜிகள்</label>
+                                            <textarea class="form-control" id="allergies" rows="3" placeholder="ஏதேனும் அலர்ஜிகள் இருந்தால் தெரிவிக்கவும்..." data-tamil-placeholder="ஏதேனும் அலர்ஜிகள் இருந்தால் தெரிவிக்கவும்..." data-english-placeholder="If you have any allergies, please mention..."
+                                                data-hindi-placeholder="यदि आपको कोई एलर्जी है, तो कृपया बताएं..."></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="currentMedications" class="form-label tamil-font" data-tamil="தற்போது எடுத்துக்கொள்ளும் மருந்துகள்" data-english="Current Medications" data-hindi="वर्तमान दवाएं">தற்போது எடுத்துக்கொள்ளும் மருந்துகள்</label>
+                                            <textarea class="form-control" id="currentMedications" rows="3" placeholder="தற்போது எடுத்துக்கொள்ளும் மருந்துகள் இருந்தால் தெரிவிக்கவும்..." data-tamil-placeholder="தற்போது எடுத்துக்கொள்ளும் மருந்துகள் இருந்தால் தெரிவிக்கவும்..." data-english-placeholder="If you are currently taking any medications, please mention..."
+                                                data-hindi-placeholder="यदि आप वर्तमान में कोई दवा ले रहे हैं, तो कृपया बताएं..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary tamil-font" id="prev-btn-3" onclick="prevStep(2)" data-tamil="முந்தையது" data-english="Previous" data-hindi="पिछला">
+                                            <i class="fas fa-arrow-left me-2"></i> முந்தையது
+                                        </button>
+                                        <button type="button" class="btn btn-primary tamil-font" id="next-btn-3" onclick="nextStep(4)" data-tamil="அடுத்தது" data-english="Next" data-hindi="अगला">
+                                            அடுத்தது <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4: Review and Submit -->
+                                <div class="form-section" id="section4">
+                                    <h4 class="tamil-font mb-4" data-tamil="மதிப்பாய்வு மற்றும் சமர்ப்பிப்பு" data-english="Review and Submit" data-hindi="समीक्षा और सबमिट करें"><i class="fas fa-check-circle me-2"></i>மதிப்பாய்வு மற்றும் சமர்ப்பிப்பு</h4>
+
+                                    <div class="alert alert-info tamil-font">
+                                        <h5 class="tamil-font" data-tamil="தகவல் மதிப்பாய்வு" data-english="Information Review" data-hindi="जानकारी समीक्षा"><i class="fas fa-info-circle me-2"></i>தகவல் மதிப்பாய்வு</h5>
+                                        <p class="tamil-font mb-0" data-tamil="தயவு செய்து உங்கள் தகவல்களை சரிபார்த்து, பதிவு செய்ய பொத்தானை கிளிக் செய்யவும்." data-english="Please review your information and click the register button." data-hindi="कृपया अपनी जानकारी की समीक्षा करें और रजिस्टर बटन पर क्लिक करें।">தயவு செய்து உங்கள் தகவல்களை சரிபார்த்து, பதிவு செய்ய பொத்தானை கிளிக் செய்யவும்.</p>
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <h6 class="tamil-font" data-tamil="தனிப்பட்ட தகவல்கள்" data-english="Personal Information" data-hindi="व्यक्तिगत जानकारी">தனிப்பட்ட தகவல்கள்</h6>
+                                            <p class="tamil-font mb-1" id="reviewName"></p>
+                                            <p class="tamil-font mb-1" id="reviewEmail"></p>
+                                            <p class="tamil-font mb-1" id="reviewPhone"></p>
+                                            <p class="tamil-font mb-0" id="reviewDob"></p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6 class="tamil-font" data-tamil="ஆரோக்கிய தகவல்கள்" data-english="Health Information" data-hindi="स्वास्थ्य जानकारी">ஆரோக்கிய தகவல்கள்</h6>
+                                            <p class="tamil-font mb-1" id="reviewHeightWeight"></p>
+                                            <p class="tamil-font mb-1" id="reviewConditions"></p>
+                                            <p class="tamil-font mb-0" id="reviewAllergies"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-check mt-4">
+                                        <input class="form-check-input" type="checkbox" id="terms" required>
+                                        <label class="form-check-label tamil-font" for="terms" data-tamil="நான் <a href='#' class='text-decoration-none'>பயன்பாட்டு விதிமுறைகள்</a> மற்றும் <a href='#' class='text-decoration-none'>தனியுரிமைக் கொள்கையை</a> படித்து ஏற்றுக்கொள்கிறேன் *" data-english="I have read and accept the <a href='#' class='text-decoration-none'>Terms of Service</a> and <a href='#' class='text-decoration-none'>Privacy Policy</a> *"
+                                            data-hindi="मैंने <a href='#' class='text-decoration-none'>सेवा की शर्तें</a> और <a href='#' class='text-decoration-none'>गोपनीयता नीति</a> पढ़ ली है और स्वीकार करता हूं *">
+                                            நான் <a href="#" class="text-decoration-none">பயன்பாட்டு விதிமுறைகள்</a> மற்றும் <a href="#" class="text-decoration-none">தனியுரிமைக் கொள்கையை</a> படித்து ஏற்றுக்கொள்கிறேன் *
+                                        </label>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary tamil-font" id="prev-btn-4" onclick="prevStep(3)" data-tamil="முந்தையது" data-english="Previous" data-hindi="पिछला">
+                                            <i class="fas fa-arrow-left me-2"></i> முந்தையது
+                                        </button>
+                                        <button type="submit" class="btn btn-success tamil-font" id="submit-btn" data-tamil="கணக்கை பதிவு செய்க" data-english="Register Account" data-hindi="खाता पंजीकृत करें">
+                                            <i class="fas fa-user-plus me-2"></i> கணக்கை பதிவு செய்க
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="login-redirect">
+                                <p class="tamil-font mb-0" id="login-redirect-text" data-tamil="ஏற்கனவே கணக்கு உள்ளதா? <a href='login.html' class='text-decoration-none fw-bold'>உள்நுழையவும்</a>" data-english="Already have an account? <a href='login.html' class='text-decoration-none fw-bold'>Login</a>"
+                                    data-hindi="पहले से ही एक खाता है? <a href='login.html' class='text-decoration-none fw-bold'>लॉगिन करें</a>">ஏற்கனவே கணக்கு உள்ளதா? <a href="login.html" class="text-decoration-none fw-bold">உள்நுழையவும்</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="benefits-title" data-tamil="பதிவு செய்வதன் நன்மைகள்" data-english="Benefits of Registration" data-hindi="पंजीकरण के लाभ">பதிவு செய்வதன் நன்மைகள்</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5 class="tamil-font" data-tamil="எளிய முன்பதிவு" data-english="Easy Appointment Booking" data-hindi="आसान अपॉइंटमेंट बुकिंग">எளிய முன்பதிவு</h5>
+                        <p class="tamil-font" data-tamil="ஆன்லைனில் எளிதாக சிகிச்சைக்கு முன்பதிவு செய்யலாம்" data-english="Easily book appointments for treatment online" data-hindi="ऑनलाइन आसानी से उपचार के लिए अपॉइंटमेंट बुक करें">ஆன்லைனில் எளிதாக சிகிச்சைக்கு முன்பதிவு செய்யலாம்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h5 class="tamil-font" data-tamil="மருத்துவ ரெக்கார்டு" data-english="Medical Records" data-hindi="चिकित्सा रिकॉर्ड">மருத்துவ ரெக்கார்டு</h5>
+                        <p class="tamil-font" data-tamil="உங்கள் மருத்துவ வரலாறு பாதுகாப்பாக சேமிக்கப்படும்" data-english="Your medical history is stored securely" data-hindi="आपका चिकित्सा इतिहास सुरक्षित रूप से संग्रहीत किया जाता है">உங்கள் மருத்துவ வரலாறு பாதுகாப்பாக சேமிக்கப்படும்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h5 class="tamil-font" data-tamil="நினைவூட்டல்கள்" data-english="Reminders" data-hindi="अनुस्मारक">நினைவூட்டல்கள்</h5>
+                        <p class="tamil-font" data-tamil="மருந்து நேரம் மற்றும் சிகிச்சை நினைவூட்டல்கள்" data-english="Medicine time and treatment reminders" data-hindi="दवा का समय और उपचार अनुस्मारक">மருந்து நேரம் மற்றும் சிகிச்சை நினைவூட்டல்கள்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h5 class="tamil-font" data-tamil="நிபுணர் ஆலோசனை" data-english="Expert Consultation" data-hindi="विशेषज्ञ परामर्श">நிபுணர் ஆலோசனை</h5>
+                        <p class="tamil-font" data-tamil="24/7 ஆன்லைன் வைத்தியர் ஆலோசனை வசதி" data-english="24/7 online doctor consultation facility" data-hindi="24/7 ऑनलाइन डॉक्टर परामर्श सुविधा">24/7 ஆன்லைன் வைத்தியர் ஆலோசனை வசதி</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 77081 45317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="remedies.html" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Switcher
+        const languageSelector = document.getElementById('languageSelector');
+        const translatable = document.querySelectorAll('[data-tamil]');
+
+        languageSelector.addEventListener('change', () => {
+            const lang = languageSelector.value;
+            translatable.forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    if (el.hasAttribute(`data-${lang}-placeholder`)) {
+                        el.setAttribute('placeholder', el.getAttribute(`data-${lang}-placeholder`));
+                    }
+                    el.innerHTML = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update page title
+            if (lang === 'tamil') {
+                document.title = 'பதிவு - நாட்டுமருந்து வைத்தியம்';
+            } else if (lang === 'english') {
+                document.title = 'Register - Traditional Tamil Medicine';
+            } else if (lang === 'hindi') {
+                document.title = 'पंजीकरण - पारंपरिक तमिल चिकित्सा';
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--dark-green)';
+            } else {
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Multi-step form functionality
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (!validateStep(step - 1)) {
+                return;
+            }
+
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show current section
+            document.getElementById(`section${step}`).classList.add('active');
+
+            // Update step indicators
+            updateStepIndicators(step);
+
+            // If this is the final step, update the review
+            if (step === 4) {
+                updateReview();
+            }
+        }
+
+        function prevStep(step) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show previous section
+            document.getElementById(`section${step}`).classList.add('active');
+
+            // Update step indicators
+            updateStepIndicators(step);
+        }
+
+        function updateStepIndicators(currentStep) {
+            // Reset all steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+
+            // Update steps
+            for (let i = 1; i <= 4; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (i < currentStep) {
+                    stepElement.classList.add('completed');
+                } else if (i === currentStep) {
+                    stepElement.classList.add('active');
+                }
+            }
+        }
+
+        function validateStep(step) {
+            // Simple validation for demonstration
+            if (step === 1) {
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+
+                if (!firstName || !lastName || !email || !phone) {
+                    alert('Please fill all required fields.');
+                    return false;
+                }
+            }
+
+            if (step === 2) {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match.');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function updateReview() {
+            // Update review section with form data
+            document.getElementById('reviewName').textContent =
+                `Name: ${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`;
+
+            document.getElementById('reviewEmail').textContent =
+                `Email: ${document.getElementById('email').value}`;
+
+            document.getElementById('reviewPhone').textContent =
+                `Phone: ${document.getElementById('phone').value}`;
+
+            document.getElementById('reviewDob').textContent =
+                `Date of Birth: ${document.getElementById('dob').value}`;
+
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            document.getElementById('reviewHeightWeight').textContent =
+                `Height/Weight: ${height || 'N/A'} cm / ${weight || 'N/A'} kg`;
+
+            // Collect conditions
+            const conditions = [];
+            if (document.getElementById('diabetes').checked) conditions.push('Diabetes');
+            if (document.getElementById('bloodPressure').checked) conditions.push('Blood Pressure');
+            if (document.getElementById('asthma').checked) conditions.push('Asthma');
+            if (document.getElementById('heartDisease').checked) conditions.push('Heart Disease');
+            if (document.getElementById('thyroid').checked) conditions.push('Thyroid');
+            if (document.getElementById('arthritis').checked) conditions.push('Arthritis');
+
+            document.getElementById('reviewConditions').textContent =
+                `Chronic Conditions: ${conditions.length > 0 ? conditions.join(', ') : 'None'}`;
+
+            const allergies = document.getElementById('allergies').value;
+            document.getElementById('reviewAllergies').textContent =
+                `Allergies: ${allergies || 'None'}`;
+        }
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+
+            // Reset classes
+            strengthBar.className = 'password-strength-bar';
+
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+                return;
+            }
+
+            // Calculate strength
+            let strength = 0;
+
+            // Length check
+            if (password.length >= 8) strength += 25;
+
+            // Contains lowercase
+            if (/[a-z]/.test(password)) strength += 25;
+
+            // Contains uppercase
+            if (/[A-Z]/.test(password)) strength += 25;
+
+            // Contains numbers or special characters
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+
+            // Update strength bar
+            strengthBar.style.width = `${strength}%`;
+
+            // Add appropriate class
+            if (strength <= 25) {
+                strengthBar.classList.add('weak');
+            } else if (strength <= 50) {
+                strengthBar.classList.add('medium');
+            } else if (strength <= 75) {
+                strengthBar.classList.add('strong');
+            } else {
+                strengthBar.classList.add('very-strong');
+            }
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!document.getElementById('terms').checked) {
+                alert('Please accept the terms and conditions.');
+                return;
+            }
+
+            // Simulate registration process
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Registering...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert('Your account has been successfully registered! A confirmation link has been sent to your email.');
+
+                // Reset form
+                this.reset();
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('section1').classList.add('active');
+                updateStepIndicators(1);
+
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Redirect to login page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

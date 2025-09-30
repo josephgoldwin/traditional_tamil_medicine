@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>உள்நுழைவு - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Mukta Malar', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tamil-font {
+            font-family: 'Mukta Malar', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url('assets/img/login.gif');
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 200px 0;
+            border: 2px solid var(--primary-green);
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: white;
+        }
+        
+        .login-header {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(44, 120, 115, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .social-login {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .social-btn:hover {
+            background: #f8f9fa;
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .register-redirect {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .login-body {
+                padding: 20px;
+            }
+            .remember-forgot {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .qr-code {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .qr-code img {
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        
+        .language-selector {
+            max-width: 120px;
+            margin-left: 15px;
+        }
+        
+        .language-selector .form-select {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .language-selector .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: var(--light-gold);
+            box-shadow: 0 0 0 0.2rem rgba(255, 235, 179, 0.25);
+        }
+        
+        .language-selector .form-select option {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="herbs.html">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="remedies.html">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">பதிவு</a>
+                    </li>
+                    <a class="nav-link active" href="login.html">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item language-selector">
+                        <select class="form-select" id="languageSelect">
+                            <option value="ta" selected>தமிழ்</option>
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" data-translate="login_title">உங்கள் கணக்கில் உள்நுழையவும்</h1>
+            <p class="lead mb-4" data-translate="login_subtitle">உங்கள் சுகாதார பயணத்தை தொடரவும்</p>
+        </div>
+    </section>
+
+    <!-- Login Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <h3 class="tamil-font mb-0" data-translate="login_heading"><i class="fas fa-sign-in-alt me-2"></i>உள்நுழைவு</h3>
+                        </div>
+                        <div class="login-body">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label tamil-font" data-translate="username_label">பயனர் பெயர் அல்லது மின்னஞ்சல் *</label>
+                                    <input type="text" class="form-control" id="username" placeholder="உங்கள் பயனர் பெயர் அல்லது மின்னஞ்சலை உள்ளிடவும்" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="password" class="form-label tamil-font" data-translate="password_label">கடவுச்சொல் *</label>
+                                    <div class="password-container">
+                                        <input type="password" class="form-control" id="password" placeholder="உங்கள் கடவுச்சொல்லை உள்ளிடவும்" required>
+                                        <button type="button" class="password-toggle" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="remember-forgot">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                                        <label class="form-check-label tamil-font" for="rememberMe" data-translate="remember_me">
+                                            என்னை நினைவில் கொள்ளுங்கள்
+                                        </label>
+                                    </div>
+                                    <a href="register.html" class="text-decoration-none tamil-font" data-translate="forgot_password">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</a>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 tamil-font" data-translate="login_button">
+                                    <i class="fas fa-sign-in-alt me-2"></i>உள்நுழையவும்
+                                </button>
+
+                                <div class="social-login">
+                                    <p class="text-center tamil-font mb-3" data-translate="social_login">அல்லது பின்வரும் மூலம் உள்நுழையவும்</p>
+
+                                    <a href="#" class="social-btn">
+                                        <i class="fab fa-google me-2 text-danger"></i>
+                                        <span class="tamil-font" data-translate="google_login">Google மூலம் உள்நுழையவும்</span>
+                                    </a>
+
+                                    <a href="#" class="social-btn">
+                                        <i class="fab fa-facebook me-2 text-primary"></i>
+                                        <span class="tamil-font" data-translate="facebook_login">Facebook மூலம் உள்நுழையவும்</span>
+                                    </a>
+
+                                    <a href="#" class="social-btn">
+                                        <i class="fab fa-apple me-2"></i>
+                                        <span class="tamil-font" data-translate="apple_login">Apple மூலம் உள்நுழையவும்</span>
+                                    </a>
+                                </div>
+                            </form>
+
+                            <div class="register-redirect">
+                                <p class="tamil-font mb-0" data-translate="no_account">கணக்கு இல்லையா? <a href="register.html" class="text-decoration-none fw-bold" data-translate="register_link">இலவசமாக பதிவு செய்யவும்</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="login-card h-100">
+                        <div class="login-header">
+                            <h3 class="tamil-font mb-0" data-translate="mobile_login"><i class="fas fa-mobile-alt me-2"></i>மொபைல் பயன்பாட்டில் உள்நுழையவும்</h3>
+                        </div>
+                        <div class="login-body">
+                            <div class="qr-code mb-4">
+                                <img src="assets/img/gpay.jpg" alt="QR Code" class="img-fluid">
+                                <p class="tamil-font mt-3" data-translate="qr_instruction">மொபைல் பயன்பாட்டில் உள்நுழைய QR குறியீட்டை ஸ்கேன் செய்யவும்</p>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="#" class="btn btn-outline-primary tamil-font" data-translate="google_play">
+                                    <i class="fab fa-google-play me-2"></i>Google Play இலிருந்து பதிவிறக்குக
+                                </a>
+                                <a href="#" class="btn btn-outline-primary tamil-font" data-translate="app_store">
+                                    <i class="fab fa-app-store me-2"></i>App Store இலிருந்து பதிவிறக்குக
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" data-translate="features_title">உள்நுழைந்த பிறகு பெறும் வசதிகள்</h2>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature1_title">சிகிச்சை முன்பதிவு</h5>
+                        <p class="tamil-font" data-translate="feature1_desc">ஆன்லைனில் எளிதாக வைத்தியரை முன்பதிவு செய்யலாம்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature2_title">மருத்துவ ரெக்கார்டு</h5>
+                        <p class="tamil-font" data-translate="feature2_desc">உங்கள் முழு மருத்துவ வரலாறும் ஒரே இடத்தில்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature3_title">மருந்து நினைவூட்டல்</h5>
+                        <p class="tamil-font" data-translate="feature3_desc">மருந்து நேர நினைவூட்டல்கள் மற்றும் பதிவுகள்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature4_title">நேரடி ஆலோசனை</h5>
+                        <p class="tamil-font" data-translate="feature4_desc">வைத்தியருடன் நேரடி ஆன்லைன் ஆலோசனை</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature5_title">ஆரோக்கிய பதிவுகள்</h5>
+                        <p class="tamil-font" data-translate="feature5_desc">உங்கள் ஆரோக்கிய முன்னேற்றத்தை கண்காணிக்கவும்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature6_title">மூலிகை ஷாப்பிங்</h5>
+                        <p class="tamil-font" data-translate="feature6_desc">உயர்தர மூலிகைகளை ஆன்லைனில் வாங்கவும்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature7_title">தனிப்பட்ட அறிவிப்புகள்</h5>
+                        <p class="tamil-font" data-translate="feature7_desc">உங்களுக்கான தனிப்பட்ட ஆரோக்கிய அறிவிப்புகள்</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="tamil-font" data-translate="feature8_title">குழு ஆதரவு</h5>
+                        <p class="tamil-font" data-translate="feature8_desc">ஆரோக்கிய குழுக்களில் பங்கேற்று ஆதரவு பெறவும்</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title tamil-font" data-translate="security_title">உங்கள் தகவல்களின் பாதுகாப்பு</h2>
+                    <p class="tamil-font" data-translate="security_desc">உங்கள் தனிப்பட்ட மற்றும் மருத்துவ தகவல்களின் பாதுகாப்பு எங்கள் முதல் முன்னுரிமையாகும்.</p>
+
+                    <div class="mt-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-shield-alt text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="tamil-font mb-1" data-translate="security1_title">முழுமையான குறியாக்கம்</h5>
+                                <p class="tamil-font mb-0" data-translate="security1_desc">அனைத்து தகவல்களும் AES-256 குறியாக்கத்துடன் பாதுகாக்கப்படுகின்றன</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-user-shield text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="tamil-font mb-1" data-translate="security2_title">தனியுரிமைக் கொள்கை</h5>
+                                <p class="tamil-font mb-0" data-translate="security2_desc">உங்கள் தகவல்களை மூன்றாம் தரப்பினருடன் பகிர மாட்டோம்</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-lock text-success me-3 fs-4"></i>
+                            <div>
+                                <h5 class="tamil-font mb-1" data-translate="security3_title">பாதுகாப்பான சேவையகங்கள்</h5>
+                                <p class="tamil-font mb-0" data-translate="security3_desc">ISO 27001 Certified சேவையகங்களில் தகவல்கள் சேமிக்கப்படுகின்றன</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <h4 class="tamil-font mb-0" data-translate="help_title"><i class="fas fa-question-circle me-2"></i>உள்நுழைவு உதவி</h4>
+                        </div>
+                        <div class="login-body">
+                            <div class="mb-3">
+                                <h5 class="tamil-font" data-translate="help1_title">பயனர் பெயர் மறந்துவிட்டதா?</h5>
+                                <p class="tamil-font" data-translate="help1_desc">உங்கள் மின்னஞ்சல் முகவரியை பயன்படுத்தி உள்நுழைய முயற்சிக்கவும்.</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <h5 class="tamil-font" data-translate="help2_title">கடவுச்சொல் மறந்துவிட்டதா?</h5>
+                                <p class="tamil-font" data-translate="help2_desc">"கடவுச்சொல்லை மறந்துவிட்டீர்களா?" இணைப்பை கிளிக் செய்து மீட்டமைக்கவும்.</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <h5 class="tamil-font" data-translate="help3_title">கணக்கு பூட்டப்பட்டதா?</h5>
+                                <p class="tamil-font" data-translate="help3_desc">5 தவறான முயற்சிகளுக்கு பிறகு, கணக்கு தற்காலிகமாக பூட்டப்படும்.</p>
+                            </div>
+
+                            <div class="text-center">
+                                <a href="contact.html" class="btn btn-outline-primary tamil-font" data-translate="contact_support">
+                                    <i class="fas fa-headset me-2"></i>ஆதரவை தொடர்பு கொள்ளவும்
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-translate="footer_title">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-translate="footer_desc">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-translate="contact_title">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 7708145317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-translate="quick_links">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-translate="nav_home">முகப்பு</a>
+                        <a href="about.html" data-translate="nav_about">பற்றி</a>
+                        <a href="herbs.html" data-translate="nav_herbs">மூலிகைகள்</a>
+                        <a href="remedies.html" data-translate="nav_remedies">மருத்துவ முறைகள்</a>
+                        <a href="safety.html" data-translate="nav_safety">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-translate="copyright">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language translations
+        const translations = {
+            ta: {
+                // Navbar
+                "nav_home": "முகப்பு",
+                "nav_about": "பற்றி",
+                "nav_herbs": "மூலிகைகள்",
+                "nav_remedies": "மருத்துவ முறைகள்",
+                "nav_safety": "பாதுகாப்பு",
+                "nav_contact": "தொடர்பு",
+                "nav_login": "உள்நுழைவு",
+
+                // Hero section
+                "login_title": "உங்கள் கணக்கில் உள்நுழையவும்",
+                "login_subtitle": "உங்கள் சுகாதார பயணத்தை தொடரவும்",
+
+                // Login form
+                "login_heading": "உள்நுழைவு",
+                "username_label": "பயனர் பெயர் அல்லது மின்னஞ்சல் *",
+                "password_label": "கடவுச்சொல் *",
+                "remember_me": "என்னை நினைவில் கொள்ளுங்கள்",
+                "forgot_password": "கடவுச்சொல்லை மறந்துவிட்டீர்களா?",
+                "login_button": "உள்நுழையவும்",
+                "social_login": "அல்லது பின்வரும் மூலம் உள்நுழையவும்",
+                "google_login": "Google மூலம் உள்நுழையவும்",
+                "facebook_login": "Facebook மூலம் உள்நுழையவும்",
+                "apple_login": "Apple மூலம் உள்நுழையவும்",
+                "no_account": "கணக்கு இல்லையா?",
+                "register_link": "இலவசமாக பதிவு செய்யவும்",
+
+                // Mobile login
+                "mobile_login": "மொபைல் பயன்பாட்டில் உள்நுழையவும்",
+                "qr_instruction": "மொபைல் பயன்பாட்டில் உள்நுழைய QR குறியீட்டை ஸ்கேன் செய்யவும்",
+                "google_play": "Google Play இலிருந்து பதிவிறக்குக",
+                "app_store": "App Store இலிருந்து பதிவிறக்குக",
+
+                // Features
+                "features_title": "உள்நுழைந்த பிறகு பெறும் வசதிகள்",
+                "feature1_title": "சிகிச்சை முன்பதிவு",
+                "feature1_desc": "ஆன்லைனில் எளிதாக வைத்தியரை முன்பதிவு செய்யலாம்",
+                "feature2_title": "மருத்துவ ரெக்கார்டு",
+                "feature2_desc": "உங்கள் முழு மருத்துவ வரலாறும் ஒரே இடத்தில்",
+                "feature3_title": "மருந்து நினைவூட்டல்",
+                "feature3_desc": "மருந்து நேர நினைவூட்டல்கள் மற்றும் பதிவுகள்",
+                "feature4_title": "நேரடி ஆலோசனை",
+                "feature4_desc": "வைத்தியருடன் நேரடி ஆன்லைன் ஆலோசனை",
+                "feature5_title": "ஆரோக்கிய பதிவுகள்",
+                "feature5_desc": "உங்கள் ஆரோக்கிய முன்னேற்றத்தை கண்காணிக்கவும்",
+                "feature6_title": "மூலிகை ஷாப்பிங்",
+                "feature6_desc": "உயர்தர மூலிகைகளை ஆன்லைனில் வாங்கவும்",
+                "feature7_title": "தனிப்பட்ட அறிவிப்புகள்",
+                "feature7_desc": "உங்களுக்கான தனிப்பட்ட ஆரோக்கிய அறிவிப்புகள்",
+                "feature8_title": "குழு ஆதரவு",
+                "feature8_desc": "ஆரோக்கிய குழுக்களில் பங்கேற்று ஆதரவு பெறவும்",
+
+                // Security
+                "security_title": "உங்கள் தகவல்களின் பாதுகாப்பு",
+                "security_desc": "உங்கள் தனிப்பட்ட மற்றும் மருத்துவ தகவல்களின் பாதுகாப்பு எங்கள் முதல் முன்னுரிமையாகும்.",
+                "security1_title": "முழுமையான குறியாக்கம்",
+                "security1_desc": "அனைத்து தகவல்களும் AES-256 குறியாக்கத்துடன் பாதுகாக்கப்படுகின்றன",
+                "security2_title": "தனியுரிமைக் கொள்கை",
+                "security2_desc": "உங்கள் தகவல்களை மூன்றாம் தரப்பினருடன் பகிர மாட்டோம்",
+                "security3_title": "பாதுகாப்பான சேவையகங்கள்",
+                "security3_desc": "ISO 27001 Certified சேவையகங்களில் தகவல்கள் சேமிக்கப்படுகின்றன",
+
+                // Help
+                "help_title": "உள்நுழைவு உதவி",
+                "help1_title": "பயனர் பெயர் மறந்துவிட்டதா?",
+                "help1_desc": "உங்கள் மின்னஞ்சல் முகவரியை பயன்படுத்தி உள்நுழைய முயற்சிக்கவும்.",
+                "help2_title": "கடவுச்சொல் மறந்துவிட்டதா?",
+                "help2_desc": "\"கடவுச்சொல்லை மறந்துவிட்டீர்களா?\" இணைப்பை கிளிக் செய்து மீட்டமைக்கவும்.",
+                "help3_title": "கணக்கு பூட்டப்பட்டதா?",
+                "help3_desc": "5 தவறான முயற்சிகளுக்கு பிறகு, கணக்கு தற்காலிகமாக பூட்டப்படும்.",
+                "contact_support": "ஆதரவை தொடர்பு கொள்ளவும்",
+
+                // Footer
+                "footer_title": "நாட்டுமருந்து வைத்தியம்",
+                "footer_desc": "தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.",
+                "contact_title": "தொடர்பு கொள்ளவும்",
+                "quick_links": "விரைவு இணைப்புகள்",
+                "copyright": "&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+            },
+            en: {
+                // Navbar
+                "nav_home": "Home",
+                "nav_about": "About",
+                "nav_herbs": "Herbs",
+                "nav_remedies": "Remedies",
+                "nav_safety": "Safety",
+                "nav_contact": "Contact",
+                "nav_register": "Register",
+                "nav_login": "Login",
+
+                // Hero section
+                "login_title": "Login to Your Account",
+                "login_subtitle": "Continue your health journey",
+
+                // Login form
+                "login_heading": "Login",
+                "username_label": "Username or Email *",
+                "password_label": "Password *",
+                "remember_me": "Remember me",
+                "forgot_password": "Forgot password?",
+                "login_button": "Login",
+                "social_login": "Or login with",
+                "google_login": "Login with Google",
+                "facebook_login": "Login with Facebook",
+                "apple_login": "Login with Apple",
+                "no_account": "Don't have an account?",
+                "register_link": "Register for free",
+
+                // Mobile login
+                "mobile_login": "Login with Mobile App",
+                "qr_instruction": "Scan QR code to login with mobile app",
+                "google_play": "Download from Google Play",
+                "app_store": "Download from App Store",
+
+                // Features
+                "features_title": "Benefits After Logging In",
+                "feature1_title": "Treatment Booking",
+                "feature1_desc": "Easily book appointments with doctors online",
+                "feature2_title": "Medical Records",
+                "feature2_desc": "Your complete medical history in one place",
+                "feature3_title": "Medicine Reminders",
+                "feature3_desc": "Medicine time reminders and records",
+                "feature4_title": "Live Consultation",
+                "feature4_desc": "Direct online consultation with doctors",
+                "feature5_title": "Health Records",
+                "feature5_desc": "Track your health progress",
+                "feature6_title": "Herb Shopping",
+                "feature6_desc": "Buy high-quality herbs online",
+                "feature7_title": "Personalized Notifications",
+                "feature7_desc": "Personalized health notifications for you",
+                "feature8_title": "Group Support",
+                "feature8_desc": "Join health groups and get support",
+
+                // Security
+                "security_title": "Security of Your Information",
+                "security_desc": "The security of your personal and medical information is our top priority.",
+                "security1_title": "Complete Encryption",
+                "security1_desc": "All information is protected with AES-256 encryption",
+                "security2_title": "Privacy Policy",
+                "security2_desc": "We do not share your information with third parties",
+                "security3_title": "Secure Servers",
+                "security3_desc": "Information stored in ISO 27001 Certified servers",
+
+                // Help
+                "help_title": "Login Help",
+                "help1_title": "Forgot Username?",
+                "help1_desc": "Try logging in with your email address.",
+                "help2_title": "Forgot Password?",
+                "help2_desc": "Click \"Forgot password?\" link to reset.",
+                "help3_title": "Account Locked?",
+                "help3_desc": "After 5 failed attempts, account is temporarily locked.",
+                "contact_support": "Contact Support",
+
+                // Footer
+                "footer_title": "Traditional Medicine Treatment",
+                "footer_desc": "An effort to preserve Tamil traditional medicine. Renewing and sharing knowledge that has continued for centuries.",
+                "contact_title": "Contact Us",
+                "quick_links": "Quick Links",
+                "copyright": "&copy; 2025 Traditional Medicine Treatment. All rights reserved."
+            },
+            hi: {
+                // Navbar
+                "nav_home": "होम",
+                "nav_about": "हमारे बारे में",
+                "nav_herbs": "जड़ी-बूटियाँ",
+                "nav_remedies": "उपचार विधियाँ",
+                "nav_safety": "सुरक्षा",
+                "nav_contact": "संपर्क करें",
+                "nav_register": "पंजीकरण",
+                "nav_login": "लॉगिन",
+
+                // Hero section
+                "login_title": "अपने खाते में लॉगिन करें",
+                "login_subtitle": "अपनी स्वास्थ्य यात्रा जारी रखें",
+
+                // Login form
+                "login_heading": "लॉगिन",
+                "username_label": "उपयोगकर्ता नाम या ईमेल *",
+                "password_label": "पासवर्ड *",
+                "remember_me": "मुझे याद रखें",
+                "forgot_password": "पासवर्ड भूल गए?",
+                "login_button": "लॉगिन करें",
+                "social_login": "या इसके साथ लॉगिन करें",
+                "google_login": "Google के साथ लॉगिन करें",
+                "facebook_login": "Facebook के साथ लॉगिन करें",
+                "apple_login": "Apple के साथ लॉगिन करें",
+                "no_account": "खाता नहीं है?",
+                "register_link": "मुफ्त में पंजीकरण करें",
+
+                // Mobile login
+                "mobile_login": "मोबाइल ऐप से लॉगिन करें",
+                "qr_instruction": "मोबाइल ऐप से लॉगिन करने के लिए QR कोड स्कैन करें",
+                "google_play": "Google Play से डाउनलोड करें",
+                "app_store": "App Store से डाउनलोड करें",
+
+                // Features
+                "features_title": "लॉगिन के बाद मिलने वाले लाभ",
+                "feature1_title": "उपचार बुकिंग",
+                "feature1_desc": "ऑनलाइन आसानी से डॉक्टरों के साथ अपॉइंटमेंट बुक करें",
+                "feature2_title": "चिकित्सा रिकॉर्ड",
+                "feature2_desc": "एक जगह पर आपका पूरा चिकित्सा इतिहास",
+                "feature3_title": "दवा अनुस्मारक",
+                "feature3_desc": "दवा समय अनुस्मारक और रिकॉर्ड",
+                "feature4_title": "लाइव परामर्श",
+                "feature4_desc": "डॉक्टरों के साथ सीधा ऑनलाइन परामर्श",
+                "feature5_title": "स्वास्थ्य रिकॉर्ड",
+                "feature5_desc": "अपनी स्वास्थ्य प्रगति को ट्रैक करें",
+                "feature6_title": "जड़ी-बूटी शॉपिंग",
+                "feature6_desc": "ऑनलाइन उच्च गुणवत्ता वाली जड़ी-बूटियाँ खरीदें",
+                "feature7_title": "व्यक्तिगत सूचनाएं",
+                "feature7_desc": "आपके लिए व्यक्तिगत स्वास्थ्य सूचनाएं",
+                "feature8_title": "समूह समर्थन",
+                "feature8_desc": "स्वास्थ्य समूहों में शामिल हों और समर्थन प्राप्त करें",
+
+                // Security
+                "security_title": "आपकी जानकारी की सुरक्षा",
+                "security_desc": "आपकी व्यक्तिगत और चिकित्सा जानकारी की सुरक्षा हमारी सर्वोच्च प्राथमिकता है।",
+                "security1_title": "पूर्ण एन्क्रिप्शन",
+                "security1_desc": "सभी जानकारी AES-256 एन्क्रिप्शन के साथ सुरक्षित है",
+                "security2_title": "गोपनीयता नीति",
+                "security2_desc": "हम आपकी जानकारी तीसरे पक्ष के साथ साझा नहीं करते हैं",
+                "security3_title": "सुरक्षित सर्वर",
+                "security3_desc": "जानकारी ISO 27001 प्रमाणित सर्वरों में संग्रहीत है",
+
+                // Help
+                "help_title": "लॉगिन सहायता",
+                "help1_title": "उपयोगकर्ता नाम भूल गए?",
+                "help1_desc": "अपने ईमेल पते से लॉगिन करने का प्रयास करें।",
+                "help2_title": "पासवर्ड भूल गए?",
+                "help2_desc": "रीसेट करने के लिए \"पासवर्ड भूल गए?\" लिंक पर क्लिक करें।",
+                "help3_title": "खाता लॉक हो गया?",
+                "help3_desc": "5 विफल प्रयासों के बाद, खाता अस्थायी रूप से लॉक हो जाता है।",
+                "contact_support": "समर्थन से संपर्क करें",
+
+                // Footer
+                "footer_title": "पारंपरिक चिकित्सा उपचार",
+                "footer_desc": "तमिल पारंपरिक चिकित्सा को संरक्षित करने का प्रयास। सदियों से चली आ रही ज्ञान को नवीनीकृत और साझा करना।",
+                "contact_title": "संपर्क करें",
+                "quick_links": "त्वरित लिंक",
+                "copyright": "&copy; 2025 पारंपरिक चिकित्सा उपचार। सर्वाधिकार सुरक्षित।"
+            }
+        };
+
+        // Language change functionality
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            const selectedLanguage = this.value;
+            changeLanguage(selectedLanguage);
+            localStorage.setItem('preferredLanguage', selectedLanguage);
+        });
+
+        function changeLanguage(language) {
+            // Update all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[language] && translations[language][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[language][key];
+                    } else {
+                        element.innerHTML = translations[language][key];
+                    }
+                }
+            });
+
+            // Update navbar links
+            document.querySelectorAll('.nav-link').forEach((link, index) => {
+                const keys = ["nav_home", "nav_about", "nav_herbs", "nav_remedies", "nav_safety", "nav_contact", "nav_register", "nav_login"];
+                if (translations[language] && translations[language][keys[index]]) {
+                    link.textContent = translations[language][keys[index]];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = language;
+        }
+
+        // Check for saved language preference or use browser language
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLanguage = localStorage.getItem('preferredLanguage');
+            const browserLanguage = navigator.language.split('-')[0];
+            const defaultLanguage = savedLanguage || (['ta', 'en', 'hi'].includes(browserLanguage) ? browserLanguage : 'ta');
+
+            document.getElementById('languageSelect').value = defaultLanguage;
+            changeLanguage(defaultLanguage);
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--dark-green)';
+            } else {
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Password toggle functionality
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Simple validation
+            if (!username || !password) {
+                alert('Please enter username and password.');
+                return;
+            }
+
+            // Simulate login process
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Logging in...';
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                // For demo purposes, always succeed
+                const success = true;
+
+                if (success) {
+                    alert('Successfully logged in! Redirecting to your dashboard.');
+
+                    // Store login state if remember me is checked
+                    if (rememberMe) {
+                        localStorage.setItem('rememberMe', 'true');
+                        localStorage.setItem('username', username);
+                    }
+
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    alert('Username or password is incorrect. Please try again.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            }, 2000);
+        });
+
+        // Check if remember me was previously set
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('rememberMe') === 'true') {
+                const savedUsername = localStorage.getItem('username');
+                if (savedUsername) {
+                    document.getElementById('username').value = savedUsername;
+                    document.getElementById('rememberMe').checked = true;
+                }
+            }
+        });
+
+        // Social login handlers
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('span').textContent.split(' ')[0];
+                alert(`${platform} login will be available soon! Currently, please use direct login.`);
+            });
+        });
+
+        // App download buttons
+        document.querySelectorAll('.btn-outline-primary').forEach(btn => {
+            if (btn.textContent.includes('Download') || btn.textContent.includes('பதிவிறக்குக') || btn.textContent.includes('डाउनलोड')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const store = this.querySelector('i').classList.contains('fa-google-play') ? 'Google Play' : 'App Store';
+                    alert(`Download from ${store} will be available soon!`);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

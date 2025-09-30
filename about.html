@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>பற்றி - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url("assets/img/bg_about.jpg");
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .history-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f5f5, #e8f5e9);
+        }
+        
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .history-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--primary-green);
+        }
+        
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .principle-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .principle-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .principle-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .cultural-note {
+            background-color: var(--light-gold);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .safety-alert {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .traditional-practitioner {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: black;
+            border-radius: 5px;
+            padding: 5px 10px;
+            margin-left: 10px;
+        }
+        
+        .language-selector:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: var(--light-gold);
+            box-shadow: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="nav_bar">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html" id="about-link">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="herbs.html" id="herbs-link">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medical_methods.html" id="treatments-link">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" id="register-link">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title">நாட்டுமருந்து வைத்தியம் பற்றி</h1>
+            <p class="lead mb-4" id="hero-subtitle">தமிழர் பாரம்பரிய மருத்துவ முறைகளின் வரலாறு, கோட்பாடுகள் மற்றும் முக்கியத்துவம்</p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title tamil-font" id="intro-title">நாட்டுமருந்து வைத்தியம் என்றால் என்ன?</h2>
+                    <p class="tamil-font" id="intro-text-1">நாட்டுமருந்து வைத்தியம் என்பது தமிழ்நாட்டில் பல நூற்றாண்டுகளாக பின்பற்றப்பட்டு வரும் பாரம்பரிய மருத்துவ முறையாகும். இது இயற்கை மூலிகைகள், வேர்கள், பட்டைகள் மற்றும் இயற்கை பொருட்களைப் பயன்படுத்தி நோய்களை குணப்படுத்துவதை நோக்கமாகக் கொண்டது.</p>
+
+                    <p class="tamil-font" id="intro-text-2">இந்த மருத்துவ முறை தமிழர்களின் வாழ்வியல், பண்பாடு, சூழல் அறிவியல் மற்றும் ஆன்மீக நம்பிக்கைகளுடன் நெருக்கமாக இணைந்துள்ளது. இது உடல், மனம் மற்றும் ஆன்மாவின் சமநிலையை நோக்கமாகக் கொண்ட ஒரு முழுமையான சிகிச்சை முறையாகும்.</p>
+
+                    <div class="cultural-note tamil-font" id="cultural-note">
+                        <i class="fas fa-info-circle me-2"></i> நாட்டுமருந்து வைத்தியம் தமிழர்களின் பண்பாடு மற்றும் வாழ்க்கை முறையின் ஒரு அங்கமாகும். இது தலைமுறை தலைமுறையாக அனுபவம் மூலம் கடத்தப்பட்டு வருகிறது.
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/img/siddha.jpg" alt="Traditional Tamil Medicine" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="history-title">வரலாற்றுப் பின்னணி</h2>
+            <p class="text-center mb-5 tamil-font" id="history-subtitle">நாட்டுமருந்து வைத்தியத்தின் வளர்ச்சி மற்றும் வரலாற்று முக்கியத்துவம்</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 class="tamil-font" id="timeline-title-1">சங்க காலம் (கி.மு. 600 - கி.பி. 300)</h4>
+                    <p class="tamil-font" id="timeline-text-1">சங்க இலக்கியங்களில் மூலிகை மருத்துவம் பற்றிய குறிப்புகள் காணப்படுகின்றன. துளசி, வேம்பு, நெல்லி போன்ற மூலிகைகளின் மருத்துவ குணங்கள் பற்றி விரிவாக விவரிக்கப்பட்டுள்ளன.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 class="tamil-font" id="timeline-title-2">சித்தர் காலம் (கி.பி. 7-10 நூற்றாண்டு)</h4>
+                    <p class="tamil-font" id="timeline-text-2">18 சித்தர்கள் நாட்டுமருந்து வைத்தியத்தை முறைப்படுத்திய காலம். இவர்கள் எழுதிய நூல்களில் மூலிகைகள், உலோகங்கள் மற்றும் இயற்கைப் பொருட்களைப் பயன்படுத்தும் முறைகள் விளக்கப்பட்டுள்ளன.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 class="tamil-font" id="timeline-title-3">ஆங்கிலேயர் காலம் (18-20 நூற்றாண்டு)</h4>
+                    <p class="tamil-font" id="timeline-text-3">ஆங்கிலேய ஆட்சியின் போது நாட்டுமருந்து வைத்தியம் ஒடுக்குமுறைக்கு உள்ளானது. ஆனாலும், கிராமப்புறங்களில் இது தொடர்ந்து பயன்பாட்டில் இருந்து வந்தது.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 class="tamil-font" id="timeline-title-4">தற்காலம் (21 நூற்றாண்டு)</h4>
+                    <p class="tamil-font" id="timeline-text-4">மீண்டும் நாட்டுமருந்து வைத்தியம் மீண்டும் முக்கியத்துவம் பெறுகிறது. அறிவியல் ஆராய்ச்சிகள் பல மூலிகைகளின் மருத்துவ குணங்களை உறுதிப்படுத்தியுள்ளன.</p>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="traditional-practitioner">
+                        <h4 class="tamil-font" id="practitioner-title">வைத்தியர் அறிவுரை</h4>
+                        <p class="tamil-font" id="practitioner-text">"நாட்டுமருந்து வைத்தியம் என்பது நமது முன்னோர்களின் அறிவுக் கருவூலம். இதைப் பாதுகாக்கும் பொறுப்பு நம்முடையது. ஆனால் நவீன மருத்துவத்தின் முன்னேற்றங்களையும் நாம் புறக்கணிக்கக் கூடாது."</p>
+                        <p class="text-end tamil-font" id="practitioner-signature">- பாரம்பரிய வைத்தியர்</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="safety-alert">
+                        <h4 class="tamil-font" id="safety-title"><i class="fas fa-exclamation-triangle me-2"></i>முக்கியமான எச்சரிக்கை</h4>
+                        <p class="tamil-font" id="safety-text">நாட்டு மருந்துகள் பல நன்மைகளைக் கொண்டிருந்தாலும், கடுமையான நோய்களுக்கு நவீன மருத்துவத்தை முன்னுரிமைப்படுத்த வேண்டும். பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் சேர்ப்பு சிகிச்சை முறையே சிறந்தது.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="principles-title">அடிப்படைக் கோட்பாடுகள்</h2>
+            <p class="text-center mb-5 tamil-font" id="principles-subtitle">நாட்டுமருந்து வைத்தியத்தின் முக்கிய கோட்பாடுகள் மற்றும் தத்துவங்கள்</p>
+
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h5 class="tamil-font" id="principle-1-title">உடல் சமநிலை</h5>
+                    <p class="tamil-font" id="principle-1-text">உடலில் உள்ள வாதம், பித்தம், கபம் என்ற மூன்று தோஷங்களின் சமநிலையை பராமரிப்பதே ஆரோக்கியத்தின் அடிப்படை.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h5 class="tamil-font" id="principle-2-title">இயற்கை உறவு</h5>
+                    <p class="tamil-font" id="principle-2-text">மனிதனும் இயற்கையும் ஒன்றோடொன்று இணைந்தவை. இயற்கையோடு இணங்கி வாழ்வதே ஆரோக்கியத்திற்கு வழி.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h5 class="tamil-font" id="principle-3-title">தனிப்பட்ட சிகிச்சை</h5>
+                    <p class="tamil-font" id="principle-3-text">ஒவ்வொரு நபரின் உடல் தன்மை, வாழ்க்கை முறை, சூழல் ஆகியவற்றிற்கு ஏற்ப தனிப்பட்ட சிகிச்சை அளிக்கப்படுகிறது.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h5 class="tamil-font" id="principle-4-title">முழுமையான சிகிச்சை</h5>
+                    <p class="tamil-font" id="principle-4-text">நோய்க்கான அறிகுறிகளை மட்டும் குணப்படுத்துவதில்லை, நோயின் மூல காரணத்தைக் கண்டறிந்து சிகிச்சை அளிக்கப்படுகிறது.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Figures Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="figures-title">முக்கிய நபர்கள்</h2>
+            <p class="text-center mb-5 tamil-font" id="figures-subtitle">நாட்டுமருந்து வைத்தியத்தின் வளர்ச்சிக்கு பங்களித்த முக்கிய நபர்கள்</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card history-card">
+                        <div class="card-body text-center">
+                            <div class="principle-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" id="figure-1-name">அகத்தியர்</h5>
+                            <p class="card-text tamil-font" id="figure-1-desc">தமிழ் மருத்துவ முறையின் தந்தை என்று அழைக்கப்படுபவர். இவர் எழுதிய "அகத்தியர் கிரந்தம்" நாட்டுமருந்து வைத்தியத்தின் அடிப்படை நூல்களில் ஒன்றாகும்.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card history-card">
+                        <div class="card-body text-center">
+                            <div class="principle-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" id="figure-2-name">திருமூலர்</h5>
+                            <p class="card-text tamil-font" id="figure-2-desc">"திருமந்திரம்" எனும் நூலை இயற்றியவர். இந்நூலில் மருத்துவம், யோகம், ஆன்மீகம் பற்றிய விரிவான கருத்துகள் உள்ளன.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card history-card">
+                        <div class="card-body text-center">
+                            <div class="principle-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" id="figure-3-name">போகர்</h5>
+                            <p class="card-text tamil-font" id="figure-3-desc">இவர் எழுதிய "போகர் வைத்தியம்" நாட்டுமருந்து வைத்தியத்தின் முக்கியமான நூல்களில் ஒன்றாகும். இந்நூலில் 500க்கும் மேற்பட்ட மூலிகைகள் பற்றிய விளக்கம் உள்ளது.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Relevance Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title tamil-font" id="relevance-title">தற்கால முக்கியத்துவம்</h2>
+                    <p class="tamil-font" id="relevance-intro">இன்றைய நவீன காலத்தில் நாட்டுமருந்து வைத்தியம் பல காரணங்களால் மீண்டும் முக்கியத்துவம் பெறுகிறது:</p>
+
+                    <ul class="tamil-font" id="relevance-list">
+                        <li>இயற்கை மருத்துவத்தின் மீதான நம்பிக்கை அதிகரித்துள்ளது</li>
+                        <li>நவீன மருந்துகளின் பக்க விளைவுகள் குறித்த அக்கறை</li>
+                        <li>அறிவியல் ஆராய்ச்சிகள் பல மூலிகைகளின் மருத்துவ குணங்களை உறுதிப்படுத்தியுள்ளன</li>
+                        <li>பண்பாட்டு மரபுகளைப் பாதுகாக்கும் விழிப்புணர்வு</li>
+                        <li>நிலையான மருத்துவ முறைகளுக்கான தேவை</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="alert alert-info">
+                        <h5 class="tamil-font" id="integration-title"><i class="fas fa-handshake me-2"></i>பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் இணைப்பு</h5>
+                        <p class="tamil-font mb-0" id="integration-text">பாரம்பரிய மருத்துவம் மற்றும் நவீன மருத்துவம் இரண்டும் ஒன்றுக்கொன்று முரணானவை அல்ல. பல நோய்களுக்கு இரண்டு முறைகளையும் இணைத்து சிகிச்சை அளிப்பது சிறந்த முடிவுகளைத் தரும். எப்போதும் திறந்த மனதுடன் இரண்டு மருத்துவ முறைகளின் நன்மைகளையும்
+                            பயன்படுத்திக் கொள்ளுங்கள்.</p>
+                    </div>
+
+                    <div class="cultural-note tamil-font mt-4" id="who-note">
+                        <i class="fas fa-lightbulb me-2"></i> உலக சுகாதார நிறுவனம் (WHO) பாரம்பரிய மருத்துவ முறைகளை முறையாக அங்கீகரித்து, அவற்றை நவீன சுகாதார சேவைகளுடன் ஒருங்கிணைக்க பரிந்துரைக்கிறது.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 7708145317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="services.html" data-tamil="சேவைகள்" data-english="Services" data-hindi="सेवाएँ">சேவைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const languageSelector = document.getElementById('languageSelector');
+
+            // Function to change language
+            function changeLanguage(language) {
+                // Update all elements with data attributes
+                document.querySelectorAll('[data-tamil]').forEach(element => {
+                    const text = element.getAttribute(`data-${language}`);
+                    if (text) {
+                        element.textContent = text;
+
+                        // Special handling for HTML entities in copyright text
+                        if (text.includes('&copy;')) {
+                            element.innerHTML = text;
+                        }
+                    }
+                });
+
+                // Store language preference
+                localStorage.setItem('preferred-language', language);
+            }
+
+            // Event listener for language selector
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function() {
+                    changeLanguage(this.value);
+                });
+            }
+
+            // Check for saved language preference
+            const savedLanguage = localStorage.getItem('preferred-language');
+            if (savedLanguage) {
+                languageSelector.value = savedLanguage;
+                changeLanguage(savedLanguage);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const languageSelector = document.getElementById('languageSelector');
+
+            // Language data
+            const translations = {
+                'tamil': {
+                    // Navigation
+                    'navbar-brand': 'நாட்டுமருந்து வைத்தியம்',
+                    'home-link': 'முகப்பு',
+                    'about-link': 'பற்றி',
+                    'herbs-link': 'மூலிகைகள்',
+                    'treatments-link': 'மருத்துவ முறைகள்',
+                    'safety-link': 'பாதுகாப்பு',
+                    'contact-link': 'தொடர்பு',
+                    'register-link': 'பதிவு',
+                    'login-link': 'உள்நுழைவு',
+
+                    // Hero section
+                    'hero-title': 'நாட்டுமருந்து வைத்தியம் பற்றி',
+                    'hero-subtitle': 'தமிழர் பாரம்பரிய மருத்துவ முறைகளின் வரலாறு, கோட்பாடுகள் மற்றும் முக்கியத்துவம்',
+
+                    // Introduction
+                    'intro-title': 'நாட்டுமருந்து வைத்தியம் என்றால் என்ன?',
+                    'intro-text-1': 'நாட்டுமருந்து வைத்தியம் என்பது தமிழ்நாட்டில் பல நூற்றாண்டுகளாக பின்பற்றப்பட்டு வரும் பாரம்பரிய மருத்துவ முறையாகும். இது இயற்கை மூலிகைகள், வேர்கள், பட்டைகள் மற்றும் இயற்கை பொருட்களைப் பயன்படுத்தி நோய்களை குணப்படுத்துவதை நோக்கமாகக் கொண்டது.',
+                    'intro-text-2': 'இந்த மருத்துவ முறை தமிழர்களின் வாழ்வியல், பண்பாடு, சூழல் அறிவியல் மற்றும் ஆன்மீக நம்பிக்கைகளுடன் நெருக்கமாக இணைந்துள்ளது. இது உடல், மனம் மற்றும் ஆன்மாவின் சமநிலையை நோக்கமாகக் கொண்ட ஒரு முழுமையான சிகிச்சை முறையாகும்.',
+                    'cultural-note': 'நாட்டுமருந்து வைத்தியம் தமிழர்களின் பண்பாடு மற்றும் வாழ்க்கை முறையின் ஒரு அங்கமாகும். இது தலைமுறை தலைமுறையாக அனுபவம் மூலம் கடத்தப்பட்டு வருகிறது.',
+
+                    // History
+                    'history-title': 'வரலாற்றுப் பின்னணி',
+                    'history-subtitle': 'நாட்டுமருந்து வைத்தியத்தின் வளர்ச்சி மற்றும் வரலாற்று முக்கியத்துவம்',
+                    'timeline-title-1': 'சங்க காலம் (கி.மு. 600 - கி.பி. 300)',
+                    'timeline-text-1': 'சங்க இலக்கியங்களில் மூலிகை மருத்துவம் பற்றிய குறிப்புகள் காணப்படுகின்றன. துளசி, வேம்பு, நெல்லி போன்ற மூலிகைகளின் மருத்துவ குணங்கள் பற்றி விரிவாக விவரிக்கப்பட்டுள்ளன.',
+                    'timeline-title-2': 'சித்தர் காலம் (கி.பி. 7-10 நூற்றாண்டு)',
+                    'timeline-text-2': '18 சித்தர்கள் நாட்டுமருந்து வைத்தியத்தை முறைப்படுத்திய காலம். இவர்கள் எழுதிய நூல்களில் மூலிகைகள், உலோகங்கள் மற்றும் இயற்கைப் பொருட்களைப் பயன்படுத்தும் முறைகள் விளக்கப்பட்டுள்ளன.',
+                    'timeline-title-3': 'ஆங்கிலேயர் காலம் (18-20 நூற்றாண்டு)',
+                    'timeline-text-3': 'ஆங்கிலேய ஆட்சியின் போது நாட்டுமருந்து வைத்தியம் ஒடுக்குமுறைக்கு உள்ளானது. ஆனாலும், கிராமப்புறங்களில் இது தொடர்ந்து பயன்பாட்டில் இருந்து வந்தது.',
+                    'timeline-title-4': 'தற்காலம் (21 நூற்றாண்டு)',
+                    'timeline-text-4': 'மீண்டும் நாட்டுமருந்து வைத்தியம் மீண்டும் முக்கியத்துவம் பெறுகிறது. அறிவியல் ஆராய்ச்சிகள் பல மூலிகைகளின் மருத்துவ குணங்களை உறுதிப்படுத்தியுள்ளன.',
+                    'practitioner-title': 'வைத்தியர் அறிவுரை',
+                    'practitioner-text': '"நாட்டுமருந்து வைத்தியம் என்பது நமது முன்னோர்களின் அறிவுக் கருவூலம். இதைப் பாதுகாக்கும் பொறுப்பு நம்முடையது. ஆனால் நவீன மருத்துவத்தின் முன்னேற்றங்களையும் நாம் புறக்கணிக்கக் கூடாது."',
+                    'practitioner-signature': '- பாரம்பரிய வைத்தியர்',
+                    'safety-title': 'முக்கியமான எச்சரிக்கை',
+                    'safety-text': 'நாட்டு மருந்துகள் பல நன்மைகளைக் கொண்டிருந்தாலும், கடுமையான நோய்களுக்கு நவீன மருத்துவத்தை முன்னுரிமைப்படுத்த வேண்டும். பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் சேர்ப்பு சிகிச்சை முறையே சிறந்தது.',
+
+                    // Principles
+                    'principles-title': 'அடிப்படைக் கோட்பாடுகள்',
+                    'principles-subtitle': 'நாட்டுமருந்து வைத்தியத்தின் முக்கிய கோட்பாடுகள் மற்றும் தத்துவங்கள்',
+                    'principle-1-title': 'உடல் சமநிலை',
+                    'principle-1-text': 'உடலில் உள்ள வாதம், பித்தம், கபம் என்ற மூன்று தோஷங்களின் சமநிலையை பராமரிப்பதே ஆரோக்கியத்தின் அடிப்படை.',
+                    'principle-2-title': 'இயற்கை உறவு',
+                    'principle-2-text': 'மனிதனும் இயற்கையும் ஒன்றோடொன்று இணைந்தவை. இயற்கையோடு இணங்கி வாழ்வதே ஆரோக்கியத்திற்கு வழி.',
+                    'principle-3-title': 'தனிப்பட்ட சிகிச்சை',
+                    'principle-3-text': 'ஒவ்வொரு நபரின் உடல் தன்மை, வாழ்க்கை முறை, சூழல் ஆகியவற்றிற்கு ஏற்ப தனிப்பட்ட சிகிச்சை அளிக்கப்படுகிறது.',
+                    'principle-4-title': 'முழுமையான சிகிச்சை',
+                    'principle-4-text': 'நோய்க்கான அறிகுறிகளை மட்டும் குணப்படுத்துவதில்லை, நோயின் மூல காரணத்தைக் கண்டறிந்து சிகிச்சை அளிக்கப்படுகிறது.',
+
+                    // Key Figures
+                    'figures-title': 'முக்கிய நபர்கள்',
+                    'figures-subtitle': 'நாட்டுமருந்து வைத்தியத்தின் வளர்ச்சிக்கு பங்களித்த முக்கிய நபர்கள்',
+                    'figure-1-name': 'அகத்தியர்',
+                    'figure-1-desc': 'தமிழ் மருத்துவ முறையின் தந்தை என்று அழைக்கப்படுபவர். இவர் எழுதிய "அகத்தியர் கிரந்தம்" நாட்டுமருந்து வைத்தியத்தின் அடிப்படை நூல்களில் ஒன்றாகும்.',
+                    'figure-2-name': 'திருமூலர்',
+                    'figure-2-desc': '"திருமந்திரம்" எனும் நூலை இயற்றியவர். இந்நூலில் மருத்துவம், யோகம், ஆன்மீகம் பற்றிய விரிவான கருத்துகள் உள்ளன.',
+                    'figure-3-name': 'போகர்',
+                    'figure-3-desc': 'இவர் எழுதிய "போகர் வைத்தியம்" நாட்டுமருந்து வைத்தியத்தின் முக்கியமான நூல்களில் ஒன்றாகும். இந்நூலில் 500க்கும் மேற்பட்ட மூலிகைகள் பற்றிய விளக்கம் உள்ளது.',
+
+                    // Modern Relevance
+                    'relevance-title': 'தற்கால முக்கியத்துவம்',
+                    'relevance-intro': 'இன்றைய நவீன காலத்தில் நாட்டுமருந்து வைத்தியம் பல காரணங்களால் மீண்டும் முக்கியத்துவம் பெறுகிறது:',
+                    'relevance-list': '<li>இயற்கை மருத்துவத்தின் மீதான நம்பிக்கை அதிகரித்துள்ளது</li><li>நவீன மருந்துகளின் பக்க விளைவுகள் குறித்த அக்கறை</li><li>அறிவியல் ஆராய்ச்சிகள் பல மூலிகைகளின் மருத்துவ குணங்களை உறுதிப்படுத்தியுள்ளன</li><li>பண்பாட்டு மரபுகளைப் பாதுகாக்கும் விழிப்புணர்வு</li><li>நிலையான மருத்துவ முறைகளுக்கான தேவை</li>',
+                    'integration-title': 'பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் இணைப்பு',
+                    'integration-text': 'பாரம்பரிய மருத்துவம் மற்றும் நவீன மருத்துவம் இரண்டும் ஒன்றுக்கொன்று முரணானவை அல்ல. பல நோய்களுக்கு இரண்டு முறைகளையும் இணைத்து சிகிச்சை அளிப்பது சிறந்த முடிவுகளைத் தரும். எப்போதும் திறந்த மனதுடன் இரண்டு மருத்துவ முறைகளின் நன்மைகளையும் பயன்படுத்திக் கொள்ளுங்கள்.',
+                    'who-note': 'உலக சுகாதார நிறுவனம் (WHO) பாரம்பரிய மருத்துவ முறைகளை முறையாக அங்கீகரித்து, அவற்றை நவீன சுகாதார சேவைகளுடன் ஒருங்கிணைக்க பரிந்துரைக்கிறது.',
+
+                    // Footer
+                    'footer-brand': 'நாட்டுமருந்து வைத்தியம்',
+                    'footer-desc': 'தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.',
+                    'footer-contact': 'தொடர்பு கொள்ளவும்',
+                    'footer-links-title': 'விரைவு இணைப்புகள்',
+                    'footer-home': 'முகப்பு',
+                    'footer-about': 'பற்றி',
+                    'footer-herbs': 'மூலிகைகள்',
+                    'footer-treatments': 'மருத்துவ முறைகள்',
+                    'footer-safety': 'பாதுகாப்பு',
+                    'footer-copyright': '&copy; 2023 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.'
+                },
+                'english': {
+                    // Navigation
+                    'navbar-brand': 'Traditional Tamil Medicine',
+                    'home-link': 'Home',
+                    'about-link': 'About',
+                    'herbs-link': 'Herbs',
+                    'treatments-link': 'Treatments',
+                    'safety-link': 'Safety',
+                    'contact-link': 'Contact',
+                    'register-link': 'Register',
+                    'login-link': 'Login',
+
+                    // Hero section
+                    'hero-title': 'About Traditional Tamil Medicine',
+                    'hero-subtitle': 'History, principles and significance of traditional Tamil medical practices',
+
+                    // Introduction
+                    'intro-title': 'What is Traditional Tamil Medicine?',
+                    'intro-text-1': 'Traditional Tamil Medicine is a centuries-old healing system practiced in Tamil Nadu. It uses natural herbs, roots, barks and natural substances to cure diseases.',
+                    'intro-text-2': 'This medical system is closely integrated with Tamil lifestyle, culture, environmental science and spiritual beliefs. It is a holistic treatment system aimed at balancing body, mind and soul.',
+                    'cultural-note': 'Traditional Tamil Medicine is an integral part of Tamil culture and lifestyle. It has been passed down through generations through experience.',
+
+                    // History
+                    'history-title': 'Historical Background',
+                    'history-subtitle': 'Development and historical significance of Traditional Tamil Medicine',
+                    'timeline-title-1': 'Sangam Period (600 BC - 300 AD)',
+                    'timeline-text-1': 'References to herbal medicine are found in Sangam literature. Medicinal properties of herbs like Tulsi, Neem and Amla are described in detail.',
+                    'timeline-title-2': 'Siddhar Period (7th-10th Century AD)',
+                    'timeline-text-2': 'Period when 18 Siddhars systematized Traditional Tamil Medicine. Their texts explain methods using herbs, metals and natural substances.',
+                    'timeline-title-3': 'British Period (18th-20th Century)',
+                    'timeline-text-3': 'Traditional Tamil Medicine faced suppression during British rule. However, it continued to be practiced in rural areas.',
+                    'timeline-title-4': 'Modern Era (21st Century)',
+                    'timeline-text-4': 'Traditional Tamil Medicine is regaining importance. Scientific research has confirmed medicinal properties of many herbs.',
+                    'practitioner-title': 'Practitioner Advice',
+                    'practitioner-text': '"Traditional Tamil Medicine is the treasure of knowledge of our ancestors. It is our responsibility to preserve it. But we should not ignore the advances of modern medicine."',
+                    'practitioner-signature': '- Traditional Practitioner',
+                    'safety-title': 'Important Warning',
+                    'safety-text': 'Although traditional medicines have many benefits, modern medicine should be prioritized for serious illnesses. Integrative therapy combining traditional and modern medicine is the best approach.',
+
+                    // Principles
+                    'principles-title': 'Basic Principles',
+                    'principles-subtitle': 'Key principles and philosophies of Traditional Tamil Medicine',
+                    'principle-1-title': 'Body Balance',
+                    'principle-1-text': 'Maintaining balance of the three doshas - Vatham, Pitham, Kapam - is the foundation of health.',
+                    'principle-2-title': 'Natural Connection',
+                    'principle-2-text': 'Humans and nature are interconnected. Living in harmony with nature is the path to health.',
+                    'principle-3-title': 'Personalized Treatment',
+                    'principle-3-text': 'Personalized treatment is provided according to each person\'s body type, lifestyle and environment.',
+                    'principle-4-title': 'Holistic Treatment',
+                    'principle-4-text': 'Not just treating symptoms, but identifying and treating the root cause of disease.',
+
+                    // Key Figures
+                    'figures-title': 'Key Figures',
+                    'figures-subtitle': 'Important personalities who contributed to the development of Traditional Tamil Medicine',
+                    'figure-1-name': 'Agathiyar',
+                    'figure-1-desc': 'Considered the father of Tamil medical system. His "Agathiyar Kirantham" is one of the foundational texts of Traditional Tamil Medicine.',
+                    'figure-2-name': 'Thirumoolar',
+                    'figure-2-desc': 'Author of "Thirumandiram". This text contains extensive ideas on medicine, yoga and spirituality.',
+                    'figure-3-name': 'Bogar',
+                    'figure-3-desc': 'His "Bogar Vaidhyam" is one of the important texts of Traditional Tamil Medicine. It contains explanations of over 500 herbs.',
+
+                    // Modern Relevance
+                    'relevance-title': 'Modern Relevance',
+                    'relevance-intro': 'In today\'s modern era, Traditional Tamil Medicine is regaining importance for several reasons:',
+                    'relevance-list': '<li>Increased trust in natural medicine</li><li>Concerns about side effects of modern drugs</li><li>Scientific research has confirmed medicinal properties of many herbs</li><li>Awareness to preserve cultural traditions</li><li>Need for sustainable medical practices</li>',
+                    'integration-title': 'Integration of Traditional and Modern Medicine',
+                    'integration-text': 'Traditional and modern medicine are not contradictory. For many diseases, integrative therapy combining both approaches gives the best results. Always keep an open mind to utilize the benefits of both medical systems.',
+                    'who-note': 'The World Health Organization (WHO) formally recognizes traditional medical practices and recommends their integration with modern health services.',
+
+                    // Footer
+                    'footer-brand': 'Traditional Tamil Medicine',
+                    'footer-desc': 'An initiative to preserve traditional Tamil medicine. Reviving and sharing knowledge that has continued for centuries.',
+                    'footer-contact': 'Contact Us',
+                    'footer-links-title': 'Quick Links',
+                    'footer-home': 'Home',
+                    'footer-about': 'About',
+                    'footer-herbs': 'Herbs',
+                    'footer-treatments': 'Treatments',
+                    'footer-safety': 'Safety',
+                    'footer-copyright': '&copy; 2023 Traditional Tamil Medicine. All rights reserved.'
+                },
+                'hindi': {
+                    // Navigation
+                    'navbar-brand': 'पारंपरिक तमिल चिकित्सा',
+                    'home-link': 'मुखपृष्ठ',
+                    'about-link': 'के बारे में',
+                    'herbs-link': 'जड़ी बूटियाँ',
+                    'treatments-link': 'उपचार विधियाँ',
+                    'safety-link': 'सुरक्षा',
+                    'contact-link': 'संपर्क करें',
+                    'register-link': 'पंजीकरण',
+                    'login-link': 'लॉगिन',
+
+                    // Hero section
+                    'hero-title': 'पारंपरिक तमिल चिकित्सा के बारे में',
+                    'hero-subtitle': 'पारंपरिक तमिल चिकित्सा पद्धतियों का इतिहास, सिद्धांत और महत्व',
+
+                    // Introduction
+                    'intro-title': 'पारंपरिक तमिल चिकित्सा क्या है?',
+                    'intro-text-1': 'पारंपरिक तमिल चिकित्सा तमिलनाडु में सदियों से प्रचलित एक उपचार प्रणाली है। यह रोगों को ठीक करने के लिए प्राकृतिक जड़ी-बूटियों, जड़ों, छालों और प्राकृतिक पदार्थों का उपयोग करती है।',
+                    'intro-text-2': 'यह चिकित्सा प्रणाली तमिल जीवनशैली, संस्कृति, पर्यावरण विज्ञान और आध्यात्मिक मान्यताओं के साथ घनिष्ठ रूप से जुड़ी हुई है। यह शरीर, मन और आत्मा के संतुलन को लक्षित करने वाली एक समग्र उपचार प्रणाली है।',
+                    'cultural-note': 'पारंपरिक तमिल चिकित्सा तमिल संस्कृति और जीवनशैली का एक अभिन्न अंग है। इसे पीढ़ी-दर-पीढ़ी अनुभव के माध्यम से हस्तांतरित किया गया है।',
+
+                    // History
+                    'history-title': 'ऐतिहासिक पृष्ठभूमि',
+                    'history-subtitle': 'पारंपरिक तमिल चिकित्सा का विकास और ऐतिहासिक महत्व',
+                    'timeline-title-1': 'संगम काल (600 ईसा पूर्व - 300 ईस्वी)',
+                    'timeline-text-1': 'संगम साहित्य में हर्बल चिकित्सा के संदर्भ पाए जाते हैं। तुलसी, नीम और आंवला जैसी जड़ी-बूटियों के औषधीय गुणों का विस्तार से वर्णन किया गया है।',
+                    'timeline-title-2': 'सिद्धार काल (7वीं-10वीं शताब्दी ईस्वी)',
+                    'timeline-text-2': 'वह काल जब 18 सिद्धारों ने पारंपरिक तमिल चिकित्सा को व्यवस्थित किया। उनके ग्रंथों में जड़ी-बूटियों, धातुओं और प्राकृतिक पदार्थों का उपयोग करने वाली विधियों की व्याख्या की गई है।',
+                    'timeline-title-3': 'ब्रिटिश काल (18वीं-20वीं शताब्दी)',
+                    'timeline-text-3': 'ब्रिटिश शासन के दौरान पारंपरिक तमिल चिकित्सा को दमन का सामना करना पड़ा। हालाँकि, यह ग्रामीण क्षेत्रों में प्रचलित बनी रही।',
+                    'timeline-title-4': 'आधुनिक युग (21वीं शताब्दी)',
+                    'timeline-text-4': 'पारंपरिक तमिल चिकित्सा फिर से महत्व प्राप्त कर रही है। वैज्ञानिक शोध ने कई जड़ी-बूटियों के औषधीय गुणों की पुष्टि की है।',
+                    'practitioner-title': 'चिकित्सक की सलाह',
+                    'practitioner-text': '"पारंपरिक तमिल चिकित्सा हमारे पूर्वजों का ज्ञान का खजाना है। इसे संरक्षित करना हमारी जिम्मेदारी है। लेकिन हमें आधुनिक चिकित्सा की प्रगति को नजरअंदाज नहीं करना चाहिए।"',
+                    'practitioner-signature': '- पारंपरिक चिकित्सक',
+                    'safety-title': 'महत्वपूर्ण चेतावनी',
+                    'safety-text': 'हालांकि पारंपरिक दवाओं के कई फायदे हैं, गंभीर बीमारियों के लिए आधुनिक चिकित्सा को प्राथमिकता दी जानी चाहिए। पारंपरिक और आधुनिक चिकित्सा को मिलाने वाली एकीकृत चिकित्सा सबसे अच्छा दृष्टिकोण है।',
+
+                    // Principles
+                    'principles-title': 'मूल सिद्धांत',
+                    'principles-subtitle': 'पारंपरिक तमिल चिकित्सा के प्रमुख सिद्धांत और दर्शन',
+                    'principle-1-title': 'शारीरिक संतुलन',
+                    'principle-1-text': 'तीन दोषों - वात, पित्त, कफ - का संतुलन बनाए रखना स्वास्थ्य की नींव है।',
+                    'principle-2-title': 'प्रकृति से संबंध',
+                    'principle-2-text': 'मनुष्य और प्रकृति आपस में जुड़े हुए हैं। प्रकृति के साथ सामंजस्य में रहना स्वास्थ्य का मार्ग है।',
+                    'principle-3-title': 'व्यक्तिगत उपचार',
+                    'principle-3-text': 'प्रत्येक व्यक्ति के शरीर के प्रकार, जीवनशैली और पर्यावरण के अनुसार व्यक्तिगत उपचार प्रदान किया जाता है।',
+                    'principle-4-title': 'समग्र उपचार',
+                    'principle-4-text': 'न केवल लक्षणों का इलाज, बल्कि बीमारी के मूल कारण की पहचान और उपचार।',
+
+                    // Key Figures
+                    'figures-title': 'प्रमुख व्यक्तित्व',
+                    'figures-subtitle': 'पारंपरिक तमिल चिकित्सा के विकास में योगदान देने वाले महत्वपूर्ण व्यक्ति',
+                    'figure-1-name': 'अगस्त्य',
+                    'figure-1-desc': 'तमिल चिकित्सा प्रणाली के जनक माने जाते हैं। उनकी "अगस्त्य किरणथम" पारंपरिक तमिल चिकित्सा की मूलभूत पुस्तकों में से एक है।',
+                    'figure-2-name': 'तिरुमूलर',
+                    'figure-2-desc': '"तिरुमंदिरम" के लेखक। इस ग्रंथ में चिकित्सा, योग और आध्यात्मिकता पर व्यापक विचार हैं।',
+                    'figure-3-name': 'बोगर',
+                    'figure-3-desc': 'उनकी "बोगर वैद्यम" पारंपरिक तमिल चिकित्सा की महत्वपूर्ण पुस्तकों में से एक है। इसमें 500 से अधिक जड़ी-बूटियों के बारे में स्पष्टीकरण हैं।',
+
+                    // Modern Relevance
+                    'relevance-title': 'आधुनिक प्रासंगिकता',
+                    'relevance-intro': 'आज के आधुनिक युग में, पारंपरिक तमिल चिकित्सा कई कारणों से फिर से महत्व प्राप्त कर रही है:',
+                    'relevance-list': '<li>प्राकृतिक चिकित्सा में विश्वास बढ़ा है</li><li>आधुनिक दवाओं के दुष्प्रभावों की चिंता</li><li>वैज्ञानिक शोध ने कई जड़ी-बूटियों के औषधीय गुणों की पुष्टि की है</li><li>सांस्कृतिक परंपराओं को संरक्षित करने की जागरूकता</li><li>टिकाऊ चिकित्सा पद्धतियों की आवश्यकता</li>',
+                    'integration-title': 'पारंपरिक और आधुनिक चिकित्सा का एकीकरण',
+                    'integration-text': 'पारंपरिक और आधुनिक चिकित्सा परस्पर विरोधी नहीं हैं। कई बीमारियों के लिए, दोनों दृष्टिकोणों को मिलाने वाली एकीकृत चिकित्सा सबसे अच्छे परिणाम देती है। हमेशा दोनों चिकित्सा प्रणालियों के लाभों का उपयोग करने के लिए खुले दिमाग से रहें।',
+                    'who-note': 'विश्व स्वास्थ्य संगठन (WHO) पारंपरिक चिकित्सा पद्धतियों को औपचारिक रूप से मान्यता देता है और आधुनिक स्वास्थ्य सेवाओं के साथ उनके एकीकरण की सिफारिश करता है।',
+
+                    // Footer
+                    'footer-brand': 'पारंपरिक तमिल चिकित्सा',
+                    'footer-desc': 'पारंपरिक तमिल चिकित्सा को संरक्षित करने की एक पहल। सदियों से चली आ रही जानकारी को पुनर्जीवित और साझा करना।',
+                    'footer-contact': 'संपर्क करें',
+                    'footer-links-title': 'त्वरित लिंक',
+                    'footer-home': 'मुखपृष्ठ',
+                    'footer-about': 'के बारे में',
+                    'footer-herbs': 'जड़ी बूटियाँ',
+                    'footer-treatments': 'उपचार विधियाँ',
+                    'footer-safety': 'सुरक्षा',
+                    'footer-copyright': '&copy; 2023 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।'
+                }
+            };
+
+            // Function to change language
+            function changeLanguage(language) {
+                // Update all elements with translations
+                for (const [key, value] of Object.entries(translations[language])) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (key === 'relevance-list') {
+                            element.innerHTML = value;
+                        } else {
+                            element.textContent = value;
+                        }
+                    }
+                }
+
+                // Update page title
+                if (language === 'tamil') {
+                    document.title = 'பற்றி - நாட்டுமருந்து வைத்தியம்';
+                } else if (language === 'english') {
+                    document.title = 'About - Traditional Tamil Medicine';
+                } else if (language === 'hindi') {
+                    document.title = 'के बारे में - पारंपरिक तमिल चिकित्सा';
+                }
+
+                // Store language preference
+                localStorage.setItem('preferred-language', language);
+            }
+
+            // Event listener for language selector
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function() {
+                    changeLanguage(this.value);
+                });
+            }
+
+            // Check for saved language preference
+            const savedLanguage = localStorage.getItem('preferred-language');
+            if (savedLanguage) {
+                languageSelector.value = savedLanguage;
+                changeLanguage(savedLanguage);
+            }
+
+            // Navbar background change on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'var(--dark-green)';
+                } else {
+                    navbar.style.backgroundColor = '';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

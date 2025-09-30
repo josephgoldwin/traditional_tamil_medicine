@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மருத்துவ முறைகள் - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url("assets/img/medical.jpg");
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .treatment-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+        }
+        
+        .treatment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .treatment-card img {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .treatment-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .treatment-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .preparation-method {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .safety-alert {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .treatment-category {
+            background-color: var(--light-gold);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .filter-buttons {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .filter-btn {
+            margin: 5px;
+            border-radius: 20px;
+        }
+        
+        .step-by-step {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step-number {
+            background-color: var(--primary-green);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .treatment-details {
+            display: none;
+        }
+        
+        .treatment-active {
+            display: block;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            width: 140px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .language-selector option {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="about-link" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="herbs.html" id="herbs-link" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medical_methods.html" id="treatments-link" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link" data-tamil="தொடர்பு" data-english="Contact" data-hindi="संपर्क">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" id="register-link" data-tamil="பதிவு" data-english="Register" data-hindi="पंजीकरण">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link" data-tamil="உள்நுழைவு" data-english="Login" data-hindi="लॉगिन">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</h1>
+            <p class="lead mb-4" id="hero-subtitle" data-tamil="பாரம்பரிய தமிழ் மருத்துவத்தில் பயன்படுத்தப்படும் சிகிச்சை முறைகள் மற்றும் வீட்டு மருந்துகள்" data-english="Treatment methods and home remedies used in traditional Tamil medicine" data-hindi="पारंपरिक तमिल चिकित्सा में प्रयुक्त उपचार विधियाँ और घरेलू उपचार">பாரம்பரிய தமிழ் மருத்துவத்தில் பயன்படுத்தப்படும் சிகிச்சை முறைகள் மற்றும் வீட்டு மருந்துகள்</p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title tamil-font" id="intro-title" data-tamil="பாரம்பரிய சிகிச்சை முறைகள்" data-english="Traditional Treatment Methods" data-hindi="पारंपरिक उपचार विधियाँ">பாரம்பரிய சிகிச்சை முறைகள்</h2>
+                    <p class="tamil-font" id="intro-text-1" data-tamil="தமிழ் பாரம்பரிய மருத்துவத்தில் பல்வேறு சிகிச்சை முறைகள் பயன்படுத்தப்படுகின்றன. இந்த முறைகள் இயற்கை மூலிகைகளை அடிப்படையாகக் கொண்டவை மற்றும் நூற்றாண்டுகளான அனுபவத்தின் விளைவாக உருவாக்கப்பட்டவை." data-english="Various treatment methods are used in traditional Tamil medicine. These methods are based on natural herbs and have been developed as a result of centuries of experience."
+                        data-hindi="पारंपरिक तमिल चिकित्सा में विभिन्न उपचार विधियों का उपयोग किया जाता है। ये विधियाँ प्राकृतिक जड़ी-बूटियों पर आधारित हैं और सदियों के अनुभव के परिणामस्वरूप विकसित की गई हैं।">தமிழ் பாரம்பரிய மருத்துவத்தில் பல்வேறு சிகிச்சை முறைகள் பயன்படுத்தப்படுகின்றன. இந்த முறைகள் இயற்கை மூலிகைகளை அடிப்படையாகக் கொண்டவை மற்றும் நூற்றாண்டுகளான அனுபவத்தின் விளைவாக உருவாக்கப்பட்டவை.</p>
+
+                    <p class="tamil-font" id="intro-text-2" data-tamil="ஒவ்வொரு சிகிச்சை முறையும் குறிப்பிட்ட நோய்களுக்கு ஏற்றவாறு வடிவமைக்கப்பட்டுள்ளது. இவை உடலின் இயற்கையான குணப்படுத்தும் சக்தியைத் தூண்டுவதற்காக உருவாக்கப்பட்டவை." data-english="Each treatment method is designed for specific diseases. These are designed to stimulate the body's natural healing power."
+                        data-hindi="प्रत्येक उपचार विधि विशिष्ट रोगों के लिए डिज़ाइन की गई है। ये शरीर की प्राकृतिक उपचार शक्ति को उत्तेजित करने के लिए डिज़ाइन किए गए हैं।">ஒவ்வொரு சிகிச்சை முறையும் குறிப்பிட்ட நோய்களுக்கு ஏற்றவாறு வடிவமைக்கப்பட்டுள்ளது. இவை உடலின் இயற்கையான குணப்படுத்தும் சக்தியைத் தூண்டுவதற்காக உருவாக்கப்பட்டவை.</p>
+
+                    <div class="step-by-step">
+                        <h5 class="tamil-font" id="important-notes-title" data-tamil="முக்கியமான குறிப்புகள்:" data-english="Important Notes:" data-hindi="महत्वपूर्ण नोट्स:"><i class="fas fa-lightbulb me-2"></i>முக்கியமான குறிப்புகள்:</h5>
+                        <ul class="tamil-font mb-0" id="important-notes">
+                            <li data-tamil="சிகிச்சைக்கு முன் முழுமையான நோய் நிலையை புரிந்துகொள்ளவும்" data-english="Understand the complete disease condition before treatment" data-hindi="उपचार से पहले पूरी बीमारी की स्थिति को समझें">சிகிச்சைக்கு முன் முழுமையான நோய் நிலையை புரிந்துகொள்ளவும்</li>
+                            <li data-tamil="மூலிகைகளின் தரம் மற்றும் புதுமையை உறுதி செய்யவும்" data-english="Ensure the quality and freshness of herbs" data-hindi="जड़ी-बूटियों की गुणवत्ता और ताजगी सुनिश्चित करें">மூலிகைகளின் தரம் மற்றும் புதுமையை உறுதி செய்யவும்</li>
+                            <li data-tamil="சரியான அளவு மற்றும் நேரத்தில் மருந்துகளை பயன்படுத்தவும்" data-english="Use medicines in the right quantity and at the right time" data-hindi="सही मात्रा और सही समय पर दवाओं का उपयोग करें">சரியான அளவு மற்றும் நேரத்தில் மருந்துகளை பயன்படுத்தவும்</li>
+                            <li data-tamil="சிகிச்சையின் போது உணவு மற்றும் வாழ்க்கை முறையில் மாற்றங்களை கடைபிடிக்கவும்" data-english="Follow dietary and lifestyle changes during treatment" data-hindi="उपचार के दौरान आहार और जीवनशैली में बदलाव का पालन करें">சிகிச்சையின் போது உணவு மற்றும் வாழ்க்கை முறையில் மாற்றங்களை கடைபிடிக்கவும்</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/img/bg-medical.jpg" alt="Traditional Treatment Methods" class="img-fluid rounded shadow" height="600px" width="600px">
+
+                    <div class="safety-alert mt-4">
+                        <h5 class="tamil-font" id="safety-title" data-tamil="முக்கியமான எச்சரிக்கை" data-english="Important Warning" data-hindi="महत्वपूर्ण चेतावनी"><i class="fas fa-exclamation-triangle me-2"></i>முக்கியமான எச்சரிக்கை</h5>
+                        <p class="tamil-font mb-0" id="safety-text" data-tamil="இந்த சிகிச்சை முறைகள் பாரம்பரிய அறிவை அடிப்படையாகக் கொண்டவை. கடுமையான அல்லது நீடித்த நோய் அறிகுறிகள் இருந்தால், உடனடியாக மருத்துவரை அணுகவும். பாரம்பரிய மருத்துவம் நவீன மருத்துவத்திற்கு மாற்றாக அல்ல, ஆனால் நிரப்பியாக மட்டுமே பயன்படுத்தப்பட வேண்டும்."
+                            data-english="These treatment methods are based on traditional knowledge. If you have severe or persistent disease symptoms, consult a doctor immediately. Traditional medicine should not be used as a substitute for modern medicine, but only as a supplement."
+                            data-hindi="ये उपचार विधियाँ पारंपरिक ज्ञान पर आधारित हैं। यदि आपमें गंभीर या लगातार बीमारी के लक्षण हैं, तो तुरंत डॉक्टर से सलाह लें। पारंपरिक चिकित्सा का उपयोग आधुनिक चिकित्सा के विकल्प के रूप में नहीं, बल्कि केवल पूरक के रूप में किया जाना चाहिए।">இந்த சிகிச்சை முறைகள் பாரம்பரிய அறிவை அடிப்படையாகக் கொண்டவை. கடுமையான அல்லது நீடித்த நோய் அறிகுறிகள் இருந்தால், உடனடியாக மருத்துவரை அணுகவும். பாரம்பரிய மருத்துவம் நவீன மருத்துவத்திற்கு மாற்றாக அல்ல, ஆனால் நிரப்பியாக மட்டுமே பயன்படுத்தப்பட
+                            வேண்டும்.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatment Filter Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="filter-title" data-tamil="சிகிச்சை முறைகளை ஆராயுங்கள்" data-english="Explore Treatment Methods" data-hindi="उपचार विधियों का अन्वेषण करें">சிகிச்சை முறைகளை ஆராயுங்கள்</h2>
+
+            <div class="filter-buttons">
+                <button class="btn btn-outline-success filter-btn active" data-filter="all" id="filter-all">
+                    <i class="fas fa-star-of-life me-2"></i><span data-tamil="அனைத்தும்" data-english="All" data-hindi="सभी">அனைத்தும்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="respiratory" id="filter-respiratory">
+                    <i class="fas fa-lungs me-2"></i><span data-tamil="சுவாசக் கோளாறுகள்" data-english="Respiratory Issues" data-hindi="श्वसन संबंधी समस्याएं">சுவாசக் கோளாறுகள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="digestive" id="filter-digestive">
+                    <i class="fas fa-stomach me-2"></i><span data-tamil="செரிமானக் கோளாறுகள்" data-english="Digestive Issues" data-hindi="पाचन संबंधी समस्याएं">செரிமானக் கோளாறுகள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="skin" id="filter-skin">
+                    <i class="fas fa-hand-holding-heart me-2"></i><span data-tamil="தோல் நோய்கள்" data-english="Skin Diseases" data-hindi="त्वचा रोग">தோல் நோய்கள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="pain" id="filter-pain">
+                    <i class="fas fa-bone me-2"></i><span data-tamil="வலி நிவாரணம்" data-english="Pain Relief" data-hindi="दर्द से राहत">வலி நிவாரணம்</span>
+                </button>
+            </div>
+
+            <div class="row g-4" id="treatments-container">
+                <!-- Treatment 1 -->
+                <div class="col-md-6 col-lg-4" data-category="respiratory">
+                    <div class="card treatment-card">
+                        <img src="assets/img/kasyam.jpg" class="card-img-top" alt="Kashayam">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="சுவாசக் கோளாறுகள்" data-english="Respiratory Issues" data-hindi="श्वसन संबंधी समस्याएं">சுவாசக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="கஷாயம்" data-english="Kashayam" data-hindi="काढ़ा">கஷாயம்</h5>
+                            <p class="card-text tamil-font" data-tamil="மூலிகைகளை கொதிக்க வைத்து தயாரிக்கப்படும் குடிநீர். காய்ச்சல், இருமல், சளி போன்ற சுவாச கோளாறுகளுக்கு பயன்படுத்தப்படுகிறது." data-english="Herbal decoction prepared by boiling herbs. Used for respiratory disorders like fever, cough, cold."
+                                data-hindi="जड़ी-बूटियों को उबालकर तैयार किया गया हर्बल काढ़ा। बुखार, खांसी, जुकाम जैसी श्वसन संबंधी बीमारियों के लिए उपयोग किया जाता है।">மூலிகைகளை கொதிக்க வைத்து தயாரிக்கப்படும் குடிநீர். காய்ச்சல், இருமல், சளி போன்ற சுவாச கோளாறுகளுக்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="kashayam" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment 2 -->
+                <div class="col-md-6 col-lg-4" data-category="skin pain">
+                    <div class="card treatment-card">
+                        <img src="assets/img/thailam.jpg" class="card-img-top" alt="Thailam">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="தோல் நோய்கள் | வலி நிவாரணம்" data-english="Skin Diseases | Pain Relief" data-hindi="त्वचा रोग | दर्द से राहत">தோல் நோய்கள் | வலி நிவாரணம்</span>
+                            <h5 class="card-title tamil-font" data-tamil="தைலம்" data-english="Thailam" data-hindi="तेल">தைலம்</h5>
+                            <p class="card-text tamil-font" data-tamil="மூலிகைகள் சேர்த்து தயாரிக்கப்படும் எண்ணெய். தோல் நோய்கள், மூட்டு வலி, தசை வலி போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது." data-english="Oil prepared with herbs. Used for skin diseases, joint pain, muscle pain, etc."
+                                data-hindi="जड़ी-बूटियों के साथ तैयार तेल। त्वचा रोगों, जोड़ों के दर्द, मांसपेशियों के दर्द आदि के लिए उपयोग किया जाता है।">மூலிகைகள் சேர்த்து தயாரிக்கப்படும் எண்ணெய். தோல் நோய்கள், மூட்டு வலி, தசை வலி போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="thailam" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment 3 -->
+                <div class="col-md-6 col-lg-4" data-category="digestive">
+                    <div class="card treatment-card">
+                        <img src="assets/img/podi.png" class="card-img-top" alt="Choornam">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="செரிமானக் கோளாறுகள்" data-english="Digestive Issues" data-hindi="पाचन संबंधी समस्याएं">செரிமானக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="சூரணம்" data-english="Choornam" data-hindi="चूर्ण">சூரணம்</h5>
+                            <p class="card-text tamil-font" data-tamil="மூலிகைகளை பொடி செய்து தயாரிக்கப்படும் மருந்து. செரிமான பிரச்சனைகள், வாயு, வயிற்றுப் புண் போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது." data-english="Medicine prepared by powdering herbs. Used for digestive problems, gas, stomach ulcers, etc."
+                                data-hindi="जड़ी-बूटियों को पीसकर तैयार की गई दवा। पाचन समस्याओं, गैस, पेट के अल्सर आदि के लिए उपयोग किया जाता है।">மூலிகைகளை பொடி செய்து தயாரிக்கப்படும் மருந்து. செரிமான பிரச்சனைகள், வாயு, வயிற்றுப் புண் போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="choornam" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment 4 -->
+                <div class="col-md-6 col-lg-4" data-category="skin respiratory">
+                    <div class="card treatment-card">
+                        <img src="assets/img/skin.webp" class="card-img-top" alt="Kali">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="தோல் நோய்கள் | சுவாசக் கோளாறுகள்" data-english="Skin Diseases | Respiratory Issues" data-hindi="त्वचा रोग | श्वसन संबंधी समस्याएं">தோல் நோய்கள் | சுவாசக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="களி" data-english="Kali" data-hindi="लेप">களி</h5>
+                            <p class="card-text tamil-font" data-tamil="மூலிகைகளை அரைத்து தயாரிக்கப்படும் பேஸ்ட். தோல் நோய்கள், காயங்கள், வீக்கம் போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது." data-english="Paste prepared by grinding herbs. Used for skin diseases, wounds, inflammation, etc."
+                                data-hindi="जड़ी-बूटियों को पीसकर तैयार किया गया पेस्ट। त्वचा रोगों, घावों, सूजन आदि के लिए उपयोग किया जाता है।">மூலிகைகளை அரைத்து தயாரிக்கப்படும் பேஸ்ட். தோல் நோய்கள், காயங்கள், வீக்கம் போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="kali" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment 5 -->
+                <div class="col-md-6 col-lg-4" data-category="digestive respiratory">
+                    <div class="card treatment-card">
+                        <img src="assets/img/leghiyam.jpg" class="card-img-top" alt="Leghiyam">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="செரிமானக் கோளாறுகள் | சுவாசக் கோளாறுகள்" data-english="Digestive Issues | Respiratory Issues" data-hindi="पाचन संबंधी समस्याएं | श्वसन संबंधी समस्याएं">செரிமானக் கோளாறுகள் | சுவாசக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="லேகியம்" data-english="Leghiyam" data-hindi="लेह्य">லேகியம்</h5>
+                            <p class="card-text tamil-font" data-tamil="மூலிகைகள், தேன், எள் எண்ணெய் போன்றவற்றை சேர்த்து தயாரிக்கப்படும் மருந்து பாகு. நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்." data-english="Medicinal paste prepared with herbs, honey, sesame oil, etc. Boosts immunity."
+                                data-hindi="जड़ी-बूटियों, शहद, तिल के तेल आदि के साथ तैयार औषधीय पेस्ट। प्रतिरक्षा को बढ़ाता है।">மூலிகைகள், தேன், எள் எண்ணெய் போன்றவற்றை சேர்த்து தயாரிக்கப்படும் மருந்து பாகு. நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="leghiyam" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment 6 -->
+                <div class="col-md-6 col-lg-4" data-category="pain">
+                    <div class="card treatment-card">
+                        <img src="assets/img/mooligai_podi.jpg" class="card-img-top" alt="Podi">
+                        <div class="card-body">
+                            <span class="treatment-category" data-tamil="வலி நிவாரணம்" data-english="Pain Relief" data-hindi="दर्द से राहत">வலி நிவாரணம்</span>
+                            <h5 class="card-title tamil-font" data-tamil="மூலிகைப் பொடி" data-english="Herbal Powder" data-hindi="हर्बल पाउडर">மூலிகைப் பொடி</h5>
+                            <p class="card-text tamil-font" data-tamil="வலி நிவாரண மூலிகைகளை பொடி செய்து தயாரிக்கப்படும் மருந்து. தலைவலி, மூட்டு வலி, பல் வலி போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது." data-english="Medicine prepared by powdering pain-relieving herbs. Used for headache, joint pain, toothache, etc."
+                                data-hindi="दर्द निवारक जड़ी-बूटियों को पीसकर तैयार की गई दवा। सिरदर्द, जोड़ों का दर्द, दांत दर्द आदि के लिए उपयोग किया जाता है।">வலி நிவாரண மூலிகைகளை பொடி செய்து தயாரிக்கப்படும் மருந்து. தலைவலி, மூட்டு வலி, பல் வலி போன்றவற்றிற்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-treatment="podi" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatment Details Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="details-title" data-tamil="சிகிச்சை முறைகளின் விரிவான தகவல்கள்" data-english="Detailed Information About Treatment Methods" data-hindi="उपचार विधियों के बारे में विस्तृत जानकारी">சிகிச்சை முறைகளின் விரிவான தகவல்கள்</h2>
+
+            <!-- Kashayam Details -->
+            <div class="treatment-details treatment-active" id="kashayam-details">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <img src="assets/img/muligai_water.jpg" alt="Kashayam" class="img-fluid rounded shadow" height="300px" width="300px">
+                    </div>
+                    <div class="col-lg-8">
+                        <h3 class="tamil-font" data-tamil="கஷாயம் (மூலிகை குடிநீர்)" data-english="Kashayam (Herbal Decoction)" data-hindi="काढ़ा (हर्बल काढ़ा)">கஷாயம் (மூலிகை குடிநீர்)</h3>
+                        <p class="tamil-font" data-tamil="கஷாயம் என்பது மூலிகைகளை நீரில் கொதிக்க வைத்து தயாரிக்கப்படும் ஒரு பாரம்பரிய மருத்துவ முறையாகும். இது சுவாச கோளாறுகள், காய்ச்சல், மற்றும் செரிமான பிரச்சனைகளுக்கு பயன்படுத்தப்படுகிறது." data-english="Kashayam is a traditional medicinal method prepared by boiling herbs in water. It is used for respiratory disorders, fever, and digestive problems."
+                            data-hindi="काढ़ा एक पारंपरिक औषधीय विधि है जो जड़ी-बूटियों को पानी में उबालकर तैयार की जाती है। इसका उपयोग श्वसन संबंधी विकारों, बुखार और पाचन संबंधी समस्याओं के लिए किया जाता है।">கஷாயம் என்பது மூலிகைகளை நீரில் கொதிக்க வைத்து தயாரிக்கப்படும் ஒரு பாரம்பரிய மருத்துவ முறையாகும். இது சுவாச கோளாறுகள், காய்ச்சல், மற்றும் செரிமான பிரச்சனைகளுக்கு பயன்படுத்தப்படுகிறது.</p>
+
+                        <h5 class="tamil-font mt-4" data-tamil="பயன்கள்:" data-english="Benefits:" data-hindi="लाभ:">பயன்கள்:</h5>
+                        <ul class="benefits-list tamil-font" id="kashayam-benefits">
+                            <li data-tamil="காய்ச்சல் மற்றும் இருமலை குணப்படுத்தும்" data-english="Cures fever and cough" data-hindi="बुखार और खांसी को ठीक करता है">காய்ச்சல் மற்றும் இருமலை குணப்படுத்தும்</li>
+                            <li data-tamil="சுவாச கோளாறுகளை நிவாரணம் செய்யும்" data-english="Relieves respiratory disorders" data-hindi="श्वसन संबंधी विकारों से राहत दिलाता है">சுவாச கோளாறுகளை நிவாரணம் செய்யும்</li>
+                            <li data-tamil="செரிமானத்தை சீராக்கும்" data-english="Regulates digestion" data-hindi="पाचन को नियंत्रित करता है">செரிமானத்தை சீராக்கும்</li>
+                            <li data-tamil="நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்" data-english="Increases immunity" data-hindi="प्रतिरक्षा को बढ़ाता है">நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்</li>
+                            <li data-tamil="உடலில் இருந்து நச்சுப் பொருட்களை வெளியேற்றும்" data-english="Removes toxins from the body" data-hindi="शरीर से विषाक्त पदार्थों को निकालता है">உடலில் இருந்து நச்சுப் பொருட்களை வெளியேற்றும்</li>
+                        </ul>
+
+                        <div class="preparation-method tamil-font">
+                            <h6><i class="fas fa-mortar-pestle me-2"></i><span data-tamil="தயாரிப்பு முறை:" data-english="Preparation Method:" data-hindi="तैयारी की विधि:">தயாரிப்பு முறை:</span></h6>
+                            <p data-tamil="துளசி, இஞ்சி, பீப்பூர், மிளகு ஆகியவற்றை சம அளவில் எடுத்து, 2 கப் தண்ணீரில் 10-15 நிமிடம் கொதிக்க வைக்கவும். அளவு 1 கப் ஆக குறையும் வரை கொதிக்க வைத்த பின், வடிகட்டி, தேன் சேர்த்து குடிக்கவும்." data-english="Take equal amounts of tulsi, ginger, long pepper, and pepper, boil in 2 cups of water for 10-15 minutes. After boiling until the quantity reduces to 1 cup, filter and drink with honey."
+                                data-hindi="तुलसी, अदरक, लंबी मिर्च और काली मिर्च को समान मात्रा में लें, 2 कप पानी में 10-15 मिनट तक उबालें। मात्रा 1 कप तक कम होने तक उबालने के बाद, छानकर शहद के साथ पिएं।">துளசி, இஞ்சி, பீப்பூர், மிளகு ஆகியவற்றை சம அளவில் எடுத்து, 2 கப் தண்ணீரில் 10-15 நிமிடம் கொதிக்க வைக்கவும். அளவு 1 கப் ஆக குறையும் வரை கொதிக்க வைத்த பின், வடிகட்டி, தேன் சேர்த்து குடிக்கவும்.</p>
+                        </div>
+
+                        <div class="step-by-step">
+                            <h6 class="tamil-font" data-tamil="பயன்படுத்தும் முறை:" data-english="Usage Method:" data-hindi="उपयोग विधि:">பயன்படுத்தும் முறை:</h6>
+                            <p><span class="step-number">1</span> <span data-tamil="காலையில் வயிறு காலியாக இருக்கும் போது குடிக்கவும்" data-english="Drink in the morning on an empty stomach" data-hindi="सुबह खाली पेट पिएं">காலையில் வயிறு காலியாக இருக்கும் போது குடிக்கவும்</span></p>
+                            <p><span class="step-number">2</span> <span data-tamil="நாளுக்கு 2 முறை (காலை மற்றும் மாலை) குடிக்கலாம்" data-english="Can be drunk 2 times a day (morning and evening)" data-hindi="दिन में 2 बार (सुबह और शाम) पिया जा सकता है">நாளுக்கு 2 முறை (காலை மற்றும் மாலை) குடிக்கலாம்</span></p>
+                            <p><span class="step-number">3</span> <span data-tamil="7-10 நாட்கள் தொடர்ந்து பயன்படுத்தலாம்" data-english="Can be used continuously for 7-10 days" data-hindi="7-10 दिनों तक लगातार इस्तेमाल किया जा सकता है">7-10 நாட்கள் தொடர்ந்து பயன்படுத்தலாம்</span></p>
+                            <p><span class="step-number">4</span> <span data-tamil="மருந்து குடித்த 30 நிமிடத்திற்கு எதுவும் சாப்பிடக்கூடாது" data-english="Do not eat anything for 30 minutes after drinking the medicine" data-hindi="दवा पीने के 30 मिनट बाद तक कुछ न खाएं">மருந்து குடித்த 30 நிமிடத்திற்கு எதுவும் சாப்பிடக்கூடாது</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thailam Details -->
+            <div class="treatment-details" id="thailam-details">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <img src="https://images.unsplash.com/photo-1596436889106-be3c6e3f0a7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Thailam" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-lg-8">
+                        <h3 class="tamil-font" data-tamil="தைலம் (மூலிகை எண்ணெய்)" data-english="Thailam (Herbal Oil)" data-hindi="तेल (हर्बल तेल)">தைலம் (மூலிகை எண்ணெய்)</h3>
+                        <p class="tamil-font" data-tamil="தைலம் என்பது மூலிகைகளை எண்ணெயில் சேர்த்து தயாரிக்கப்படும் ஒரு பாரம்பரிய மருத்துவ முறையாகும். இது வெளிப்புற பயன்பாட்டிற்காக பூச்சு மருந்தாக பயன்படுத்தப்படுகிறது." data-english="Thailam is a traditional medicinal method prepared by adding herbs to oil. It is used as a topical medicine for external use."
+                            data-hindi="तेल एक पारंपरिक औषधीय विधि है जो जड़ी-बूटियों को तेल में मिलाकर तैयार की जाती है। इसका उपयोग बाहरी उपयोग के लिए टॉपिकल दवा के रूप में किया जाता है।">தைலம் என்பது மூலிகைகளை எண்ணெயில் சேர்த்து தயாரிக்கப்படும் ஒரு பாரம்பரிய மருத்துவ முறையாகும். இது வெளிப்புற பயன்பாட்டிற்காக பூச்சு மருந்தாக பயன்படுத்தப்படுகிறது.</p>
+
+                        <h5 class="tamil-font mt-4" data-tamil="பயன்கள்:" data-english="Benefits:" data-hindi="लाभ:">பயன்கள்:</h5>
+                        <ul class="benefits-list tamil-font" id="thailam-benefits">
+                            <li data-tamil="மூட்டு வலி மற்றும் தசை வலியை குணப்படுத்தும்" data-english="Cures joint pain and muscle pain" data-hindi="जोड़ों के दर्द और मांसपेशियों के दर्द को ठीक करता है">மூட்டு வலி மற்றும் தசை வலியை குணப்படுத்தும்</li>
+                            <li data-tamil="தோல் நோய்கள் மற்றும் காயங்களை குணப்படுத்தும்" data-english="Cures skin diseases and wounds" data-hindi="त्वचा रोगों और घावों को ठीक करता है">தோல் நோய்கள் மற்றும் காயங்களை குணப்படுத்தும்</li>
+                            <li data-tamil="தலைவலி மற்றும் முகம் வீக்கத்தை குறைக்கும்" data-english="Reduces headache and facial swelling" data-hindi="सिरदर्द और चेहरे की सूजन को कम करता है">தலைவலி மற்றும் முகம் வீக்கத்தை குறைக்கும்</li>
+                            <li data-tamil="முடி வளர்ச்சியை ஊக்குவிக்கும்" data-english="Promotes hair growth" data-hindi="बालों के विकास को बढ़ावा देता है">முடி வளர்ச்சியை ஊக்குவிக்கும்</li>
+                            <li data-tamil="உடல் வலிமையை அதிகரிக்கும்" data-english="Increases body strength" data-hindi="शारीरिक शक्ति बढ़ाता है">உடல் வலிமையை அதிகரிக்கும்</li>
+                        </ul>
+
+                        <div class="preparation-method tamil-font">
+                            <h6><i class="fas fa-mortar-pestle me-2"></i><span data-tamil="தயாரிப்பு முறை:" data-english="Preparation Method:" data-hindi="तैयारी की विधि:">தயாரிப்பு முறை:</span></h6>
+                            <p data-tamil="நல்லெண்ணெய் அல்லது எள் எண்ணெய் எடுத்து, அதில் வேம்பு இலை, ஆடாதோடை, மஞ்சள் போன்ற மூலிகைகளை சேர்த்து, குறைந்த அடுப்பில் 2-3 மணி நேரம் கொதிக்க வைக்கவும். மூலிகைகள் கருகிய பின் வடிகட்டி எடுக்கவும்." data-english="Take coconut oil or sesame oil, add herbs like neem leaves, adathoda, turmeric, etc., and boil on low heat for 2-3 hours. Filter after the herbs are charred."
+                                data-hindi="नारियल का तेल या तिल का तेल लें, नीम के पत्ते, अडूसा, हल्दी आदि जड़ी-बूटियाँ मिलाएं, और कम आंच पर 2-3 घंटे तक उबालें। जड़ी-बूटियों के जलने के बाद छान लें।">நல்லெண்ணெய் அல்லது எள் எண்ணெய் எடுத்து, அதில் வேம்பு இலை, ஆடாதோடை, மஞ்சள் போன்ற மூலிகைகளை சேர்த்து, குறைந்த அடுப்பில் 2-3 மணி நேரம் கொதிக்க வைக்கவும். மூலிகைகள் கருகிய பின் வடிகட்டி எடுக்கவும்.</p>
+                        </div>
+
+                        <div class="step-by-step">
+                            <h6 class="tamil-font" data-tamil="பயன்படுத்தும் முறை:" data-english="Usage Method:" data-hindi="उपयोग विधि:">பயன்படுத்தும் முறை:</h6>
+                            <p><span class="step-number">1</span> <span data-tamil="எண்ணெயை சிறிது சூடாக்கி பயன்படுத்தவும்" data-english="Use the oil after warming it slightly" data-hindi="तेल को थोड़ा गर्म करके उपयोग करें">எண்ணெயை சிறிது சூடாக்கி பயன்படுத்தவும்</span></p>
+                            <p><span class="step-number">2</span> <span data-tamil="வலி உள்ள பகுதியில் மெதுவாக தேய்க்கவும்" data-english="Gently massage on the painful area" data-hindi="दर्द वाले क्षेत्र में हल्के से मालिश करें">வலி உள்ள பகுதியில் மெதுவாக தேய்க்கவும்</span></p>
+                            <p><span class="step-number">3</span> <span data-tamil="நாளுக்கு 2 முறை பயன்படுத்தலாம்" data-english="Can be used 2 times a day" data-hindi="दिन में 2 बार इस्तेमाल किया जा सकता है">நாளுக்கு 2 முறை பயன்படுத்தலாம்</span></p>
+                            <p><span class="step-number">4</span> <span data-tamil="குளியலுக்கு முன் அல்லது பின்பு பயன்படுத்தலாம்" data-english="Can be used before or after bathing" data-hindi="नहाने से पहले या बाद में इस्तेमाल किया जा सकता है">குளியலுக்கு முன் அல்லது பின்பு பயன்படுத்தலாம்</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More treatment details would go here -->
+
+        </div>
+    </section>
+
+    <!-- Common Remedies Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="remedies-title" data-tamil="பொதுவான வீட்டு மருந்துகள்" data-english="Common Home Remedies" data-hindi="सामान्य घरेलू उपचार">பொதுவான வீட்டு மருந்துகள்</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card treatment-card">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font" data-tamil="காய்ச்சலுக்கான மருந்து" data-english="Medicine for Fever" data-hindi="बुखार की दवा">காய்ச்சலுக்கான மருந்து</h5>
+                            <p class="card-text tamil-font" data-tamil="துளசி இலைகள், பீப்பூர், இஞ்சி மற்றும் தேனை சேர்த்து காய்ச்சி, தினமும் 2-3 முறை குடிக்க காய்ச்சல் குறையும்." data-english="Boil tulsi leaves, long pepper, ginger and honey, drink 2-3 times daily to reduce fever."
+                                data-hindi="तुलसी के पत्ते, लंबी मिर्च, अदरक और शहद को उबालकर, दिन में 2-3 बार पिएं, बुखार कम होगा।">துளசி இலைகள், பீப்பூர், இஞ்சி மற்றும் தேனை சேர்த்து காய்ச்சி, தினமும் 2-3 முறை குடிக்க காய்ச்சல் குறையும்.</p>
+                            <div class="preparation-method tamil-font">
+                                <strong data-tamil="தயாரிப்பு:" data-english="Preparation:" data-hindi="तैयारी:">தயாரிப்பு:</strong>
+                                <span data-tamil="துளசி இலைகள் 10, இஞ்சி துண்டு 1, பீப்பூர் 5, தேன் 1 ஸ்பூன் - 2 கப் தண்ணீரில் கொதிக்க வைக்கவும்." data-english="Tulsi leaves 10, ginger piece 1, long pepper 5, honey 1 spoon - boil in 2 cups of water." data-hindi="तुलसी के पत्ते 10, अदरक का टुकड़ा 1, लंबी मिर्च 5, शहद 1 चम्मच - 2 कप पानी में उबालें।">துளசி இலைகள் 10, இஞ்சி துண்டு 1, பீப்பூர் 5, தேன் 1 ஸ்பூன் - 2 கப் தண்ணீரில் கொதிக்க வைக்கவும்.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card treatment-card">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font" data-tamil="செரிமான பிரச்சனைகள்" data-english="Digestive Problems" data-hindi="पाचन समस्याएं">செரிமான பிரச்சனைகள்</h5>
+                            <p class="card-text tamil-font" data-tamil="ஓமம், சீரகம் மற்றும் பெருங்காயத்தை வதக்கி பொடி செய்து, உணவுக்கு பிறகு தண்ணீருடன் சேர்த்து குடிக்க செரிமானம் சரியாகும்." data-english="Roast ajwain, cumin and asafoetida, powder them, and drink with water after meals for proper digestion."
+                                data-hindi="अजवाइन, जीरा और हींग को भूनकर पाउडर बनाएं, और भोजन के बाद पानी के साथ पिएं, पाचन ठीक रहेगा।">ஓமம், சீரகம் மற்றும் பெருங்காயத்தை வதக்கி பொடி செய்து, உணவுக்கு பிறகு தண்ணீருடன் சேர்த்து குடிக்க செரிமானம் சரியாகும்.</p>
+                            <div class="preparation-method tamil-font">
+                                <strong data-tamil="தயாரிப்பு:" data-english="Preparation:" data-hindi="तैयारी:">தயாரிப்பு:</strong>
+                                <span data-tamil="ஓமம், சீரகம், பெருங்காயம் சம அளவில் எடுத்து வதக்கி பொடி செய்யவும். 1/2 ஸ்பூன் தினமும் பயன்படுத்தவும்." data-english="Take equal amounts of ajwain, cumin and asafoetida, roast and powder them. Use 1/2 spoon daily." data-hindi="अजवाइन, जीरा और हींग को समान मात्रा में लें, भूनकर पाउडर बनाएं। रोज 1/2 चम्मच इस्तेमाल करें।">ஓமம், சீரகம், பெருங்காயம் சம அளவில் எடுத்து வதக்கி பொடி செய்யவும். 1/2 ஸ்பூன் தினமும் பயன்படுத்தவும்.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mt-4">
+                    <div class="card treatment-card">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font" data-tamil="தோல் நோய்கள்" data-english="Skin Diseases" data-hindi="त्वचा रोग">தோல் நோய்கள்</h5>
+                            <p class="card-text tamil-font" data-tamil="நீலகிரி மலைச் சந்தனம், மஞ்சள் மற்றும் குங்குமப்பூவை கலந்து பேஸ்ட் தயாரித்து பூச தோல் பிரச்சனைகள் குணமாகும்." data-english="Mix Nilgiri mountain sandalwood, turmeric and saffron to make a paste, apply to cure skin problems."
+                                data-hindi="नीलगिरि पर्वत चंदन, हल्दी और केसर मिलाकर पेस्ट बनाएं, लगाएं, त्वचा की समस्याएं ठीक होंगी।">நீலகிரி மலைச் சந்தனம், மஞ்சள் மற்றும் குங்குமப்பூவை கலந்து பேஸ்ட் தயாரித்து பூச தோல் பிரச்சனைகள் குணமாகும்.</p>
+                            <div class="preparation-method tamil-font">
+                                <strong data-tamil="தயாரிப்பு:" data-english="Preparation:" data-hindi="तैयारी:">தயாரிப்பு:</strong>
+                                <span data-tamil="சந்தனப் பொடி 2 ஸ்பூன், மஞ்சள் பொடி 1/2 ஸ்பூன், குங்குமப்பூ 5 - பசும்பால் விட்டு குழைக்கவும்." data-english="Sandalwood powder 2 spoons, turmeric powder 1/2 spoon, saffron 5 - mix with fresh milk." data-hindi="चंदन पाउडर 2 चम्मच, हल्दी पाउडर 1/2 चम्मच, केसर 5 - ताजे दूध के साथ मिलाएं।">சந்தனப் பொடி 2 ஸ்பூன், மஞ்சள் பொடி 1/2 ஸ்பூன், குங்குமப்பூ 5 - பசும்பால் விட்டு குழைக்கவும்.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mt-4">
+                    <div class="card treatment-card">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font" data-tamil="நரம்பு வலி" data-english="Nerve Pain" data-hindi="नसों का दर्द">நரம்பு வலி</h5>
+                            <p class="card-text tamil-font" data-tamil="எள் எண்ணெயில் பூனைக்காலி வேரை போட்டு சூடு செய்து, வலி உள்ள இடத்தில் தேய்க்க நரம்பு வலி குறையும்." data-english="Heat cat's claw root in sesame oil and massage on the painful area to reduce nerve pain." data-hindi="तिल के तेल में बिल्ली के पंजे की जड़ को गर्म करें और दर्द वाले स्थान पर मालिश करें, नसों का दर्द कम होगा।">எள் எண்ணெயில் பூனைக்காலி வேரை போட்டு சூடு செய்து, வலி உள்ள இடத்தில் தேய்க்க நரம்பு வலி குறையும்.</p>
+                            <div class="preparation-method tamil-font">
+                                <strong data-tamil="தயாரிப்பு:" data-english="Preparation:" data-hindi="तैयारी:">தயாரிப்பு:</strong>
+                                <span data-tamil="பூனைக்காலி வேரை எள் எண்ணெயில் 30 நிமிடம் கொதிக்க வைத்து, வடிகட்டி பயன்படுத்தவும்." data-english="Boil cat's claw root in sesame oil for 30 minutes, filter and use." data-hindi="बिल्ली के पंजे की जड़ को तिल के तेल में 30 मिनट तक उबालें, छानकर उपयोग करें।">பூனைக்காலி வேரை எள் எண்ணெயில் 30 நிமிடம் கொதிக்க வைத்து, வடிகட்டி பயன்படுத்தவும்.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 7708145317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="remedies.html" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Switcher
+        const languageSelector = document.getElementById('languageSelector');
+        const translatable = document.querySelectorAll('[data-tamil]');
+
+        languageSelector.addEventListener('change', () => {
+            const lang = languageSelector.value;
+            translatable.forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    el.innerText = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update page title
+            if (lang === 'tamil') {
+                document.title = 'மருத்துவ முறைகள் - நாட்டுமருந்து வைத்தியம்';
+            } else if (lang === 'english') {
+                document.title = 'Medical Methods - Traditional Tamil Medicine';
+            } else if (lang === 'hindi') {
+                document.title = 'चिकित्सा विधियाँ - पारंपरिक तमिल चिकित्सा';
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--dark-green)';
+            } else {
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Treatment filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+                const treatments = document.querySelectorAll('#treatments-container .col-md-6');
+
+                treatments.forEach(treatment => {
+                    if (filter === 'all' || treatment.getAttribute('data-category').includes(filter)) {
+                        treatment.style.display = 'block';
+                    } else {
+                        treatment.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Treatment details functionality
+        document.querySelectorAll('.learn-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const treatmentId = this.getAttribute('data-treatment');
+
+                // Hide all treatment details
+                document.querySelectorAll('.treatment-details').forEach(detail => {
+                    detail.classList.remove('treatment-active');
+                });
+
+                // Show selected treatment details
+                document.getElementById(`${treatmentId}-details`).classList.add('treatment-active');
+
+                // Scroll to details section
+                document.querySelector('.treatment-details.treatment-active').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

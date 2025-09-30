@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>தொடர்பு - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            border: 2px solid var(--gold);
+            background-image: url("assets/img/bg_contact.gif");
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 250px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .contact-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(44, 120, 115, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+        }
+        
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .practitioner-card {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .consultation-hours {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #dee2e6;
+            padding: 15px 0;
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            color: var(--dark-green);
+            cursor: pointer;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            width: 140px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .language-selector option {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .contact-form {
+                padding: 20px;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="about-link" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="herbs.html" id="herbs-link" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medical_methods.html" id="treatments-link" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link" data-tamil="தொடர்பு" data-english="Contact" data-hindi="संपर्क">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" id="register-link" data-tamil="பதிவு" data-english="Register" data-hindi="पंजीकरण">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link" data-tamil="உள்நுழைவு" data-english="Login" data-hindi="लॉगिन">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title" data-tamil="தொடர்பு கொள்ளுங்கள்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளுங்கள்</h1>
+            <p class="lead mb-4" id="hero-subtitle" data-tamil="உங்கள் சுகாதார பிரச்சனைகள் மற்றும் கேள்விகளுக்கு நாங்கள் இங்கே உள்ளோம்" data-english="We are here for your health problems and questions" data-hindi="हम आपकी स्वास्थ्य समस्याओं और प्रश्नों के लिए यहां हैं">உங்கள் சுகாதார பிரச்சனைகள் மற்றும் கேள்விகளுக்கு நாங்கள் இங்கே உள்ளோம்</p>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="contact-info-title" data-tamil="எங்களை தொடர்பு கொள்ளுங்கள்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">எங்களை தொடர்பு கொள்ளுங்கள்</h2>
+            <p class="text-center mb-5 tamil-font" id="contact-info-subtitle" data-tamil="உங்கள் சுகாதார தேவைகளுக்கு ஏற்ற வழிகாட்டுதல் மற்றும் சிகிச்சை பெற எங்களை அணுகவும்" data-english="Contact us for guidance and treatment suitable for your health needs" data-hindi="अपनी स्वास्थ्य आवश्यकताओं के लिए उपयुक्त मार्गदर्शन और उपचार के लिए हमसे संपर्क करें">உங்கள் சுகாதார தேவைகளுக்கு ஏற்ற வழிகாட்டுதல் மற்றும் சிகிச்சை பெற எங்களை அணுகவும்</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card contact-card text-center h-100">
+                        <div class="card-body">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" data-tamil="முகவரி" data-english="Address" data-hindi="पता">முகவரி</h5>
+                            <p class="card-text tamil-font" data-tamil="123, பாரம்பரிய வைத்திய சாலை, த.நகர், சென்னை - 600 001 தமிழ்நாடு, இந்தியா" data-english="123, Traditional Medicine Road, T.Nagar, Chennai - 600 001 Tamil Nadu, India" data-hindi="123, पारंपरिक चिकित्सा रोड, टी.नगर, चेन्नई - 600 001 तमिलनाडु, भारत">
+                                123, பாரம்பரிய வைத்திய சாலை,<br> த.நகர்,
+                                <br> சென்னை - 600 001<br> தமிழ்நாடு, இந்தியா
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card contact-card text-center h-100">
+                        <div class="card-body">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" data-tamil="தொலைபேசி" data-english="Phone" data-hindi="फोन">தொலைபேசி</h5>
+                            <p class="card-text tamil-font">
+                                <strong data-tamil="முதன்மை எண்:" data-english="Primary Number:" data-hindi="प्राथमिक नंबर:">முதன்மை எண்:</strong> +91 77081 45317<br>
+                                <strong data-tamil="மாற்று எண்:" data-english="Alternate Number:" data-hindi="वैकल्पिक नंबर:">மாற்று எண்:</strong> +91 87654 32109<br>
+                                <strong data-tamil="நிர்வாகம்:" data-english="Administration:" data-hindi="प्रशासन:">நிர்வாகம்:</strong> +91 76543 21098
+                            </p>
+                            <button class="btn btn-success btn-sm tamil-font" id="call-btn" data-tamil="அழைக்கவும்" data-english="Call" data-hindi="कॉल करें">
+                                <i class="fas fa-phone me-2"></i>அழைக்கவும்
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card contact-card text-center h-100">
+                        <div class="card-body">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h5 class="card-title tamil-font" data-tamil="மின்னஞ்சல்" data-english="Email" data-hindi="ईमेल">மின்னஞ்சல்</h5>
+                            <p class="card-text tamil-font">
+                                <strong data-tamil="பொது விசாரணை:" data-english="General Inquiry:" data-hindi="सामान्य पूछताछ:">பொது விசாரணை:</strong><br> josephgoldwin98@gmail.com
+                                <br><br>
+                                <strong data-tamil="சிகிச்சை ஆலோசனை:" data-english="Treatment Consultation:" data-hindi="उपचार परामर्श:">சிகிச்சை ஆலோசனை:</strong><br> consultation@nattumarunthu.com
+                            </p>
+                            <button class="btn btn-success btn-sm tamil-font" id="email-btn" data-tamil="மின்னஞ்சல் அனுப்பவும்" data-english="Send Email" data-hindi="ईमेल भेजें">
+                                <i class="fas fa-envelope me-2"></i>மின்னஞ்சல் அனுப்பவும்
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="consultation-hours">
+                        <h5 class="tamil-font text-center mb-4" data-tamil="சிகிச்சை நேரங்கள்" data-english="Consultation Hours" data-hindi="परामर्श घंटे"><i class="fas fa-clock me-2"></i>சிகிச்சை நேரங்கள்</h5>
+                        <div class="row text-center">
+                            <div class="col-md-6">
+                                <p class="tamil-font"><strong data-tamil="திங்கள் - வெள்ளி" data-english="Monday - Friday" data-hindi="सोमवार - शुक्रवार">திங்கள் - வெள்ளி</strong><br><span data-tamil="காலை 9:00 - மாலை 6:00" data-english="Morning 9:00 - Evening 6:00" data-hindi="सुबह 9:00 - शाम 6:00">காலை 9:00 - மாலை 6:00</span></p>
+                                <p class="tamil-font"><strong data-tamil="சனி" data-english="Saturday" data-hindi="शनिवार">சனி</strong><br><span data-tamil="காலை 9:00 - மதியம் 2:00" data-english="Morning 9:00 - Afternoon 2:00" data-hindi="सुबह 9:00 - दोपहर 2:00">காலை 9:00 - மதியம் 2:00</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="tamil-font"><strong data-tamil="ஞாயிறு" data-english="Sunday" data-hindi="रविवार">ஞாயிறு</strong><br><span data-tamil="விடுமுறை நாள்" data-english="Holiday" data-hindi="अवकाश का दिन">விடுமுறை நாள்</span></p>
+                                <p class="tamil-font"><strong data-tamil="அவசர சிகிச்சை" data-english="Emergency Treatment" data-hindi="आपातकालीन उपचार">அவசர சிகிச்சை</strong><br><span data-tamil="24/7 கிடைக்கும்" data-english="Available 24/7" data-hindi="24/7 उपलब्ध">24/7 கிடைக்கும்</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <h3 class="section-title tamil-font text-center" data-tamil="ஆலோசனை கோரிக்கை படிவம்" data-english="Consultation Request Form" data-hindi="परामर्श अनुरोध फॉर्म">ஆலோசனை கோரிக்கை படிவம்</h3>
+                        <p class="text-center mb-4 tamil-font" data-tamil="உங்கள் சுகாதார பிரச்சனைகள் குறித்து ஆலோசனை பெற இந்த படிவத்தை பூர்த்தி செய்யவும்" data-english="Fill out this form to get consultation about your health problems" data-hindi="अपनी स्वास्थ्य समस्याओं के बारे में परामर्श प्राप्त करने के लिए इस फॉर्म को भरें">உங்கள் சுகாதார பிரச்சனைகள் குறித்து ஆலோசனை பெற இந்த படிவத்தை பூர்த்தி செய்யவும்</p>
+
+                        <form id="consultationForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label tamil-font" data-tamil="முதல் பெயர் *" data-english="First Name *" data-hindi="पहला नाम *">முதல் பெயர் *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label tamil-font" data-tamil="கடைசி பெயர் *" data-english="Last Name *" data-hindi="अंतिम नाम *">கடைசி பெயர் *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label tamil-font" data-tamil="மின்னஞ்சல் முகவரி *" data-english="Email Address *" data-hindi="ईमेल पता *">மின்னஞ்சல் முகவரி *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label tamil-font" data-tamil="தொலைபேசி எண் *" data-english="Phone Number *" data-hindi="फोन नंबर *">தொலைபேசி எண் *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="age" class="form-label tamil-font" data-tamil="வயது" data-english="Age" data-hindi="उम्र">வயது</label>
+                                    <input type="number" class="form-control" id="age" min="1" max="120">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label tamil-font" data-tamil="சிகிச்சை வகை" data-english="Treatment Type" data-hindi="उपचार प्रकार">சிகிச்சை வகை</label>
+                                    <select class="form-select" id="treatmentType">
+                                        <option value="" selected data-tamil="தேர்ந்தெடுக்கவும்" data-english="Select" data-hindi="चुनें">தேர்ந்தெடுக்கவும்</option>
+                                        <option value="general" class="tamil-font" data-tamil="பொது ஆரோக்கிய ஆலோசனை" data-english="General Health Consultation" data-hindi="सामान्य स्वास्थ्य परामर्श">பொது ஆரோக்கிய ஆலோசனை</option>
+                                        <option value="respiratory" class="tamil-font" data-tamil="சுவாச கோளாறுகள்" data-english="Respiratory Disorders" data-hindi="श्वसन विकार">சுவாச கோளாறுகள்</option>
+                                        <option value="digestive" class="tamil-font" data-tamil="செரிமான பிரச்சனைகள்" data-english="Digestive Problems" data-hindi="पाचन समस्याएं">செரிமான பிரச்சனைகள்</option>
+                                        <option value="skin" class="tamil-font" data-tamil="தோல் நோய்கள்" data-english="Skin Diseases" data-hindi="त्वचा रोग">தோல் நோய்கள்</option>
+                                        <option value="joint" class="tamil-font" data-tamil="மூட்டு வலி" data-english="Joint Pain" data-hindi="जोड़ों का दर्द">மூட்டு வலி</option>
+                                        <option value="other" class="tamil-font" data-tamil="பிற" data-english="Other" data-hindi="अन्य">பிற</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label tamil-font" data-tamil="அனுபவிக்கும் அறிகுறிகள்" data-english="Experiencing Symptoms" data-hindi="अनुभव होने वाले लक्षण">அனுபவிக்கும் அறிகுறிகள்</label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom1">
+                                                <label class="form-check-label tamil-font" for="symptom1" data-tamil="காய்ச்சல்" data-english="Fever" data-hindi="बुखार">காய்ச்சல்</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom2">
+                                                <label class="form-check-label tamil-font" for="symptom2" data-tamil="இருமல்" data-english="Cough" data-hindi="खांसी">இருமல்</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom3">
+                                                <label class="form-check-label tamil-font" for="symptom3" data-tamil="தலைவலி" data-english="Headache" data-hindi="सिरदर्द">தலைவலி</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom4">
+                                                <label class="form-check-label tamil-font" for="symptom4" data-tamil="வயிற்று பிரச்சனை" data-english="Stomach Problem" data-hindi="पेट की समस्या">வயிற்று பிரச்சனை</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom5">
+                                                <label class="form-check-label tamil-font" for="symptom5" data-tamil="தோல் எரிச்சல்" data-english="Skin Irritation" data-hindi="त्वचा में जलन">தோல் எரிச்சல்</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="symptom6">
+                                                <label class="form-check-label tamil-font" for="symptom6" data-tamil="மூட்டு வலி" data-english="Joint Pain" data-hindi="जोड़ों का दर्द">மூட்டு வலி</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="symptomsDetail" class="form-label tamil-font" data-tamil="அறிகுறிகள் விபரம் *" data-english="Symptoms Details *" data-hindi="लक्षण विवरण *">அறிகுறிகள் விபரம் *</label>
+                                    <textarea class="form-control" id="symptomsDetail" rows="4" placeholder="உங்கள் அறிகுறிகள், அவை எப்போது தொடங்கியது, எவ்வளவு காலமாக உள்ளது போன்ற விபரங்களை தெரிவிக்கவும்..." data-tamil="உங்கள் அறிகுறிகள், அவை எப்போது தொடங்கியது, எவ்வளவு காலமாக உள்ளது போன்ற விபரங்களை தெரிவிக்கவும்..."
+                                        data-english="Provide details about your symptoms, when they started, how long they have been present, etc..." data-hindi="अपने लक्षणों, उनके शुरू होने के समय, कितने समय से हैं आदि के बारे में विवरण प्रदान करें..."
+                                        required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="currentMedication" class="form-label tamil-font" data-tamil="தற்போது எடுத்துக்கொள்ளும் மருந்துகள்" data-english="Current Medications" data-hindi="वर्तमान दवाएं">தற்போது எடுத்துக்கொள்ளும் மருந்துகள்</label>
+                                    <textarea class="form-control" id="currentMedication" rows="2" placeholder="தற்போது எடுத்துக்கொள்ளும் மருந்துகள் இருந்தால் தெரிவிக்கவும்..." data-tamil="தற்போது எடுத்துக்கொள்ளும் மருந்துகள் இருந்தால் தெரிவிக்கவும்..." data-english="If you are currently taking any medications, please mention..."
+                                        data-hindi-placeholder="यदि आप वर्तमान में कोई दवा ले रहे हैं, तो कृपया बताएं..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="additionalInfo" class="form-label tamil-font" data-tamil="கூடுதல் தகவல்கள்" data-english="Additional Information" data-hindi="अतिरिक्त जानकारी">கூடுதல் தகவல்கள்</label>
+                                    <textarea class="form-control" id="additionalInfo" rows="3" placeholder="ஏதேனும் கூடுதல் தகவல்கள் இருந்தால் தெரிவிக்கவும்..." data-tamil="ஏதேனும் கூடுதல் தகவல்கள் இருந்தால் தெரிவிக்கவும்..." data-english="If there are any additional information, please mention..."
+                                        data-hindi-placeholder="यदि कोई अतिरिक्त जानकारी है, तो कृपया बताएं..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="consent" required>
+                                        <label class="form-check-label tamil-font" for="consent" data-tamil="நான் இந்த ஆலோசனை கோரிக்கை படிவத்தை சமர்ப்பிப்பதன் மூலம், என் தனிப்பட்ட தகவல்களை சேமிக்க மற்றும் பயன்படுத்த நாட்டுமருந்து வைத்தியத்திற்கு அனுமதி அளிக்கிறேன். *" data-english="By submitting this consultation request form, I authorize Traditional Tamil Medicine to store and use my personal information. *"
+                                            data-hindi="इस परामर्श अनुरोध फॉर्म को जमा करके, मैं पारंपरिक तमिल चिकित्सा को अपनी व्यक्तिगत जानकारी को संग्रहीत करने और उपयोग करने के लिए अधिकृत करता हूं। *">
+                                            நான் இந்த ஆலோசனை கோரிக்கை படிவத்தை சமர்ப்பிப்பதன் மூலம், என் தனிப்பட்ட தகவல்களை சேமிக்க மற்றும் பயன்படுத்த நாட்டுமருந்து வைத்தியத்திற்கு அனுமதி அளிக்கிறேன். *
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 tamil-font" id="submit-btn" data-tamil="ஆலோசனை கோரிக்கை அனுப்பவும்" data-english="Submit Consultation Request" data-hindi="परामर्श अनुरोध सबमिट करें">
+                                        <i class="fas fa-paper-plane me-2"></i>ஆலோசனை கோரிக்கை அனுப்பவும்
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Practitioners Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="practitioners-title" data-tamil="எங்கள் பாரம்பரிய வைத்தியர்கள்" data-english="Our Traditional Practitioners" data-hindi="हमारे पारंपरिक चिकित्सक">எங்கள் பாரம்பரிய வைத்தியர்கள்</h2>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="practitioner-card">
+                        <div class="d-flex align-items-start">
+                            <img src="assets/img/doctor1.jpg" alt="Dr. Rajendran" class="rounded-circle me-3" width="80" height="80">
+                            <div>
+                                <h5 class="tamil-font" data-tamil="வைத்தியர் இராஜேந்திரன்" data-english="Dr. Rajendran" data-hindi="डॉ. राजेंद्रन">வைத்தியர் இராஜேந்திரன்</h5>
+                                <p class="tamil-font mb-2"><strong data-tamil="பட்டம்:" data-english="Qualification:" data-hindi="योग्यता:">பட்டம்:</strong> <span data-tamil="பாரம்பரிய மருத்துவ நிபுணர் (40+ ஆண்டுகள் அனுபவம்)" data-english="Traditional Medicine Specialist (40+ Years Experience)"
+                                        data-hindi="पारंपरिक चिकित्सा विशेषज्ञ (40+ वर्षों का अनुभव)">பாரம்பரிய மருத்துவ நிபுணர் (40+ ஆண்டுகள் அனுபவம்)</span></p>
+                                <p class="tamil-font mb-2"><strong data-tamil="சிறப்பு:" data-english="Specialization:" data-hindi="विशेषज्ञता:">சிறப்பு:</strong> <span data-tamil="சுவாச கோளாறுகள், மூட்டு வலி, செரிமான பிரச்சனைகள்" data-english="Respiratory Disorders, Joint Pain, Digestive Problems"
+                                        data-hindi="श्वसन विकार, जोड़ों का दर्द, पाचन समस्याएं">சுவாச கோளாறுகள், மூட்டு வலி, செரிமான பிரச்சனைகள்</span></p>
+                                <p class="tamil-font mb-0"><strong data-tamil="மொழிகள்:" data-english="Languages:" data-hindi="भाषाएं:">மொழிகள்:</strong> <span data-tamil="தமிழ், ஆங்கிலம்" data-english="Tamil, English" data-hindi="तमिल, अंग्रेजी">தமிழ், ஆங்கிலம்</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="practitioner-card">
+                        <div class="d-flex align-items-start">
+                            <img src="assets/img/doctor3.jpg" alt="Dr. Lakshmi" class="rounded-circle me-3" width="80" height="80">
+                            <div>
+                                <h5 class="tamil-font" data-tamil="வைத்தியர் லட்சுமி" data-english="Dr. Lakshmi" data-hindi="डॉ. लक्ष्मी">வைத்தியர் லட்சுமி</h5>
+                                <p class="tamil-font mb-2"><strong data-tamil="பட்டம்:" data-english="Qualification:" data-hindi="योग्यता:">பட்டம்:</strong> <span data-tamil="மூலிகை மருத்துவ நிபுணர் (25+ ஆண்டுகள் அனுபவம்)" data-english="Herbal Medicine Specialist (25+ Years Experience)"
+                                        data-hindi="हर्बल मेडिसिन स्पेशलिस्ट (25+ वर्षों का अनुभव)">மூலிகை மருத்துவ நிபுணர் (25+ ஆண்டுகள் அனுபவம்)</span></p>
+                                <p class="tamil-font mb-2"><strong data-tamil="சிறப்பு:" data-english="Specialization:" data-hindi="विशेषज्ञता:">சிறப்பு:</strong> <span data-tamil="தோல் நோய்கள், பெண்கள் சுகாதாரம், குழந்தை ஆரோக்கியம்" data-english="Skin Diseases, Women's Health, Child Health"
+                                        data-hindi="त्वचा रोग, महिला स्वास्थ्य, बाल स्वास्थ्य">தோல் நோய்கள், பெண்கள் சுகாதாரம், குழந்தை ஆரோக்கியம்</span></p>
+                                <p class="tamil-font mb-0"><strong data-tamil="மொழிகள்:" data-english="Languages:" data-hindi="भाषाएं:">மொழிகள்:</strong> <span data-tamil="தமிழ், ஆங்கிலம், தெலுங்கு" data-english="Tamil, English, Telugu" data-hindi="तमिल, अंग्रेजी, तेलुगु">தமிழ், ஆங்கிலம், தெலுங்கு</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <div class="practitioner-card">
+                        <div class="d-flex align-items-start">
+                            <img src="assets/img/doctor2.jpg" alt="Dr. Kumar" class="rounded-circle me-3" width="80" height="80">
+                            <div>
+                                <h5 class="tamil-font" data-tamil="வைத்தியர் குமார்" data-english="Dr. Kumar" data-hindi="डॉ. कुमार">வைத்தியர் குமார்</h5>
+                                <p class="tamil-font mb-2"><strong data-tamil="பட்டம்:" data-english="Qualification:" data-hindi="योग्यता:">பட்டம்:</strong> <span data-tamil="நாட்டுமருந்து விற்பன்னர் (30+ ஆண்டுகள் அனுபவம்)" data-english="Traditional Medicine Practitioner (30+ Years Experience)"
+                                        data-hindi="पारंपरिक चिकित्सा चिकित्सक (30+ वर्षों का अनुभव)">நாட்டுமருந்து விற்பன்னர் (30+ ஆண்டுகள் அனுபவம்)</span></p>
+                                <p class="tamil-font mb-2"><strong data-tamil="சிறப்பு:" data-english="Specialization:" data-hindi="विशेषज्ञता:">சிறப்பு:</strong> <span data-tamil="மூலிகை அடிப்படையிலான சிகிச்சைகள், வாழ்க்கை முறை ஆலோசனை" data-english="Herbal-based Treatments, Lifestyle Consultation"
+                                        data-hindi="हर्बल-आधारित उपचार, जीवनशैली परामर्श">மூலிகை அடிப்படையிலான சிகிச்சைகள், வாழ்க்கை முறை ஆலோசனை</span></p>
+                                <p class="tamil-font mb-0"><strong data-tamil="மொழிகள்:" data-english="Languages:" data-hindi="भाषाएं:">மொழிகள்:</strong> <span data-tamil="தமிழ், ஆங்கிலம், மலையாளம்" data-english="Tamil, English, Malayalam" data-hindi="तमिल, अंग्रेजी, मलयालम">தமிழ், ஆங்கிலம், மலையாளம்</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="practitioner-card">
+                        <div class="d-flex align-items-start">
+                            <img src="assets/img/doctor4.webp" alt="Dr. Geetha" class="rounded-circle me-3" width="80" height="80">
+                            <div>
+                                <h5 class="tamil-font" data-tamil="வைத்தியர் கீதா" data-english="Dr. Geetha" data-hindi="डॉ. गीता">வைத்தியர் கீதா</h5>
+                                <p class="tamil-font mb-2"><strong data-tamil="பட்டம்:" data-english="Qualification:" data-hindi="योग्यता:">பட்டம்:</strong> <span data-tamil="இயற்கை மருத்துவ நிபுணர் (15+ ஆண்டுகள் அனுபவம்)" data-english="Naturopathy Specialist (15+ Years Experience)"
+                                        data-hindi="प्राकृतिक चिकित्सा विशेषज्ञ (15+ वर्षों का अनुभव)">இயற்கை மருத்துவ நிபுணர் (15+ ஆண்டுகள் அனுபவம்)</span></p>
+                                <p class="tamil-font mb-2"><strong data-tamil="சிறப்பு:" data-english="Specialization:" data-hindi="विशेषज्ञता:">சிறப்பு:</strong> <span data-tamil="உணவு முறை ஆலோசனை, நாள்பட்ட நோய்கள், மன அழுத்த மேலாண்மை" data-english="Diet Consultation, Chronic Diseases, Stress Management"
+                                        data-hindi="आहार परामर्श, पुरानी बीमारियाँ, तनाव प्रबंधन">உணவு முறை ஆலோசனை, நாள்பட்ட நோய்கள், மன அழுத்த மேலாண்மை</span></p>
+                                <p class="tamil-font mb-0"><strong data-tamil="மொழிகள்:" data-english="Languages:" data-hindi="भाषाएं:">மொழிகள்:</strong> <span data-tamil="தமிழ், ஆங்கிலம், இந்தி" data-english="Tamil, English, Hindi" data-hindi="तमिल, अंग्रेजी, हिंदी">தமிழ், ஆங்கிலம், இந்தி</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Map Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="location-title" data-tamil="எங்கள் இடம்" data-english="Our Location" data-hindi="हमारा स्थान">எங்கள் இடம்</h2>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.008046273599!2d80.27085741538457!3d13.082566916578963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5268b3d14a03c7%3A0x2c8e5d5b5e5e5e5e!2sT.Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5 class="tamil-font" data-tamil="வழிகாட்டி" data-english="Directions" data-hindi="दिशा-निर्देश"><i class="fas fa-directions me-2"></i>வழிகாட்டி</h5>
+                            <p class="tamil-font" data-tamil="த.நகர் பேருந்து நிலையத்திலிருந்து 500 மீட்டர் தொலைவில் உள்ளோம். அண்ணா சாலையில் அமைந்துள்ளோம்." data-english="We are 500 meters from T.Nagar bus station. Located on Anna Road." data-hindi="हम टी.नगर बस स्टेशन से 500 मीटर की दूरी पर हैं। अन्ना रोड पर स्थित हैं।">த.நகர் பேருந்து நிலையத்திலிருந்து 500 மீட்டர் தொலைவில் உள்ளோம். அண்ணா சாலையில் அமைந்துள்ளோம்.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="tamil-font" data-tamil="பார்க்கிங் வசதி" data-english="Parking Facility" data-hindi="पार्किंग सुविधा"><i class="fas fa-parking me-2"></i>பார்க்கிங் வசதி</h5>
+                            <p class="tamil-font" data-tamil="மருத்துவமனைக்கு அருகில் இலவச பார்க்கிங் வசதி உள்ளது. 10 வாகனங்கள் வரை நிறுத்த வசதி உள்ளது." data-english="Free parking facility available near the hospital. Space for up to 10 vehicles." data-hindi="अस्पताल के पास निःशुल्क पार्किंग सुविधा उपलब्ध है। 10 वाहनों तक के लिए जगह है।">மருத்துவமனைக்கு அருகில் இலவச பார்க்கிங் வசதி உள்ளது. 10 வாகனங்கள் வரை நிறுத்த வசதி உள்ளது.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="faq-title" data-tamil="அடிக்கடி கேட்கப்படும் கேள்விகள்" data-english="Frequently Asked Questions" data-hindi="अक्सर पूछे जाने वाले प्रश्न">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-item">
+                        <div class="faq-question tamil-font" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            <i class="fas fa-chevron-down me-2"></i><span data-tamil="முதல் முறையாக வரும் நோயாளிகள் என்ன செய்ய வேண்டும்?" data-english="What should first-time patients do?" data-hindi="पहली बार आने वाले मरीजों को क्या करना चाहिए?">முதல் முறையாக வரும் நோயாளிகள் என்ன செய்ய வேண்டும்?</span>
+                        </div>
+                        <div class="collapse show" id="faq1">
+                            <div class="mt-2 tamil-font" data-tamil="முதல் முறையாக வரும் நோயாளிகள் முன்பதிவு செய்ய பரிந்துரைக்கப்படுகிறது. உங்கள் முந்தைய மருத்துவ ரெக்கார்டுகள், மருந்து பட்டியல் மற்றும் ஏதேனும் பரிசோதனை ரிப்போர்ட்டுகளை கொண்டு வரவும்." data-english="First-time patients are recommended to make an appointment. Bring your previous medical records, medication list and any test reports."
+                                data-hindi="पहली बार आने वाले मरीजों को अपॉइंटमेंट लेने की सलाह दी जाती है। अपने पिछले मेडिकल रिकॉर्ड, दवाओं की सूची और कोई भी टेस्ट रिपोर्ट लेकर आएं।">
+                                முதல் முறையாக வரும் நோயாளிகள் முன்பதிவு செய்ய பரிந்துரைக்கப்படுகிறது. உங்கள் முந்தைய மருத்துவ ரெக்கார்டுகள், மருந்து பட்டியல் மற்றும் ஏதேனும் பரிசோதனை ரிப்போர்ட்டுகளை கொண்டு வரவும்.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question tamil-font collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            <i class="fas fa-chevron-down me-2"></i><span data-tamil="ஆன்லைன் கன்சல்டேஷன் வசதி உள்ளதா?" data-english="Is online consultation available?" data-hindi="क्या ऑनलाइन परामर्श उपलब्ध है?">ஆன்லைன் கன்சல்டேஷன் வசதி உள்ளதா?</span>
+                        </div>
+                        <div class="collapse" id="faq2">
+                            <div class="mt-2 tamil-font" data-tamil="ஆம், ஆன்லைன் வீடியோ கன்சல்டேஷன் வசதி உள்ளது. முன்பதிவு செய்த பிறகு, வீடியோ கால் மூலம் ஆலோசனை பெறலாம். தொலைதூர பகுதிகளில் வசிக்கும் நோயாளிகளுக்கு இந்த வசதி மிகவும் பயனுள்ளதாக இருக்கும்." data-english="Yes, online video consultation facility is available. After booking an appointment, you can get consultation via video call. This facility is very useful for patients living in remote areas."
+                                data-hindi="हां, ऑनलाइन वीडियो परामर्श सुविधा उपलब्ध है। अपॉइंटमेंट बुक करने के बाद, आप वीडियो कॉल के माध्यम से परामर्श प्राप्त कर सकते हैं। दूरदराज के इलाकों में रहने वाले रोगियों के लिए यह सुविधा बहुत उपयोगी है।">
+                                ஆம், ஆன்லைன் வீடியோ கன்சல்டேஷன் வசதி உள்ளது. முன்பதிவு செய்த பிறகு, வீடியோ கால் மூலம் ஆலோசனை பெறலாம். தொலைதூர பகுதிகளில் வசிக்கும் நோயாளிகளுக்கு இந்த வசதி மிகவும் பயனுள்ளதாக இருக்கும்.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question tamil-font collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            <i class="fas fa-chevron-down me-2"></i><span data-tamil="சிகிச்சைக்கு என்ன விலை கட்டணம்?" data-english="What is the cost for treatment?" data-hindi="उपचार की लागत क्या है?">சிகிச்சைக்கு என்ன விலை கட்டணம்?</span>
+                        </div>
+                        <div class="collapse" id="faq3">
+                            <div class="mt-2 tamil-font" data-tamil="முதல் ஆலோசனைக்கு ₹500 முதல் ₹1000 வரை கட்டணம் உள்ளது. தொடர்ச்சியான சிகிச்சைகளுக்கு கட்டணம் குறைவாக இருக்கும். மூலிகை மருந்துகளின் விலை தனித்தனியாக கணக்கிடப்படும். பொருளாதார ரீதியாக பலவீனமானவர்களுக்கு சில சலுகைகள் உள்ளன."
+                                data-english="The fee for first consultation is ₹500 to ₹1000. The fee for continuous treatments will be less. The cost of herbal medicines is calculated separately. There are some concessions for economically weaker people."
+                                data-hindi="पहली परामर्श के लिए शुल्क ₹500 से ₹1000 तक है। निरंतर उपचारों के लिए शुल्क कम होगा। हर्बल दवाओं की लागत अलग से गणना की जाती है। आर्थिक रूप से कमजोर लोगों के लिए कुछ रियायतें हैं।">
+                                முதல் ஆலோசனைக்கு ₹500 முதல் ₹1000 வரை கட்டணம் உள்ளது. தொடர்ச்சியான சிகிச்சைகளுக்கு கட்டணம் குறைவாக இருக்கும். மூலிகை மருந்துகளின் விலை தனித்தனியாக கணக்கிடப்படும். பொருளாதார ரீதியாக பலவீனமானவர்களுக்கு சில சலுகைகள் உள்ளன.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question tamil-font collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            <i class="fas fa-chevron-down me-2"></i><span data-tamil="அவசர சிகிச்சை வசதி உள்ளதா?" data-english="Is emergency treatment available?" data-hindi="क्या आपातकालीन उपचार उपलब्ध है?">அவசர சிகிச்சை வசதி உள்ளதா?</span>
+                        </div>
+                        <div class="collapse" id="faq4">
+                            <div class="mt-2 tamil-font" data-tamil="ஆம், அவசர சிகிச்சை வசதி 24/7 கிடைக்கும். அவசர சந்தர்ப்பங்களில் நேரடியாக வரலாம் அல்லது தொலைபேசியில் தொடர்பு கொள்ளலாம். கடுமையான நில situationsகளில், நோயாளிகளை அருகிலுள்ள மருத்துவமனைக்கு குறிப்பு செய்யப்படும்." data-english="Yes, emergency treatment facility is available 24/7. In emergency situations, you can come directly or contact by phone. In severe situations, patients will be referred to the nearest hospital."
+                                data-hindi="हां, आपातकालीन उपचार सुविधा 24/7 उपलब्ध है। आपातकालीन स्थितियों में, आप सीधे आ सकते हैं या फोन पर संपर्क कर सकते हैं। गंभीर स्थितियों में, रोगियों को निकटतम अस्पताल में भेजा जाएगा।">
+                                ஆம், அவசர சிகிச்சை வசதி 24/7 கிடைக்கும். அவசர சந்தர்ப்பங்களில் நேரடியாக வரலாம் அல்லது தொலைபேசியில் தொடர்பு கொள்ளலாம். கடுமையான நில situationsகளில், நோயாளிகளை அருகிலுள்ள மருத்துவமனைக்கு குறிப்பு செய்யப்படும்.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="section-title tamil-font" id="social-title" data-tamil="சமூக ஊடகங்களில் எங்களை பின்தொடருங்கள்" data-english="Follow Us on Social Media" data-hindi="सोशल मीडिया पर हमें फॉलो करें">சமூக ஊடகங்களில் எங்களை பின்தொடருங்கள்</h2>
+            <p class="tamil-font mb-4" data-tamil="ஆரோக்கிய குறிப்புகள், மூலிகைகள் பற்றிய தகவல்கள் மற்றும் பயனுள்ள ஆலோசனைகளை பெற எங்களை பின்தொடருங்கள்" data-english="Follow us to get health tips, information about herbs and useful advice" data-hindi="स्वास्थ्य युक्तियाँ, जड़ी-बूटियों के बारे में जानकारी और उपयोगी सलाह प्राप्त करने के लिए हमें फॉलो करें">ஆரோக்கிய குறிப்புகள், மூலிகைகள் பற்றிய தகவல்கள் மற்றும் பயனுள்ள ஆலோசனைகளை பெற எங்களை பின்தொடருங்கள்</p>
+
+            <div class="social-links justify-content-center mb-4">
+                <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                <a href="https://web.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+            </div>
+
+            <p class="tamil-font">
+                <strong data-tamil="WhatsApp:" data-english="WhatsApp:" data-hindi="WhatsApp:">WhatsApp:</strong> +91 77081 45317 |
+                <strong data-tamil="Telegram:" data-english="Telegram:" data-hindi="Telegram:">Telegram:</strong> josephgoldwin |
+                <strong data-tamil="Newsletter:" data-english="Newsletter:" data-hindi="न्यूज़लेटर:">Newsletter:</strong> <span data-tamil="josephgoldwin98@gmail.com இல் பதிவு செய்யவும்" data-english="Register at josephgoldwin98@gmail.com" data-hindi="josephgoldwin98@gmail.com पर पंजीकरण करें">josephgoldwin98@gmail.com இல் பதிவு செய்யவும்</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 77081 45317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="remedies.html" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Switcher
+        const languageSelector = document.getElementById('languageSelector');
+        const translatable = document.querySelectorAll('[data-tamil]');
+
+        languageSelector.addEventListener('change', () => {
+            const lang = languageSelector.value;
+            translatable.forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    if (el.hasAttribute(`data-${lang}-placeholder`)) {
+                        el.setAttribute('placeholder', el.getAttribute(`data-${lang}-placeholder`));
+                    }
+                    el.innerText = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update page title
+            if (lang === 'tamil') {
+                document.title = 'தொடர்பு - நாட்டுமருந்து வைத்தியம்';
+            } else if (lang === 'english') {
+                document.title = 'Contact - Traditional Tamil Medicine';
+            } else if (lang === 'hindi') {
+                document.title = 'संपर्क - पारंपरिक तमिल चिकित्सा';
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--dark-green)';
+            } else {
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(this);
+
+            // Simple validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let valid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    valid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            if (!valid) {
+                alert('Please fill all required fields.');
+                return;
+            }
+
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert('Your consultation request has been submitted successfully! Our doctor will contact you within 24 hours.');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 2000);
+        });
+
+        // Phone call button
+        document.getElementById('call-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Do you want to call +91 77081 45317?')) {
+                window.location.href = 'tel:+917708145317';
+            }
+        });
+
+        // Email button
+        document.getElementById('email-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'mailto:josephgoldwin98@gmail.com?subject=Traditional Tamil Medicine - Inquiry&body=Hello,%0D%0A%0D%0AI would like to inquire about Traditional Tamil Medicine.%0D%0A%0D%0AThanks';
+        });
+
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (this.classList.contains('collapsed')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மூலிகைகள் - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url("assets/img/bg_herbs.jpg");
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .herb-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+        }
+        
+        .herb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .herb-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .herb-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .herb-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .usage-card {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .preparation-method {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .safety-alert {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .herb-category {
+            background-color: var(--light-gold);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .filter-buttons {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .filter-btn {
+            margin: 5px;
+            border-radius: 20px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            width: 140px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .language-selector option {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+        
+        .herb-details {
+            display: none;
+        }
+        
+        .herb-active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="about-link" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="herbs.html" id="herbs-link" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medical_methods.html" id="treatments-link" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link" data-tamil="தொடர்பு" data-english="Contact" data-hindi="संपर्क">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" id="register-link" data-tamil="பதிவு" data-english="Register" data-hindi="पंजीकरण">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link" data-tamil="உள்நுழைவு" data-english="Login" data-hindi="लॉगिन">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title" data-tamil="மூலிகைகள்" data-english="Medicinal Herbs" data-hindi="औषधीय जड़ी बूटियाँ">மூலிகைகள்</h1>
+            <p class="lead mb-4" id="hero-subtitle" data-tamil="நாட்டுமருந்து வைத்தியத்தில் பயன்படுத்தப்படும் முக்கியமான மூலிகைகள் மற்றும் அவற்றின் மருத்துவ குணங்கள்" data-english="Important herbs used in traditional Tamil medicine and their medicinal properties"
+                data-hindi="पारंपरिक तमिल चिकित्सा में प्रयुक्त महत्वपूर्ण जड़ी-बूटियाँ और उनके औषधीय गुण">நாட்டுமருந்து வைத்தியத்தில் பயன்படுத்தப்படும் முக்கியமான மூலிகைகள் மற்றும் அவற்றின் மருத்துவ குணங்கள்</p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title tamil-font" id="intro-title" data-tamil="மூலிகைகளின் முக்கியத்துவம்" data-english="Importance of Medicinal Herbs" data-hindi="औषधीय जड़ी बूटियों का महत्व">மூலிகைகளின் முக்கியத்துவம்</h2>
+                    <p class="tamil-font" id="intro-text-1" data-tamil="மூலிகைகள் நாட்டுமருந்து வைத்தியத்தின் இதயமாகும். இயற்கையில் கிடைக்கும் இந்த மூலிகைகள் பல்வேறு நோய்களை குணப்படுத்துவதில் முக்கிய பங்கு வகிக்கின்றன. தமிழ்நாட்டின் பல பகுதிகளில் வளரும் இந்த மூலிகைகள் நமது முன்னோர்களால் நூற்றாண்டுகளாக பயன்படுத்தப்பட்டு வருகின்றன."
+                        data-english="Herbs are the heart of traditional Tamil medicine. These naturally available herbs play a vital role in curing various diseases. These herbs growing in various parts of Tamil Nadu have been used by our ancestors for centuries."
+                        data-hindi="जड़ी-बूटियाँ पारंपरिक तमिल चिकित्सा का हृदय हैं। ये प्राकृतिक रूप से उपलब्ध जड़ी-बूटियाँ विभिन्न रोगों को ठीक करने में महत्वपूर्ण भूमिका निभाती हैं। तमिलनाडु के विभिन्न हिस्सों में उगने वाली इन जड़ी-बूटियों का हमारे पूर्वजों द्वारा सदियों से उपयोग किया जाता रहा है।">மூலிகைகள் நாட்டுமருந்து வைத்தியத்தின் இதயமாகும். இயற்கையில் கிடைக்கும் இந்த மூலிகைகள் பல்வேறு நோய்களை குணப்படுத்துவதில் முக்கிய பங்கு வகிக்கின்றன. தமிழ்நாட்டின் பல பகுதிகளில் வளரும் இந்த மூலிகைகள் நமது முன்னோர்களால் நூற்றாண்டுகளாக
+                        பயன்படுத்தப்பட்டு வருகின்றன.</p>
+
+                    <p class="tamil-font" id="intro-text-2" data-tamil="ஒவ்வொரு மூலிகையும் அதன் தனித்துவமான மருத்துவ குணங்களைக் கொண்டுள்ளது. சரியான அறிவோடும், சரியான அளவோடும் பயன்படுத்தப்படும் போது இவை பல நோய்களுக்கு சிறந்த மருந்தாக செயல்படுகின்றன." data-english="Each herb has its unique medicinal properties. When used with proper knowledge and in the right quantity, these act as excellent medicine for many diseases."
+                        data-hindi="प्रत्येक जड़ी-बूटी के अपने अद्वितीय औषधीय गुण होते हैं। उचित ज्ञान और सही मात्रा में उपयोग किए जाने पर ये कई बीमारियों के लिए उत्कृष्ट दवा के रूप में कार्य करती हैं।">ஒவ்வொரு மூலிகையும் அதன் தனித்துவமான மருத்துவ குணங்களைக் கொண்டுள்ளது. சரியான அறிவோடும், சரியான அளவோடும் பயன்படுத்தப்படும் போது இவை பல நோய்களுக்கு சிறந்த மருந்தாக செயல்படுகின்றன.</p>
+
+                    <div class="usage-card">
+                        <h5 class="tamil-font" id="usage-title" data-tamil="மூலிகைகளைப் பயன்படுத்தும் முறைகள்" data-english="Methods of Using Herbs" data-hindi="जड़ी बूटियों के उपयोग के तरीके"><i class="fas fa-lightbulb me-2"></i>மூலிகைகளைப் பயன்படுத்தும் முறைகள்</h5>
+                        <ul class="tamil-font mb-0" id="usage-list">
+                            <li data-tamil="கஷாயம் (மூலிகை குடிநீர்)" data-english="Kashayam (Herbal Decoction)" data-hindi="काढ़ा (हर्बल काढ़ा)">கஷாயம் (மூலிகை குடிநீர்)</li>
+                            <li data-tamil="களிம்பு (பூச்சு மருந்து)" data-english="Kalimbu (Topical Application)" data-hindi="लेप (टॉपिकल एप्लिकेशन)">களிம்பு (பூச்சு மருந்து)</li>
+                            <li data-tamil="தூள் (பொடி மருந்து)" data-english="Thool (Powder Medicine)" data-hindi="चूर्ण (पाउडर दवा)">தூள் (பொடி மருந்து)</li>
+                            <li data-tamil="லேகியம் (மருந்து பாகு)" data-english="Leghiyam (Medicinal Paste)" data-hindi="लेह्य (औषधीय पेस्ट)">லேகியம் (மருந்து பாகு)</li>
+                            <li data-tamil="தைலம் (எண்ணெய்)" data-english="Thailam (Oil)" data-hindi="तेल">தைலம் (எண்ணெய்)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/img/kashayam.jpg" alt="Medicinal Herbs" class="img-fluid rounded shadow" width="400px" height="300px">
+
+                    <div class="safety-alert mt-4">
+                        <h5 class="tamil-font" id="safety-title" data-tamil="முக்கியமான எச்சரிக்கை" data-english="Important Warning" data-hindi="महत्वपूर्ण चेतावनी"><i class="fas fa-exclamation-triangle me-2"></i>முக்கியமான எச்சரிக்கை</h5>
+                        <p class="tamil-font mb-0" id="safety-text" data-tamil="மூலிகைகளை பயன்படுத்துவதற்கு முன் அனுபவம் வாய்ந்த வைத்தியரிடம் கலந்தாலோசிக்கவும். சில மூலிகைகள் மற்ற மருந்துகளுடன் தொடர்பு கொள்ளக்கூடும். கர்ப்ப காலத்தில் கவனமாக பயன்படுத்தவும்." data-english="Consult an experienced physician before using herbs. Some herbs may interact with other medications. Use with caution during pregnancy."
+                            data-hindi="जड़ी-बूटियों का उपयोग करने से पहले अनुभवी चिकित्सक से परामर्श लें। कुछ जड़ी-बूटियाँ अन्य दवाओं के साथ प्रतिक्रिया कर सकती हैं। गर्भावस्था के दौरान सावधानी से उपयोग करें।">மூலிகைகளை பயன்படுத்துவதற்கு முன் அனுபவம் வாய்ந்த வைத்தியரிடம் கலந்தாலோசிக்கவும். சில மூலிகைகள் மற்ற மருந்துகளுடன் தொடர்பு கொள்ளக்கூடும். கர்ப்ப காலத்தில் கவனமாக பயன்படுத்தவும்.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Herb Filter Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="filter-title" data-tamil="மூலிகைகளை ஆராயுங்கள்" data-english="Explore Herbs" data-hindi="जड़ी बूटियों का अन्वेषण करें">மூலிகைகளை ஆராயுங்கள்</h2>
+
+            <div class="filter-buttons">
+                <button class="btn btn-outline-success filter-btn active" data-filter="all" id="filter-all">
+                    <i class="fas fa-seedling me-2"></i><span data-tamil="அனைத்தும்" data-english="All" data-hindi="सभी">அனைத்தும்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="respiratory" id="filter-respiratory">
+                    <i class="fas fa-lungs me-2"></i><span data-tamil="சுவாசக் கோளாறுகள்" data-english="Respiratory Issues" data-hindi="श्वसन संबंधी समस्याएं">சுவாசக் கோளாறுகள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="digestive" id="filter-digestive">
+                    <i class="fas fa-stomach me-2"></i><span data-tamil="செரிமானக் கோளாறுகள்" data-english="Digestive Issues" data-hindi="पाचन संबंधी समस्याएं">செரிமானக் கோளாறுகள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="skin" id="filter-skin">
+                    <i class="fas fa-hand-holding-heart me-2"></i><span data-tamil="தோல் நோய்கள்" data-english="Skin Diseases" data-hindi="त्वचा रोग">தோல் நோய்கள்</span>
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-filter="immunity" id="filter-immunity">
+                    <i class="fas fa-shield-virus me-2"></i><span data-tamil="நோய் எதிர்ப்பு சக்தி" data-english="Immunity" data-hindi="रोग प्रतिरोधक क्षमता">நோய் எதிர்ப்பு சக்தி</span>
+                </button>
+            </div>
+
+            <div class="row g-4" id="herbs-container">
+                <!-- Herb 1 -->
+                <div class="col-md-6 col-lg-4" data-category="respiratory immunity">
+                    <div class="card herb-card">
+                        <img src="assets/img/tulsi.jpg" class="card-img-top" alt="Tulsi">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="சுவாசக் கோளாறுகள் | நோய் எதிர்ப்பு சக்தி" data-english="Respiratory Issues | Immunity" data-hindi="श्वसन संबंधी समस्याएं | रोग प्रतिरोधक क्षमता">சுவாசக் கோளாறுகள் | நோய் எதிர்ப்பு சக்தி</span>
+                            <h5 class="card-title tamil-font" data-tamil="துளசி" data-english="Tulsi" data-hindi="तुलसी">துளசி</h5>
+                            <p class="card-text tamil-font" data-tamil="துளசி சுவாச கோளாறுகள், காய்ச்சல், இருமல் மற்றும் தலைவலிக்கு பயன்படுத்தப்படுகிறது. நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்." data-english="Tulsi is used for respiratory disorders, fever, cough and headache. Boosts immunity."
+                                data-hindi="तुलसी का उपयोग श्वसन संबंधी विकारों, बुखार, खांसी और सिरदर्द के लिए किया जाता है। प्रतिरक्षा को बढ़ाता है।">துளசி சுவாச கோளாறுகள், காய்ச்சல், இருமல் மற்றும் தலைவலிக்கு பயன்படுத்தப்படுகிறது. நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="tulsi" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Herb 2 -->
+                <div class="col-md-6 col-lg-4" data-category="skin digestive">
+                    <div class="card herb-card">
+                        <img src="assets/img/aloe_vera.jpg" class="card-img-top" alt="Aloe Vera">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="தோல் நோய்கள் | செரிமானக் கோளாறுகள்" data-english="Skin Diseases | Digestive Issues" data-hindi="त्वचा रोग | पाचन संबंधी समस्याएं">தோல் நோய்கள் | செரிமானக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="கற்றாழை" data-english="Aloe Vera" data-hindi="एलोवेरा">கற்றாழை</h5>
+                            <p class="card-text tamil-font" data-tamil="கற்றாழை தோல் நோய்கள், காயங்கள், எரிச்சல் மற்றும் செரிமான பிரச்சனைகளுக்கு பயனுள்ளதாக இருக்கிறது." data-english="Aloe Vera is beneficial for skin diseases, wounds, irritation and digestive problems." data-hindi="एलोवेरा त्वचा रोगों, घावों, जलन और पाचन समस्याओं के लिए फायदेमंद है।">கற்றாழை தோல் நோய்கள், காயங்கள், எரிச்சல் மற்றும் செரிமான பிரச்சனைகளுக்கு பயனுள்ளதாக இருக்கிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="aloe" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Herb 3 -->
+                <div class="col-md-6 col-lg-4" data-category="immunity skin">
+                    <div class="card herb-card">
+                        <img src="assets/img/turmeric.jpg" class="card-img-top" alt="Turmeric">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="நோய் எதிர்ப்பு சக்தி | தோல் நோய்கள்" data-english="Immunity | Skin Diseases" data-hindi="रोग प्रतिरोधक क्षमता | त्वचा रोग">நோய் எதிர்ப்பு சக்தி | தோல் நோய்கள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="மஞ்சள்" data-english="Turmeric" data-hindi="हल्दी">மஞ்சள்</h5>
+                            <p class="card-text tamil-font" data-tamil="மஞ்சள் எரிச்சல் குறைப்பு, நோய் எதிர்ப்பு சக்தி மற்றும் காயங்களை குணப்படுத்தும் தன்மைக்கு பிரசித்தி பெற்றது." data-english="Turmeric is famous for its anti-inflammatory properties, immunity boosting and wound healing abilities."
+                                data-hindi="हल्दी अपने विरोधी भड़काऊ गुणों, प्रतिरक्षा बढ़ाने और घाव भरने की क्षमताओं के लिए प्रसिद्ध है।">மஞ்சள் எரிச்சல் குறைப்பு, நோய் எதிர்ப்பு சக்தி மற்றும் காயங்களை குணப்படுத்தும் தன்மைக்கு பிரசித்தி பெற்றது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="turmeric" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Herb 4 -->
+                <div class="col-md-6 col-lg-4" data-category="digestive respiratory">
+                    <div class="card herb-card">
+                        <img src="assets/img/ginger.jpg" class="card-img-top" alt="Ginger">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="செரிமானக் கோளாறுகள் | சுவாசக் கோளாறுகள்" data-english="Digestive Issues | Respiratory Issues" data-hindi="पाचन संबंधी समस्याएं | श्वसन संबंधी समस्याएं">செரிமானக் கோளாறுகள் | சுவாசக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="இஞ்சி" data-english="Ginger" data-hindi="अदरक">இஞ்சி</h5>
+                            <p class="card-text tamil-font" data-tamil="இஞ்சி செரிமான பிரச்சனைகள், காய்ச்சல், இருமல் மற்றும் வாந்தி பேதிக்கு பயன்படுத்தப்படுகிறது." data-english="Ginger is used for digestive problems, fever, cough and vomiting-diarrhea." data-hindi="अदरक का उपयोग पाचन समस्याओं, बुखार, खांसी और उल्टी-दस्त के लिए किया जाता है।">இஞ்சி செரிமான பிரச்சனைகள், காய்ச்சல், இருமல் மற்றும் வாந்தி பேதிக்கு பயன்படுத்தப்படுகிறது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="ginger" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Herb 5 -->
+                <div class="col-md-6 col-lg-4" data-category="digestive immunity">
+                    <div class="card herb-card">
+                        <img src="assets/img/amla.jpg" class="card-img-top" alt="Amla">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="செரிமானக் கோளாறுகள் | நோய் எதிர்ப்பு சக்தி" data-english="Digestive Issues | Immunity" data-hindi="पाचन संबंधी समस्याएं | रोग प्रतिरोधक क्षमता">செரிமானக் கோளாறுகள் | நோய் எதிர்ப்பு சக்தி</span>
+                            <h5 class="card-title tamil-font" data-tamil="நெல்லி" data-english="Amla" data-hindi="आंवला">நெல்லி</h5>
+                            <p class="card-text tamil-font" data-tamil="நெல்லி வைட்டமின் சி நிறைந்தது. இது நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும் மற்றும் செரிமானத்தை சீராக்கும்." data-english="Amla is rich in Vitamin C. It boosts immunity and regulates digestion." data-hindi="आंवला विटामिन सी से भरपूर होता है। यह प्रतिरक्षा को बढ़ाता है और पाचन को नियंत्रित करता है।">நெல்லி வைட்டமின் சி நிறைந்தது. இது நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும் மற்றும் செரிமானத்தை சீராக்கும்.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="amla" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Herb 6 -->
+                <div class="col-md-6 col-lg-4" data-category="skin respiratory">
+                    <div class="card herb-card">
+                        <img src="assets/img/neem.jpg" class="card-img-top" alt="Neem">
+                        <div class="card-body">
+                            <span class="herb-category" data-tamil="தோல் நோய்கள் | சுவாசக் கோளாறுகள்" data-english="Skin Diseases | Respiratory Issues" data-hindi="त्वचा रोग | श्वसन संबंधी समस्याएं">தோல் நோய்கள் | சுவாசக் கோளாறுகள்</span>
+                            <h5 class="card-title tamil-font" data-tamil="வேம்பு" data-english="Neem" data-hindi="नीम">வேம்பு</h5>
+                            <p class="card-text tamil-font" data-tamil="வேம்பு தோல் நோய்கள், காய்ச்சல், மற்றும் இரத்த சுத்திகரிப்புக்கு பயன்படுத்தப்படுகிறது. நுண்ணுயிர் எதிர்ப்பு குணங்களைக் கொண்டது." data-english="Neem is used for skin diseases, fever, and blood purification. Has antimicrobial properties."
+                                data-hindi="नीम का उपयोग त्वचा रोगों, बुखार और रक्त शुद्धिकरण के लिए किया जाता है। रोगाणुरोधी गुण होते हैं।">வேம்பு தோல் நோய்கள், காய்ச்சல், மற்றும் இரத்த சுத்திகரிப்புக்கு பயன்படுத்தப்படுகிறது. நுண்ணுயிர் எதிர்ப்பு குணங்களைக் கொண்டது.</p>
+                            <button class="btn btn-sm btn-success tamil-font learn-more" data-herb="neem" data-tamil="மேலும் அறிக" data-english="Learn More" data-hindi="और जानें">மேலும் அறிக</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Herb Details Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="details-title" data-tamil="மூலிகைகளின் விரிவான தகவல்கள்" data-english="Detailed Information About Herbs" data-hindi="जड़ी बूटियों के बारे में विस्तृत जानकारी">மூலிகைகளின் விரிவான தகவல்கள்</h2>
+
+            <!-- Tulsi Details -->
+            <div class="herb-details herb-active" id="tulsi-details">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <img src="assets/img/tulsi1.jpg" alt="Tulsi" class="img-fluid rounded shadow" height="300px" width="400px">
+                    </div>
+                    <div class="col-lg-8">
+                        <h3 class="tamil-font" data-tamil="துளசி" data-english="Tulsi" data-hindi="तुलसी">துளசி</h3>
+                        <p class="tamil-font" data-tamil="துளசி (Ocimum sanctum) இந்தியாவில் புனிதமான தாவரமாகக் கருதப்படுகிறது. இது அதன் மருத்துவ குணங்களுக்காக நூற்றாண்டுகளாக பயன்படுத்தப்பட்டு வருகிறது." data-english="Tulsi (Ocimum sanctum) is considered a sacred plant in India. It has been used for centuries for its medicinal properties."
+                            data-hindi="तुलसी (ओसीमम सैंक्टम) को भारत में एक पवित्र पौधा माना जाता है। इसके औषधीय गुणों के लिए सदियों से इसका उपयोग किया जाता रहा है।">துளசி (Ocimum sanctum) இந்தியாவில் புனிதமான தாவரமாகக் கருதப்படுகிறது. இது அதன் மருத்துவ குணங்களுக்காக நூற்றாண்டுகளாக பயன்படுத்தப்பட்டு வருகிறது.</p>
+
+                        <h5 class="tamil-font mt-4" data-tamil="மருத்துவ பயன்கள்:" data-english="Medicinal Benefits:" data-hindi="औषधीय लाभ:">மருத்துவ பயன்கள்:</h5>
+                        <ul class="benefits-list tamil-font" id="tulsi-benefits">
+                            <li data-tamil="சுவாச கோளாறுகளை குணப்படுத்தும்" data-english="Cures respiratory disorders" data-hindi="श्वसन संबंधी विकारों को ठीक करता है">சுவாச கோளாறுகளை குணப்படுத்தும்</li>
+                            <li data-tamil="காய்ச்சல் மற்றும் இருமலுக்கு நிவாரணம் அளிக்கும்" data-english="Provides relief from fever and cough" data-hindi="बुखार और खांसी से राहत प्रदान करता है">காய்ச்சல் மற்றும் இருமலுக்கு நிவாரணம் அளிக்கும்</li>
+                            <li data-tamil="நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்" data-english="Increases immunity" data-hindi="प्रतिरक्षा बढ़ाता है">நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்</li>
+                            <li data-tamil="மன அழுத்தத்தை குறைக்கும்" data-english="Reduces stress" data-hindi="तनाव कम करता है">மன அழுத்தத்தை குறைக்கும்</li>
+                            <li data-tamil="இரத்த சர்க்கரை அளவை கட்டுப்படுத்தும்" data-english="Controls blood sugar levels" data-hindi="रक्त शर्करा के स्तर को नियंत्रित करता है">இரத்த சர்க்கரை அளவை கட்டுப்படுத்தும்</li>
+                        </ul>
+
+                        <div class="preparation-method tamil-font">
+                            <h6><i class="fas fa-mortar-pestle me-2"></i><span data-tamil="பயன்படுத்தும் முறை:" data-english="Usage Method:" data-hindi="उपयोग विधि:">பயன்படுத்தும் முறை:</span></h6>
+                            <p data-tamil="5-6 துளசி இலைகளை எடுத்து, 1 கப் தண்ணீரில் 5 நிமிடம் கொதிக்க வைத்து, வடிகட்டி தேனுடன் சேர்த்து குடிக்கவும். இது காய்ச்சல் மற்றும் இருமலுக்கு நிவாரணம் அளிக்கும்." data-english="Take 5-6 tulsi leaves, boil in 1 cup of water for 5 minutes, filter and drink with honey. This provides relief from fever and cough."
+                                data-hindi="5-6 तुलसी के पत्ते लें, 1 कप पानी में 5 मिनट तक उबालें, छानकर शहद के साथ पिएं। यह बुखार और खांसी से राहत देता है।">5-6 துளசி இலைகளை எடுத்து, 1 கப் தண்ணீரில் 5 நிமிடம் கொதிக்க வைத்து, வடிகட்டி தேனுடன் சேர்த்து குடிக்கவும். இது காய்ச்சல் மற்றும் இருமலுக்கு நிவாரணம் அளிக்கும்.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aloe Vera Details -->
+            <div class="herb-details" id="aloe-details">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <img src="https://images.unsplash.com/photo-1615485500608-20c80ce4d7ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aloe Vera" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-lg-8">
+                        <h3 class="tamil-font" data-tamil="கற்றாழை" data-english="Aloe Vera" data-hindi="एलोवेरा">கற்றாழை</h3>
+                        <p class="tamil-font" data-tamil="கற்றாழை (Aloe vera) ஒரு மருத்துவ தாவரமாக பல நூற்றாண்டுகளாக பயன்படுத்தப்பட்டு வருகிறது. இதன் இலைகளில் உள்ள ஜெல் பல மருத்துவ குணங்களைக் கொண்டுள்ளது." data-english="Aloe vera has been used as a medicinal plant for many centuries. The gel in its leaves has many medicinal properties."
+                            data-hindi="एलोवेरा का उपयोग कई सदियों से एक औषधीय पौधे के रूप में किया जाता रहा है। इसकी पत्तियों में मौजूद जेल में कई औषधीय गुण होते हैं।">கற்றாழை (Aloe vera) ஒரு மருத்துவ தாவரமாக பல நூற்றாண்டுகளாக பயன்படுத்தப்பட்டு வருகிறது. இதன் இலைகளில் உள்ள ஜெல் பல மருத்துவ குணங்களைக் கொண்டுள்ளது.</p>
+
+                        <h5 class="tamil-font mt-4" data-tamil="மருத்துவ பயன்கள்:" data-english="Medicinal Benefits:" data-hindi="औषधीय लाभ:">மருத்துவ பயன்கள்:</h5>
+                        <ul class="benefits-list tamil-font" id="aloe-benefits">
+                            <li data-tamil="தோல் எரிச்சல் மற்றும் காயங்களை குணப்படுத்தும்" data-english="Heals skin irritation and wounds" data-hindi="त्वचा की जलन और घावों को ठीक करता है">தோல் எரிச்சல் மற்றும் காயங்களை குணப்படுத்தும்</li>
+                            <li data-tamil="செரிமான பிரச்சனைகளை தீர்க்கும்" data-english="Solves digestive problems" data-hindi="पाचन संबंधी समस्याओं को हल करता है">செரிமான பிரச்சனைகளை தீர்க்கும்</li>
+                            <li data-tamil="முகப்பரு மற்றும் தோல் கோளாறுகளை குணப்படுத்தும்" data-english="Cures acne and skin disorders" data-hindi="मुंहासे और त्वचा विकारों को ठीक करता है">முகப்பரு மற்றும் தோல் கோளாறுகளை குணப்படுத்தும்</li>
+                            <li data-tamil="முடி வளர்ச்சியை ஊக்குவிக்கும்" data-english="Promotes hair growth" data-hindi="बालों के विकास को बढ़ावा देता है">முடி வளர்ச்சியை ஊக்குவிக்கும்</li>
+                            <li data-tamil="உடல் எடையை கட்டுப்படுத்தும்" data-english="Controls body weight" data-hindi="शरीर के वजन को नियंत्रित करता है">உடல் எடையை கட்டுப்படுத்தும்</li>
+                        </ul>
+
+                        <div class="preparation-method tamil-font">
+                            <h6><i class="fas fa-mortar-pestle me-2"></i><span data-tamil="பயன்படுத்தும் முறை:" data-english="Usage Method:" data-hindi="उपयोग विधि:">பயன்படுத்தும் முறை:</span></h6>
+                            <p data-tamil="கற்றாழை இலையை வெட்டி, உள்ளே உள்ள ஜெல்லை எடுத்து, தேவையான பகுதியில் பூசவும். செரிமானத்திற்கு, 1 டீஸ்பூன் ஜெல்லை தேனுடன் சேர்த்து உட்கொள்ளவும்." data-english="Cut the aloe vera leaf, take the gel inside and apply on the required area. For digestion, consume 1 teaspoon of gel with honey."
+                                data-hindi="एलोवेरा की पत्ती काटें, अंदर का जेल निकालकर आवश्यक स्थान पर लगाएं। पाचन के लिए, 1 चम्मच जेल शहद के साथ लें।">கற்றாழை இலையை வெட்டி, உள்ளே உள்ள ஜெல்லை எடுத்து, தேவையான பகுதியில் பூசவும். செரிமானத்திற்கு, 1 டீஸ்பூன் ஜெல்லை தேனுடன் சேர்த்து உட்கொள்ளவும்.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More herb details would go here -->
+
+        </div>
+    </section>
+
+    <!-- Harvesting and Storage Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="harvest-title" data-tamil="மூலிகைகளை அறுவடை செய்தல் மற்றும் சேமித்தல்" data-english="Harvesting and Storing Herbs" data-hindi="जड़ी बूटियों की कटाई और भंडारण">மூலிகைகளை அறுவடை செய்தல் மற்றும் சேமித்தல்</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="usage-card">
+                        <h5 class="tamil-font" id="harvest-tips-title" data-tamil="அறுவடை செய்வதற்கான உதவிக்குறிப்புகள்" data-english="Harvesting Tips" data-hindi="कटाई के सुझाव"><i class="fas fa-clipboard-list me-2"></i>அறுவடை செய்வதற்கான உதவிக்குறிப்புகள்</h5>
+                        <ul class="tamil-font" id="harvest-tips">
+                            <li data-tamil="மூலிகைகளை காலையில் அறுவடை செய்யவும்" data-english="Harvest herbs in the morning" data-hindi="जड़ी बूटियों की सुबह में कटाई करें">மூலிகைகளை காலையில் அறுவடை செய்யவும்</li>
+                            <li data-tamil="மழைக்காலங்களில் அறுவடை செய்ய தவிர்க்கவும்" data-english="Avoid harvesting during rainy seasons" data-hindi="बरसात के मौसम में कटाई से बचें">மழைக்காலங்களில் அறுவடை செய்ய தவிர்க்கவும்</li>
+                            <li data-tamil="சுத்தமான கருவிகளை மட்டும் பயன்படுத்தவும்" data-english="Use only clean tools" data-hindi="केवल साफ उपकरणों का उपयोग करें">சுத்தமான கருவிகளை மட்டும் பயன்படுத்தவும்</li>
+                            <li data-tamil="மூலிகைகளின் வேர்களை அறுவடை செய்யும் போது கவனமாக இருங்கள்" data-english="Be careful when harvesting herb roots" data-hindi="जड़ी बूटियों की जड़ों की कटाई करते समय सावधान रहें">மூலிகைகளின் வேர்களை அறுவடை செய்யும் போது கவனமாக இருங்கள்</li>
+                            <li data-tamil="அறுவடை செய்த மூலிகைகளை உடனடியாக பயன்படுத்தவும் அல்லது சேமிக்கவும்" data-english="Use or store harvested herbs immediately" data-hindi="कटी हुई जड़ी बूटियों को तुरंत उपयोग करें या स्टोर करें">அறுவடை செய்த மூலிகைகளை உடனடியாக பயன்படுத்தவும் அல்லது சேமிக்கவும்</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="usage-card">
+                        <h5 class="tamil-font" id="storage-title" data-tamil="சேமிப்பு முறைகள்" data-english="Storage Methods" data-hindi="भंडारण विधियाँ"><i class="fas fa-box me-2"></i>சேமிப்பு முறைகள்</h5>
+                        <ul class="tamil-font" id="storage-methods">
+                            <li data-tamil="மூலிகைகளை நிழலில் உலர்த்தி சேமிக்கவும்" data-english="Dry herbs in shade and store" data-hindi="जड़ी बूटियों को छाया में सुखाकर स्टोर करें">மூலிகைகளை நிழலில் உலர்த்தி சேமிக்கவும்</li>
+                            <li data-tamil="காற்று புகாத கொள்கலன்களில் சேமிக்கவும்" data-english="Store in airtight containers" data-hindi="एयरटाइट कंटेनरों में स्टोर करें">காற்று புகாத கொள்கலன்களில் சேமிக்கவும்</li>
+                            <li data-tamil="வெளிர் நிற கண்ணாடி ஜாடிகளை பயன்படுத்தவும்" data-english="Use light colored glass jars" data-hindi="हल्के रंग के ग्लास जार का उपयोग करें">வெளிர் நிற கண்ணாடி ஜாடிகளை பயன்படுத்தவும்</li>
+                            <li data-tamil="ஈரப்பதம் இல்லாத குளிர்ந்த இடத்தில் சேமிக்கவும்" data-english="Store in a cool, dry place" data-hindi="एक ठंडी, सूखी जगह में स्टोर करें">ஈரப்பதம் இல்லாத குளிர்ந்த இடத்தில் சேமிக்கவும்</li>
+                            <li data-tamil="மூலிகை தூள்களை 6 மாதங்களுக்குள் பயன்படுத்தவும்" data-english="Use herb powders within 6 months" data-hindi="जड़ी बूटी पाउडर 6 महीने के भीतर उपयोग करें">மூலிகை தூள்களை 6 மாதங்களுக்குள் பயன்படுத்தவும்</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="safety-alert mt-4">
+                <h5 class="tamil-font" id="storage-alert-title" data-tamil="கவனத்தில் கொள்ளவும்" data-english="Please Note" data-hindi="कृपया ध्यान दें"><i class="fas fa-exclamation-circle me-2"></i>கவனத்தில் கொள்ளவும்</h5>
+                <p class="tamil-font mb-0" data-tamil="மூலிகைகளை சேமிக்கும் போது அவை கரைந்து போகாமல் பார்த்துக்கொள்ளவும். மூலிகைகளின் தரம் குறையும் போது அவற்றை பயன்படுத்த வேண்டாம். எப்போதும் புதிய மூலிகைகளை பயன்படுத்துவது நல்லது." data-english="When storing herbs, make sure they don't get spoiled. Do not use herbs when their quality deteriorates. It is always good to use fresh herbs."
+                    data-hindi="जड़ी बूटियों को स्टोर करते समय सुनिश्चित करें कि वे खराब न हों। गुणवत्ता खराब होने पर जड़ी बूटियों का उपयोग न करें। ताजी जड़ी बूटियों का उपयोग करना हमेशा अच्छा होता है।">மூலிகைகளை சேமிக்கும் போது அவை கரைந்து போகாமல் பார்த்துக்கொள்ளவும். மூலிகைகளின் தரம் குறையும் போது அவற்றை பயன்படுத்த வேண்டாம். எப்போதும் புதிய மூலிகைகளை பயன்படுத்துவது நல்லது.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 7708145317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="services.html" data-tamil="சேவைகள்" data-english="Services" data-hindi="सेवाएँ">சேவைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Switcher
+        const languageSelector = document.getElementById('languageSelector');
+        const translatable = document.querySelectorAll('[data-tamil]');
+
+        languageSelector.addEventListener('change', () => {
+            const lang = languageSelector.value;
+            translatable.forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    el.innerText = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update page title
+            if (lang === 'tamil') {
+                document.title = 'மூலிகைகள் - நாட்டுமருந்து வைத்தியம்';
+            } else if (lang === 'english') {
+                document.title = 'Medicinal Herbs - Traditional Tamil Medicine';
+            } else if (lang === 'hindi') {
+                document.title = 'औषधीय जड़ी बूटियाँ - पारंपरिक तमिल चिकित्सा';
+            }
+        });
+
+        // Filter Herbs
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const herbCards = document.querySelectorAll('#herbs-container > div');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                herbCards.forEach(card => {
+                    if (filter === "all" || card.getAttribute('data-category').includes(filter)) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // Learn More Toggle
+        const learnMoreBtns = document.querySelectorAll('.learn-more');
+        const herbDetails = document.querySelectorAll('.herb-details');
+
+        learnMoreBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const herbId = btn.getAttribute('data-herb') + "-details";
+
+                herbDetails.forEach(detail => {
+                    detail.classList.remove('herb-active');
+                });
+
+                document.getElementById(herbId).classList.add('herb-active');
+                window.scrollTo({
+                    top: document.getElementById(herbId).offsetTop - 100,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>பாதுகாப்பு - நாட்டுமருந்து வைத்தியம்</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --gold: #ffa000;
+            --light-gold: #ffecb3;
+            --danger-red: #dc3545;
+            --warning-orange: #fd7e14;
+        }
+        
+        body {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .tamil-font {
+            font-family: 'Noto Sans Tamil', 'Nirmala UI', Arial, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-gold) !important;
+        }
+        
+        .hero-section {
+            background-image: url('assets/img/safety.jpg');
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 250px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        
+        .safety-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%;
+            background: white;
+        }
+        
+        .safety-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .safety-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .do-icon {
+            color: var(--primary-green);
+        }
+        
+        .dont-icon {
+            color: var(--danger-red);
+        }
+        
+        .warning-icon {
+            color: var(--warning-orange);
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .danger-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .danger-list li:before {
+            content: '✗';
+            color: var(--danger-red);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .safety-alert {
+            background-color: #ffebee;
+            border-left: 5px solid var(--danger-red);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 5px solid var(--warning-orange);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .success-box {
+            background-color: #d1edff;
+            border-left: 5px solid var(--primary-green);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .emergency-contact {
+            background: linear-gradient(135deg, var(--danger-red), #c82333);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .step-by-step {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .step-number {
+            background-color: var(--primary-green);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .interaction-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interaction-table th {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-gold);
+        }
+        
+        .language-selector {
+            width: 140px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .language-selector option {
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+            .language-selector {
+                width: 120px;
+                margin-top: 10px;
+            }
+        }
+        
+        .safety-badge {
+            background-color: var(--gold);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>
+                <span class="tamil-font" id="navbar-brand" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" id="home-link" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html" id="about-link" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="herbs.html" id="herbs-link" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medical_methods.html" id="treatments-link" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="safety.html" id="safety-link" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html" id="contact-link" data-tamil="தொடர்பு" data-english="Contact" data-hindi="संपर्क">தொடர்பு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html" id="register-link" data-tamil="பதிவு" data-english="Register" data-hindi="पंजीकरण">பதிவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="login-link" data-tamil="உள்நுழைவு" data-english="Login" data-hindi="लॉगिन">உள்நுழைவு</a>
+                    </li>
+                    <li class="nav-item">
+                        <select class="form-select language-selector" id="languageSelector">
+                            <option value="tamil" selected>தமிழ்</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिन्दी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4 tamil-font" id="hero-title" data-tamil="பாதுகாப்பு வழிமுறைகள்" data-english="Safety Guidelines" data-hindi="सुरक्षा दिशानिर्देश">பாதுகாப்பு வழிமுறைகள்</h1>
+            <p class="lead mb-4" id="hero-subtitle" data-tamil="நாட்டுமருந்து வைத்தியத்தை பாதுகாப்பாக பயன்படுத்துவதற்கான முழுமையான வழிகாட்டி" data-english="Complete guide to safely using traditional Tamil medicine" data-hindi="पारंपरिक तमिल चिकित्सा का सुरक्षित उपयोग करने के लिए पूर्ण मार्गदर्शिका">நாட்டுமருந்து வைத்தியத்தை பாதுகாப்பாக பயன்படுத்துவதற்கான முழுமையான வழிகாட்டி</p>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="emergency-contact">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h3 class="mb-3" id="emergency-title" data-tamil="மருத்துவ அவசரம்?" data-english="Medical Emergency?" data-hindi="चिकित्सा आपातकाल?"><i class="fas fa-ambulance me-2"></i>மருத்துவ அவசரம்?</h3>
+                        <p class="mb-0" id="emergency-text" data-tamil="கடுமையான அலர்ஜி, சுவாசக்குறைவு, அதிகரித்த இதயத் துடிப்பு, அறிவு கலக்கம் போன்ற அறிகுறிகள் தென்பட்டால் உடனடியாக மருத்துவ உதவி பெறவும்" data-english="If you experience severe allergy, breathing difficulty, increased heart rate, confusion, etc., seek medical help immediately"
+                            data-hindi="यदि आपको गंभीर एलर्जी, सांस लेने में कठिनाई, बढ़ी हुई हृदय गति, भ्रम आदि का अनुभव हो, तो तुरंत चिकित्सा सहायता लें">கடுமையான அலர்ஜி, சுவாசக்குறைவு, அதிகரித்த இதயத் துடிப்பு, அறிவு கலக்கம் போன்ற அறிகுறிகள் தென்பட்டால் உடனடியாக மருத்துவ உதவி பெறவும்</p>
+                    </div>
+                    <div class="col-lg-4 mt-3 mt-lg-0">
+                        <button class="btn btn-light btn-lg w-100" id="emergency-btn" data-tamil="அவசர தொலைபேசி: 108" data-english="Emergency Phone: 108" data-hindi="आपातकालीन फोन: 108">
+                            <i class="fas fa-phone me-2"></i>அவசர தொலைபேசி: 7708145317
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Do's and Don'ts Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="dos-donts-title" data-tamil="செய்ய வேண்டியவை & தவிர்க்க வேண்டியவை" data-english="Do's & Don'ts" data-hindi="क्या करें और क्या न करें">செய்ய வேண்டியவை & தவிர்க்க வேண்டியவை</h2>
+            <p class="text-center mb-5 tamil-font" id="dos-donts-subtitle" data-tamil="நாட்டுமருந்து வைத்தியத்தை பயன்படுத்தும் போது கடைபிடிக்க வேண்டிய பாதுகாப்பு வழிமுறைகள்" data-english="Safety precautions to follow when using traditional Tamil medicine" data-hindi="पारंपरिक तमिल चिकित्सा का उपयोग करते समय सुरक्षा सावधानियाँ">நாட்டுமருந்து வைத்தியத்தை பயன்படுத்தும் போது கடைபிடிக்க வேண்டிய பாதுகாப்பு வழிமுறைகள்</p>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card safety-card h-100">
+                        <div class="card-body text-center">
+                            <div class="safety-icon do-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h4 class="card-title tamil-font text-success" data-tamil="செய்ய வேண்டியவை" data-english="Do's" data-hindi="क्या करें">செய்ய வேண்டியவை</h4>
+                            <ul class="benefits-list tamil-font text-start" id="dos-list">
+                                <li data-tamil="அனுபவம் வாய்ந்த பாரம்பரிய வைத்தியரிடம் மட்டுமே சிகிச்சை பெறவும்" data-english="Get treatment only from experienced traditional practitioners" data-hindi="केवल अनुभवी पारंपरिक चिकित्सकों से उपचार लें">அனுபவம் வாய்ந்த பாரம்பரிய வைத்தியரிடம் மட்டுமே சிகிச்சை பெறவும்</li>
+                                <li data-tamil="மூலிகைகளை பயன்படுத்துவதற்கு முன் அவற்றின் தரம் உறுதி செய்யவும்" data-english="Ensure quality of herbs before using them" data-hindi="उपयोग करने से पहले जड़ी-बूटियों की गुणवत्ता सुनिश्चित करें">மூலிகைகளை பயன்படுத்துவதற்கு முன் அவற்றின் தரம் உறுதி செய்யவும்</li>
+                                <li data-tamil="மருந்துகளை சரியான அளவில் மட்டுமே பயன்படுத்தவும்" data-english="Use medicines only in correct dosage" data-hindi="दवाओं का उपयोग केवल सही खुराक में करें">மருந்துகளை சரியான அளவில் மட்டுமே பயன்படுத்தவும்</li>
+                                <li data-tamil="நவீன மருத்துவ சிகிச்சையுடன் இணைந்து பயன்படுத்தும் போது மருத்துவரிடம் தெரிவிக்கவும்" data-english="Inform your doctor when using alongside modern medical treatment" data-hindi="आधुनिक चिकित्सा उपचार के साथ उपयोग करते समय अपने डॉक्टर को सूचित करें">நவீன மருத்துவ சிகிச்சையுடன் இணைந்து பயன்படுத்தும் போது மருத்துவரிடம் தெரிவிக்கவும்</li>
+                                <li data-tamil="குழந்தைகள், கர்ப்பிணிகள் மற்றும் நோய் எதிர்ப்பு சக்தி குறைந்தவர்கள் கவனமாக பயன்படுத்தவும்" data-english="Use carefully for children, pregnant women and immunocompromised individuals" data-hindi="बच्चों, गर्भवती महिलाओं और प्रतिरक्षाविहीन व्यक्तियों के लिए सावधानी से उपयोग करें">குழந்தைகள், கர்ப்பிணிகள் மற்றும் நோய் எதிர்ப்பு சக்தி குறைந்தவர்கள் கவனமாக பயன்படுத்தவும்</li>
+                                <li data-tamil="மருந்து பயன்படுத்திய后 விளைவுகளை கவனித்து பதிவு செய்யவும்" data-english="Observe and record effects after using medicine" data-hindi="दवा का उपयोग करने के बाद प्रभावों का निरीक्षण और रिकॉर्ड करें">மருந்து பயன்படுத்திய后 விளைவுகளை கவனித்து பதிவு செய்யவும்</li>
+                                <li data-tamil="மூலிகைகளை சரியான முறையில் சேமிக்கவும்" data-english="Store herbs properly" data-hindi="जड़ी-बूटियों को ठीक से स्टोर करें">மூலிகைகளை சரியான முறையில் சேமிக்கவும்</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card safety-card h-100">
+                        <div class="card-body text-center">
+                            <div class="safety-icon dont-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <h4 class="card-title tamil-font text-danger" data-tamil="தவிர்க்க வேண்டியவை" data-english="Don'ts" data-hindi="क्या न करें">தவிர்க்க வேண்டியவை</h4>
+                            <ul class="danger-list tamil-font text-start" id="donts-list">
+                                <li data-tamil="சுயமாக மருந்து தயாரித்தல் அல்லது அறிவியல் பூர்வமற்ற முறைகளை பின்பற்றுதல்" data-english="Self-preparation of medicines or following unscientific methods" data-hindi="दवाओं की स्व-तैयारी या अवैज्ञानिक तरीकों का पालन">சுயமாக மருந்து தயாரித்தல் அல்லது அறிவியல் பூர்வமற்ற முறைகளை பின்பற்றுதல்</li>
+                                <li data-tamil="கடுமையான நோய்களுக்கு நாட்டு மருந்துகளை மட்டுமே நம்பி இருப்பது" data-english="Relying solely on traditional medicines for serious diseases" data-hindi="गंभीर बीमारियों के लिए केवल पारंपरिक दवाओं पर निर्भर रहना">கடுமையான நோய்களுக்கு நாட்டு மருந்துகளை மட்டுமே நம்பி இருப்பது</li>
+                                <li data-tamil="அதிக அளவில் மருந்து உட்கொள்ளுதல்" data-english="Taking excessive dosage of medicine" data-hindi="दवा की अत्यधिक खुराक लेना">அதிக அளவில் மருந்து உட்கொள்ளுதல்</li>
+                                <li data-tamil="தெரியாத மூலிகைகளை பயன்படுத்துதல்" data-english="Using unknown herbs" data-hindi="अज्ञात जड़ी-बूटियों का उपयोग करना">தெரியாத மூலிகைகளை பயன்படுத்துதல்</li>
+                                <li data-tamil="நீண்டகாலமாக அதே மருந்தை தொடர்ந்து பயன்படுத்துதல்" data-english="Using the same medicine continuously for long periods" data-hindi="लंबे समय तक लगातार एक ही दवा का उपयोग करना">நீண்டகாலமாக அதே மருந்தை தொடர்ந்து பயன்படுத்துதல்</li>
+                                <li data-tamil="காலாவதியான மூலிகைகளை பயன்படுத்துதல்" data-english="Using expired herbs" data-hindi="एक्सपायर्ड जड़ी-बूटियों का उपयोग करना">காலாவதியான மூலிகைகளை பயன்படுத்துதல்</li>
+                                <li data-tamil="மருத்துவரின் ஆலோசனை இன்றி பல மருந்துகளை ஒரே நேரத்தில் பயன்படுத்துதல்" data-english="Using multiple medicines simultaneously without doctor's advice" data-hindi="डॉक्टर की सलाह के बिना एक साथ कई दवाओं का उपयोग करना">மருத்துவரின் ஆலோசனை இன்றி பல மருந்துகளை ஒரே நேரத்தில் பயன்படுத்துதல்</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Precautions Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title tamil-font" id="precautions-title" data-tamil="சிறப்பு முன்னெச்சரிக்கைகள்" data-english="Special Precautions" data-hindi="विशेष सावधानियाँ">சிறப்பு முன்னெச்சரிக்கைகள்</h2>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="warning-box">
+                        <h5 class="tamil-font" data-tamil="குழந்தைகள் மற்றும் கர்ப்பிணிகள்" data-english="Children and Pregnant Women" data-hindi="बच्चे और गर्भवती महिलाएं"><i class="fas fa-baby me-2"></i>குழந்தைகள் மற்றும் கர்ப்பிணிகள்</h5>
+                        <p class="tamil-font mb-0" data-tamil="குழந்தைகள் மற்றும் கர்ப்பிணிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது கூடுதல் கவனம் எடுக்க வேண்டும். சில மூலிகைகள் கர்ப்ப காலத்தில் பாதுகாப்பற்றதாக இருக்கலாம்." data-english="Children and pregnant women should take extra care when using herbal medicines. Some herbs may be unsafe during pregnancy."
+                            data-hindi="बच्चों और गर्भवती महिलाओं को हर्बल दवाओं का उपयोग करते समय अतिरिक्त सावधानी बरतनी चाहिए। कुछ जड़ी-बूटियाँ गर्भावस्था के दौरान असुरक्षित हो सकती हैं।">குழந்தைகள் மற்றும் கர்ப்பிணிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது கூடுதல் கவனம் எடுக்க வேண்டும். சில மூலிகைகள் கர்ப்ப காலத்தில் பாதுகாப்பற்றதாக இருக்கலாம்.</p>
+                    </div>
+
+                    <div class="warning-box mt-4">
+                        <h5 class="tamil-font" data-tamil="மருந்து தொடர்புகள்" data-english="Drug Interactions" data-hindi="दवा इंटरैक्शन"><i class="fas fa-pills me-2"></i>மருந்து தொடர்புகள்</h5>
+                        <p class="tamil-font mb-0" data-tamil="நவீன மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது கவனமாக இருக்க வேண்டும். சில மூலிகைகள் மருந்துகளின் விளைவுகளை மாற்றக்கூடும்." data-english="Patients taking modern medicines should be careful when using herbal medicines. Some herbs may alter the effects of drugs."
+                            data-hindi="आधुनिक दवाएं लेने वाले रोगियों को हर्बल दवाओं का उपयोग करते समय सावधान रहना चाहिए। कुछ जड़ी-बूटियाँ दवाओं के प्रभावों को बदल सकती हैं।">நவீன மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது கவனமாக இருக்க வேண்டும். சில மூலிகைகள் மருந்துகளின் விளைவுகளை மாற்றக்கூடும்.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="warning-box">
+                        <h5 class="tamil-font" data-tamil="அலர்ஜி பிரச்சனைகள்" data-english="Allergy Issues" data-hindi="एलर्जी की समस्याएं"><i class="fas fa-allergies me-2"></i>அலர்ஜி பிரச்சனைகள்</h5>
+                        <p class="tamil-font mb-0" data-tamil="அலர்ஜி பிரச்சனைகள் உள்ள நோயாளிகள் புதிய மூலிகைகளை பயன்படுத்தும் போது சிறிய அளவில் தொடங்கி, உடல் எதிர்வினைகளை கவனிக்க வேண்டும்." data-english="Patients with allergy issues should start with small amounts when using new herbs and observe body reactions."
+                            data-hindi="एलर्जी की समस्याओं वाले रोगियों को नई जड़ी-बूटियों का उपयोग करते समय छोटी मात्रा में शुरुआत करनी चाहिए और शरीर की प्रतिक्रियाओं का निरीक्षण करना चाहिए।">அலர்ஜி பிரச்சனைகள் உள்ள நோயாளிகள் புதிய மூலிகைகளை பயன்படுத்தும் போது சிறிய அளவில் தொடங்கி, உடல் எதிர்வினைகளை கவனிக்க வேண்டும்.</p>
+                    </div>
+
+                    <div class="warning-box mt-4">
+                        <h5 class="tamil-font" data-tamil="நாள்பட்ட நோய்கள்" data-english="Chronic Diseases" data-hindi="पुरानी बीमारियाँ"><i class="fas fa-heart me-2"></i>நாள்பட்ட நோய்கள்</h5>
+                        <p class="tamil-font mb-0" data-tamil="இரத்த அழுத்தம், சர்க்கரை நோய், இதய நோய்கள் போன்ற நாள்பட்ட நோய்கள் உள்ள நோயாளிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது அவர்களின் மருத்துவரிடம் கலந்தாலோசிக்க வேண்டும்." data-english="Patients with chronic diseases like blood pressure, diabetes, heart diseases should consult their doctor before using herbal medicines."
+                            data-hindi="रक्तचाप, मधुमेह, हृदय रोग जैसी पुरानी बीमारियों वाले रोगियों को हर्बल दवाओं का उपयोग करने से पहले अपने डॉक्टर से परामर्श करना चाहिए।">இரத்த அழுத்தம், சர்க்கரை நோய், இதய நோய்கள் போன்ற நாள்பட்ட நோய்கள் உள்ள நோயாளிகள் மூலிகை மருந்துகளை பயன்படுத்தும் போது அவர்களின் மருத்துவரிடம் கலந்தாலோசிக்க வேண்டும்.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medicine Interactions Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="interactions-title" data-tamil="மருந்து தொடர்புகள்" data-english="Medicine Interactions" data-hindi="दवा इंटरैक्शन">மருந்து தொடர்புகள்</h2>
+            <p class="text-center mb-5 tamil-font" id="interactions-subtitle" data-tamil="நவீன மருந்துகளுடன் நாட்டுமருந்துகளின் சாத்தியமான தொடர்புகள்" data-english="Potential interactions between traditional and modern medicines" data-hindi="पारंपरिक और आधुनिक दवाओं के बीच संभावित इंटरैक्शन">நவீன மருந்துகளுடன் நாட்டுமருந்துகளின் சாத்தியமான தொடர்புகள்</p>
+
+            <div class="interaction-table">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="tamil-font" data-tamil="நாட்டு மருந்து" data-english="Traditional Medicine" data-hindi="पारंपरिक दवा">நாட்டு மருந்து</th>
+                            <th class="tamil-font" data-tamil="நவீன மருந்து" data-english="Modern Medicine" data-hindi="आधुनिक दवा">நவீன மருந்து</th>
+                            <th class="tamil-font" data-tamil="சாத்தியமான தொடர்பு" data-english="Potential Interaction" data-hindi="संभावित इंटरैक्शन">சாத்தியமான தொடர்பு</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tamil-font" data-tamil="மஞ்சள்" data-english="Turmeric" data-hindi="हल्दी">மஞ்சள்</td>
+                            <td class="tamil-font" data-tamil="இரத்தம் குழையும் மருந்துகள்" data-english="Blood thinners" data-hindi="रक्त पतले करने वाली दवाएं">இரத்தம் குழையும் மருந்துகள்</td>
+                            <td class="tamil-font" data-tamil="இரத்தம் குழையும் தன்மையை அதிகரிக்கும்" data-english="May increase blood thinning" data-hindi="रक्त को पतला करने की क्षमता बढ़ा सकता है">இரத்தம் குழையும் தன்மையை அதிகரிக்கும்</td>
+                        </tr>
+                        <tr>
+                            <td class="tamil-font" data-tamil="இஞ்சி" data-english="Ginger" data-hindi="अदरक">இஞ்சி</td>
+                            <td class="tamil-font" data-tamil="இரத்த அழுத்த மருந்துகள்" data-english="Blood pressure medicines" data-hindi="रक्तचाप की दवाएं">இரத்த அழுத்த மருந்துகள்</td>
+                            <td class="tamil-font" data-tamil="இரத்த அழுத்தத்தை அதிகமாக குறைக்கும்" data-english="May excessively lower blood pressure" data-hindi="रक्तचाप को अत्यधिक कम कर सकता है">இரத்த அழுத்தத்தை அதிகமாக குறைக்கும்</td>
+                        </tr>
+                        <tr>
+                            <td class="tamil-font" data-tamil="வேம்பு" data-english="Neem" data-hindi="नीम">வேம்பு</td>
+                            <td class="tamil-font" data-tamil="சர்க்கரை மருந்துகள்" data-english="Diabetes medicines" data-hindi="मधुमेह की दवाएं">சர்க்கரை மருந்துகள்</td>
+                            <td class="tamil-font" data-tamil="இரத்த சர்க்கரை அளவை அதிகமாக குறைக்கும்" data-english="May excessively lower blood sugar" data-hindi="रक्त शर्करा को अत्यधिक कम कर सकता है">இரத்த சர்க்கரை அளவை அதிகமாக குறைக்கும்</td>
+                        </tr>
+                        <tr>
+                            <td class="tamil-font" data-tamil="துளசி" data-english="Tulsi" data-hindi="तुलसी">துளசி</td>
+                            <td class="tamil-font" data-tamil="இரத்தம் குழையும் மருந்துகள்" data-english="Blood thinners" data-hindi="रक्त पतले करने वाली दवाएं">இரத்தம் குழையும் மருந்துகள்</td>
+                            <td class="tamil-font" data-tamil="இரத்தம் குழையும் தன்மையை அதிகரிக்கும்" data-english="May increase blood thinning" data-hindi="रक्त को पतला करने की क्षमता बढ़ा सकता है">இரத்தம் குழையும் தன்மையை அதிகரிக்கும்</td>
+                        </tr>
+                        <tr>
+                            <td class="tamil-font" data-tamil="நெல்லி" data-english="Amla" data-hindi="आंवला">நெல்லி</td>
+                            <td class="tamil-font" data-tamil="கெமோதெரபி மருந்துகள்" data-english="Chemotherapy medicines" data-hindi="कीमोथेरेपी दवाएं">கெமோதெரபி மருந்துகள்</td>
+                            <td class="tamil-font" data-tamil="மருந்துகளின் விளைவுகளை மாற்றக்கூடும்" data-english="May alter effects of medicines" data-hindi="दवाओं के प्रभावों को बदल सकता है">மருந்துகளின் விளைவுகளை மாற்றக்கூடும்</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="safety-alert mt-4">
+                <h5 class="tamil-font" data-tamil="முக்கியமான எச்சரிக்கை" data-english="Important Warning" data-hindi="महत्वपूर्ण चेतावनी"><i class="fas fa-exclamation-triangle me-2"></i>முக்கியமான எச்சரிக்கை</h5>
+                <p class="tamil-font mb-0" data-tamil="மேலே உள்ள தொடர்புகள் சாத்தியமானவை மட்டுமே. நவீன மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள் எந்தவொரு நாட்டு மருந்தையும் பயன்படுத்துவதற்கு முன் அவர்களின் மருத்துவரிடம் கலந்தாலோசிக்க வேண்டும்." data-english="The above interactions are only potential. Patients taking modern medicines should consult their doctor before using any traditional medicine."
+                    data-hindi="उपरोक्त इंटरैक्शन केवल संभावित हैं। आधुनिक दवाएं लेने वाले रोगियों को कोई भी पारंपरिक दवा उपयोग करने से पहले अपने डॉक्टर से परामर्श करना चाहिए।">மேலே உள்ள தொடர்புகள் சாத்தியமானவை மட்டுமே. நவீன மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள் எந்தவொரு நாட்டு மருந்தையும் பயன்படுத்துவதற்கு முன் அவர்களின் மருத்துவரிடம் கலந்தாலோசிக்க வேண்டும்.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storage and Quality Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title tamil-font" id="storage-title" data-tamil="மூலிகைகளை சேமித்தல் மற்றும் தரம் உறுதி செய்தல்" data-english="Herb Storage and Quality Assurance" data-hindi="जड़ी बूटी भंडारण और गुणवत्ता आश्वासन">மூலிகைகளை சேமித்தல் மற்றும் தரம் உறுதி செய்தல்</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card safety-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font text-success" data-tamil="சரியான சேமிப்பு முறைகள்" data-english="Proper Storage Methods" data-hindi="उचित भंडारण विधियाँ"><i class="fas fa-check-circle me-2"></i>சரியான சேமிப்பு முறைகள்</h5>
+                            <ul class="benefits-list tamil-font" id="storage-dos">
+                                <li data-tamil="மூலிகைகளை நிழலில் உலர்த்தி சேமிக்கவும்" data-english="Dry herbs in shade and store" data-hindi="जड़ी-बूटियों को छाया में सुखाकर स्टोर करें">மூலிகைகளை நிழலில் உலர்த்தி சேமிக்கவும்</li>
+                                <li data-tamil="காற்று புகாத கொள்கலன்களில் சேமிக்கவும்" data-english="Store in airtight containers" data-hindi="एयरटाइट कंटेनरों में स्टोर करें">காற்று புகாத கொள்கலன்களில் சேமிக்கவும்</li>
+                                <li data-tamil="வெளிர் நிற கண்ணாடி ஜாடிகளை பயன்படுத்தவும்" data-english="Use light colored glass jars" data-hindi="हल्के रंग के ग्लास जार का उपयोग करें">வெளிர் நிற கண்ணாடி ஜாடிகளை பயன்படுத்தவும்</li>
+                                <li data-tamil="ஈரப்பதம் இல்லாத குளிர்ந்த இடத்தில் சேமிக்கவும்" data-english="Store in a cool, dry place" data-hindi="एक ठंडी, सूखी जगह में स्टोर करें">ஈரப்பதம் இல்லாத குளிர்ந்த இடத்தில் சேமிக்கவும்</li>
+                                <li data-tamil="மூலிகை தூள்களை 6 மாதங்களுக்குள் பயன்படுத்தவும்" data-english="Use herb powders within 6 months" data-hindi="जड़ी बूटी पाउडर 6 महीने के भीतर उपयोग करें">மூலிகை தூள்களை 6 மாதங்களுக்குள் பயன்படுத்தவும்</li>
+                                <li data-tamil="வேர்கள் மற்றும் பட்டைகளை 1 வருடத்திற்குள் பயன்படுத்தவும்" data-english="Use roots and barks within 1 year" data-hindi="जड़ों और छाल को 1 वर्ष के भीतर उपयोग करें">வேர்கள் மற்றும் பட்டைகளை 1 வருடத்திற்குள் பயன்படுத்தவும்</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card safety-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font text-danger" data-tamil="தவறான சேமிப்பு முறைகள்" data-english="Wrong Storage Methods" data-hindi="गलत भंडारण विधियाँ"><i class="fas fa-times-circle me-2"></i>தவறான சேமிப்பு முறைகள்</h5>
+                            <ul class="danger-list tamil-font" id="storage-donts">
+                                <li data-tamil="நேரடியாக சூரிய ஒளியில் சேமித்தல்" data-english="Storing in direct sunlight" data-hindi="सीधी धूप में संग्रहित करना">நேரடியாக சூரிய ஒளியில் சேமித்தல்</li>
+                                <li data-tamil="பிளாஸ்டிக் பைகளில் சேமித்தல்" data-english="Storing in plastic bags" data-hindi="प्लास्टिक बैग में संग्रहित करना">பிளாஸ்டிக் பைகளில் சேமித்தல்</li>
+                                <li data-tamil="ஈரப்பதமான இடங்களில் சேமித்தல்" data-english="Storing in humid places" data-hindi="नम स्थानों में संग्रहित करना">ஈரப்பதமான இடங்களில் சேமித்தல்</li>
+                                <li data-tamil="காலாவதியான மூலிகைகளை பயன்படுத்துதல்" data-english="Using expired herbs" data-hindi="एक्सपायर्ड जड़ी-बूटियों का उपयोग करना">காலாவதியான மூலிகைகளை பயன்படுத்துதல்</li>
+                                <li data-tamil="பூச்சி தாக்கப்பட்ட மூலிகைகளை பயன்படுத்துதல்" data-english="Using insect-infested herbs" data-hindi="कीट-ग्रस्त जड़ी-बूटियों का उपयोग करना">பூச்சி தாக்கப்பட்ட மூலிகைகளை பயன்படுத்துதல்</li>
+                                <li data-tamil="மணம் மாறிய மூலிகைகளை பயன்படுத்துதல்" data-english="Using herbs with changed smell" data-hindi="बदली हुई गंध वाली जड़ी-बूटियों का उपयोग करना">மணம் மாறிய மூலிகைகளை பயன்படுத்துதல்</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-by-step mt-4">
+                <h5 class="tamil-font" data-tamil="மூலிகைகளின் தரம் சோதனை" data-english="Herb Quality Testing" data-hindi="जड़ी बूटी गुणवत्ता परीक्षण"><i class="fas fa-vial me-2"></i>மூலிகைகளின் தரம் சோதனை</h5>
+                <p class="tamil-font"><span class="step-number">1</span> <span data-tamil="நிறம்: மூலிகைகள் இயற்கையான நிறத்தில் இருக்க வேண்டும்" data-english="Color: Herbs should be in natural color" data-hindi="रंग: जड़ी-बूटियाँ प्राकृतिक रंग में होनी चाहिए">நிறம்: மூலிகைகள் இயற்கையான நிறத்தில் இருக்க வேண்டும்</span></p>
+                <p class="tamil-font"><span class="step-number">2</span> <span data-tamil="மணம்: இயற்கையான மணம் இருக்க வேண்டும், அசிங்கமான மணம் இருக்கக்கூடாது" data-english="Smell: Should have natural smell, no foul odor" data-hindi="गंध: प्राकृतिक गंध होनी चाहिए, कोई दुर्गंध नहीं">மணம்: இயற்கையான மணம் இருக்க வேண்டும், அசிங்கமான மணம் இருக்கக்கூடாது</span></p>
+                <p class="tamil-font"><span class="step-number">3</span> <span data-tamil="கட்டமைப்பு: மூலிகைகள் முற்றிலும் உலர்ந்திருக்க வேண்டும்" data-english="Texture: Herbs should be completely dry" data-hindi="बनावट: जड़ी-बूटियाँ पूरी तरह से सूखी होनी चाहिए">கட்டமைப்பு: மூலிகைகள் முற்றிலும் உலர்ந்திருக்க வேண்டும்</span></p>
+                <p class="tamil-font"><span class="step-number">4</span> <span data-tamil="தூய்மை: பூச்சிகள், தூசி அல்லது பிற மாசுகள் இல்லாததாக இருக்க வேண்டும்" data-english="Purity: Should be free from insects, dust or other contaminants" data-hindi="शुद्धता: कीटों, धूल या अन्य दूषित पदार्थों से मुक्त होना चाहिए">தூய்மை: பூச்சிகள், தூசி அல்லது பிற மாசுகள் இல்லாததாக இருக்க வேண்டும்</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- When to Seek Medical Help Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="medical-help-title" data-tamil="எப்போது மருத்துவ உதவி பெற வேண்டும்" data-english="When to Seek Medical Help" data-hindi="चिकित्सा सहायता कब लेनी चाहिए">எப்போது மருத்துவ உதவி பெற வேண்டும்</h2>
+
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="safety-alert">
+                        <h5 class="tamil-font" data-tamil="உடனடியாக மருத்துவ உதவி பெற வேண்டிய அறிகுறிகள்" data-english="Symptoms Requiring Immediate Medical Help" data-hindi="तत्काल चिकित्सा सहायता की आवश्यकता वाले लक्षण"><i class="fas fa-exclamation-circle me-2"></i>உடனடியாக மருத்துவ உதவி பெற வேண்டிய அறிகுறிகள்</h5>
+                        <ul class="danger-list tamil-font" id="emergency-symptoms">
+                            <li data-tamil="கடுமையான அலர்ஜி எதிர்வினைகள் (சுவாசக்குறைவு, முகம் வீங்குதல்)" data-english="Severe allergic reactions (breathing difficulty, facial swelling)" data-hindi="गंभीर एलर्जी प्रतिक्रियाएं (सांस लेने में कठिनाई, चेहरे की सूजन)">கடுமையான அலர்ஜி எதிர்வினைகள் (சுவாசக்குறைவு, முகம் வீங்குதல்)</li>
+                            <li data-tamil="தொடர்ச்சியான வாந்தி அல்லது வயிற்றுப்போக்கு" data-english="Continuous vomiting or diarrhea" data-hindi="लगातार उल्टी या दस्त">தொடர்ச்சியான வாந்தி அல்லது வயிற்றுப்போக்கு</li>
+                            <li data-tamil="அதிகரித்த இதயத் துடிப்பு அல்லது மார்பு வலி" data-english="Increased heart rate or chest pain" data-hindi="बढ़ी हुई हृदय गति या सीने में दर्द">அதிகரித்த இதயத் துடிப்பு அல்லது மார்பு வலி</li>
+                            <li data-tamil="அறிவு கலக்கம் அல்லது மயக்கம்" data-english="Confusion or fainting" data-hindi="भ्रम या बेहोशी">அறிவு கலக்கம் அல்லது மயக்கம்</li>
+                            <li data-tamil="தோல் மீது கடுமையான எரிச்சல் அல்லது வீக்கம்" data-english="Severe irritation or swelling on skin" data-hindi="त्वचा पर गंभीर जलन या सूजन">தோல் மீது கடுமையான எரிச்சல் அல்லது வீக்கம்</li>
+                            <li data-tamil="கண்பார்வை மங்கல் அல்லது பேச்சுக் குழப்பம்" data-english="Blurred vision or speech confusion" data-hindi="धुंधली दृष्टि या भाषण भ्रम">கண்பார்வை மங்கல் அல்லது பேச்சுக் குழப்பம்</li>
+                            <li data-tamil="மருந்து பயன்படுத்திய后 நிலைமை மோசமடைதல்" data-english="Condition worsening after using medicine" data-hindi="दवा का उपयोग करने के बाद स्थिति बिगड़ना">மருந்து பயன்படுத்திய后 நிலைமை மோசமடைதல்</li>
+                        </ul>
+                    </div>
+
+                    <div class="success-box mt-4">
+                        <h5 class="tamil-font" data-tamil="மருத்துவ ஆலோசனை தேவைப்படும் சூழ்நிலைகள்" data-english="Situations Requiring Medical Consultation" data-hindi="चिकित्सा परामर्श की आवश्यकता वाली स्थितियाँ"><i class="fas fa-stethoscope me-2"></i>மருத்துவ ஆலோசனை தேவைப்படும் சூழ்நிலைகள்</h5>
+                        <ul class="benefits-list tamil-font" id="consultation-situations">
+                            <li data-tamil="நாள்பட்ட நோய்கள் உள்ள நோயாளிகள்" data-english="Patients with chronic diseases" data-hindi="पुरानी बीमारियों वाले रोगी">நாள்பட்ட நோய்கள் உள்ள நோயாளிகள்</li>
+                            <li data-tamil="கர்ப்ப காலம் மற்றும் பிரசவ后的 காலம்" data-english="Pregnancy and postpartum period" data-hindi="गर्भावस्था और प्रसवोत्तर अवधि">கர்ப்ப காலம் மற்றும் பிரசவ后的 காலம்</li>
+                            <li data-tamil="அறுவை சிகிச்சைக்கு முன் மற்றும் பின்" data-english="Before and after surgery" data-hindi="सर्जरी से पहले और बाद में">அறுவை சிகிச்சைக்கு முன் மற்றும் பின்</li>
+                            <li data-tamil="மற்ற மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள்" data-english="Patients taking other medicines" data-hindi="अन्य दवाएं लेने वाले रोगी">மற்ற மருந்துகளை எடுத்துக்கொண்டிருக்கும் நோயாளிகள்</li>
+                            <li data-tamil="நோய் எதிர்ப்பு சக்தி குறைந்த நோயாளிகள்" data-english="Immunocompromised patients" data-hindi="प्रतिरक्षाविहीन रोगी">நோய் எதிர்ப்பு சக்தி குறைந்த நோயாளிகள்</li>
+                            <li data-tamil="5 வயதுக்கு கீழ் குழந்தைகள்" data-english="Children under 5 years" data-hindi="5 वर्ष से कम उम्र के बच्चे">5 வயதுக்கு கீழ் குழந்தைகள்</li>
+                            <li data-tamil="70 வயதுக்கு மேற்பட்ட முதியோர்" data-english="Elderly above 70 years" data-hindi="70 वर्ष से अधिक उम्र के वरिष्ठ नागरिक">70 வயதுக்கு மேற்பட்ட முதியோர்</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integration with Modern Medicine -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center tamil-font" id="integration-title" data-tamil="பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் இணைப்பு" data-english="Integration of Traditional and Modern Medicine" data-hindi="पारंपरिक और आधुनिक चिकित्सा का एकीकरण">பாரம்பரிய மற்றும் நவீன மருத்துவத்தின் இணைப்பு</h2>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card safety-card">
+                        <div class="card-body">
+                            <h5 class="card-title tamil-font text-center" data-tamil="இரண்டு மருத்துவ முறைகளின் சிறந்த இணைப்பு" data-english="Best Integration of Two Medical Systems" data-hindi="दो चिकित्सा प्रणालियों का सर्वोत्तम एकीकरण"><i class="fas fa-handshake me-2"></i>இரண்டு மருத்துவ முறைகளின் சிறந்த இணைப்பு</h5>
+                            <p class="tamil-font" data-tamil="பாரம்பரிய மருத்துவம் மற்றும் நவீன மருத்துவம் இரண்டும் ஒன்றுக்கொன்று முரணானவை அல்ல. இவை இரண்டையும் சரியான முறையில் இணைத்து பயன்படுத்துவதே சிறந்த மருத்துவ முறையாகும்." data-english="Traditional medicine and modern medicine are not contradictory to each other. The best medical approach is to properly integrate and use both."
+                                data-hindi="पारंपरिक चिकित्सा और आधुनिक चिकित्सा एक दूसरे के विरोधी नहीं हैं। सर्वोत्तम चिकित्सा दृष्टिकोण दोनों को ठीक से एकीकृत करना और उपयोग करना है।">பாரம்பரிய மருத்துவம் மற்றும் நவீன மருத்துவம் இரண்டும் ஒன்றுக்கொன்று முரணானவை அல்ல. இவை இரண்டையும் சரியான முறையில் இணைத்து பயன்படுத்துவதே சிறந்த மருத்துவ முறையாகும்.</p>
+
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="safety-badge" data-tamil="பாரம்பரிய மருத்துவத்தின் பங்கு" data-english="Role of Traditional Medicine" data-hindi="पारंपरिक चिकित्सा की भूमिका">பாரம்பரிய மருத்துவத்தின் பங்கு</div>
+                                    <ul class="benefits-list tamil-font" id="traditional-role">
+                                        <li data-tamil="நாள்பட்ட நோய்களின் தடுப்பு" data-english="Prevention of chronic diseases" data-hindi="पुरानी बीमारियों की रोकथाम">நாள்பட்ட நோய்களின் தடுப்பு</li>
+                                        <li data-tamil="உடல் சக்தி மற்றும் நோய் எதிர்ப்பு சக்தி அதிகரிப்பு" data-english="Increasing body strength and immunity" data-hindi="शारीरिक शक्ति और प्रतिरक्षा में वृद्धि">உடல் சக்தி மற்றும் நோய் எதிர்ப்பு சக்தி அதிகரிப்பு</li>
+                                        <li data-tamil="வாழ்க்கை முறை தொடர்பான நோய்கள்" data-english="Lifestyle-related diseases" data-hindi="जीवनशैली से संबंधित बीमारियाँ">வாழ்க்கை முறை தொடர்பான நோய்கள்</li>
+                                        <li data-tamil="மன அழுத்தம் மற்றும் மனநல பிரச்சனைகள்" data-english="Stress and mental health issues" data-hindi="तनाव और मानसिक स्वास्थ्य समस्याएं">மன அழுத்தம் மற்றும் மனநல பிரச்சனைகள்</li>
+                                        <li data-tamil="சிறு நோய்கள் மற்றும் தொற்றுகள்" data-english="Minor illnesses and infections" data-hindi="मामूली बीमारियाँ और संक्रमण">சிறு நோய்கள் மற்றும் தொற்றுகள்</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="safety-badge" data-tamil="நவீன மருத்துவத்தின் பங்கு" data-english="Role of Modern Medicine" data-hindi="आधुनिक चिकित्सा की भूमिका">நவீன மருத்துவத்தின் பங்கு</div>
+                                    <ul class="benefits-list tamil-font" id="modern-role">
+                                        <li data-tamil="கடுமையான நோய்கள் மற்றும் அவசர நில situations" data-english="Serious diseases and emergency situations" data-hindi="गंभीर बीमारियाँ और आपातकालीन स्थितियाँ">கடுமையான நோய்கள் மற்றும் அவசர நில situations</li>
+                                        <li data-tamil="அறுவை சிகிச்சை தேவைப்படும் நிலைகள்" data-english="Conditions requiring surgery" data-hindi="सर्जरी की आवश्यकता वाली स्थितियाँ">அறுவை சிகிச்சை தேவைப்படும் நிலைகள்</li>
+                                        <li data-tamil="நோய் கண்டறிதல் மற்றும் பரிசோதனைகள்" data-english="Disease diagnosis and tests" data-hindi="रोग निदान और परीक्षण">நோய் கண்டறிதல் மற்றும் பரிசோதனைகள்</li>
+                                        <li data-tamil="கடுமையான தொற்று நோய்கள்" data-english="Severe infectious diseases" data-hindi="गंभीर संक्रामक रोग">கடுமையான தொற்று நோய்கள்</li>
+                                        <li data-tamil="மருத்துவ ஆராய்ச்சி மற்றும் முன்னேற்றங்கள்" data-english="Medical research and advancements" data-hindi="चिकित्सा अनुसंधान और प्रगति">மருத்துவ ஆராய்ச்சி மற்றும் முன்னேற்றங்கள்</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="safety-alert mt-4">
+                                <h6 class="tamil-font" data-tamil="முக்கியமான தகவல்" data-english="Important Information" data-hindi="महत्वपूर्ण जानकारी">முக்கியமான தகவல்</h6>
+                                <p class="tamil-font mb-0" data-tamil="எப்போதும் திறந்த மனதுடன் இரண்டு மருத்துவ முறைகளின் நன்மைகளையும் பயன்படுத்திக் கொள்ளுங்கள். பாரம்பரிய மருத்துவம் நவீன மருத்துவத்திற்கு மாற்றாக அல்ல, ஆனால் நிரப்பியாக மட்டுமே பயன்படுத்தப்பட வேண்டும்." data-english="Always use the benefits of both medical systems with an open mind. Traditional medicine should not be used as a substitute for modern medicine, but only as a supplement."
+                                    data-hindi="हमेशा दोनों चिकित्सा प्रणालियों के लाभों का खुले दिमाग से उपयोग करें। पारंपरिक चिकित्सा का उपयोग आधुनिक चिकित्सा के विकल्प के रूप में नहीं, बल्कि केवल पूरक के रूप में किया जाना चाहिए।">எப்போதும் திறந்த மனதுடன் இரண்டு மருத்துவ முறைகளின் நன்மைகளையும் பயன்படுத்திக் கொள்ளுங்கள். பாரம்பரிய மருத்துவம் நவீன மருத்துவத்திற்கு மாற்றாக அல்ல, ஆனால் நிரப்பியாக மட்டுமே பயன்படுத்தப்பட வேண்டும்.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="நாட்டுமருந்து வைத்தியம்" data-english="Traditional Tamil Medicine" data-hindi="पारंपरिक तमिल चिकित्सा">நாட்டுமருந்து வைத்தியம்</h5>
+                    <p class="tamil-font" data-tamil="தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்." data-english="An effort to preserve traditional Tamil medicine. Renewing and sharing knowledge that has continued for centuries."
+                        data-hindi="पारंपरिक तमिल चिकित्सा को संरक्षित करने का प्रयास। सदियों से चले आ रहे ज्ञान को नवीनीकृत और साझा करना।">தமிழர் பாரம்பரிய மருத்துவத்தைப் பாதுகாக்கும் முயற்சி. பல நூற்றாண்டுகளாகத் தொடர்ந்து வரும் அறிவைப் புதுப்பித்தல் மற்றும் பகிர்தல்.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="தொடர்பு கொள்ளவும்" data-english="Contact Us" data-hindi="हमसे संपर्क करें">தொடர்பு கொள்ளவும்</h5>
+                    <div class="footer-links">
+                        <a href="tel:+917708145317"><i class="fas fa-phone me-2"></i> +91 7708145317</a>
+                        <a href="mailto:josephgoldwin98@gmail.com"><i class="fas fa-envelope me-2"></i> josephgoldwin98@gmail.com</a>
+                        <a href="contact.html" data-tamil="சென்னை, தமிழ்நாடு" data-english="Chennai, Tamil Nadu" data-hindi="चेन्नई, तमिलनाडु"><i class="fas fa-map-marker-alt me-2"></i> சென்னை, தமிழ்நாடு</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="tamil-font" data-tamil="விரைவு இணைப்புகள்" data-english="Quick Links" data-hindi="त्वरित लिंक">விரைவு இணைப்புகள்</h5>
+                    <div class="footer-links">
+                        <a href="index.html" data-tamil="முகப்பு" data-english="Home" data-hindi="मुखपृष्ठ">முகப்பு</a>
+                        <a href="about.html" data-tamil="பற்றி" data-english="About" data-hindi="के बारे में">பற்றி</a>
+                        <a href="herbs.html" data-tamil="மூலிகைகள்" data-english="Herbs" data-hindi="जड़ी बूटियाँ">மூலிகைகள்</a>
+                        <a href="remedies.html" data-tamil="மருத்துவ முறைகள்" data-english="Medical Methods" data-hindi="चिकित्सा विधियाँ">மருத்துவ முறைகள்</a>
+                        <a href="safety.html" data-tamil="பாதுகாப்பு" data-english="Safety" data-hindi="सुरक्षा">பாதுகாப்பு</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="tamil-font mb-0" data-tamil="&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." data-english="&copy; 2025 Traditional Tamil Medicine. All rights reserved." data-hindi="&copy; 2025 पारंपरिक तमिल चिकित्सा। सर्वाधिकार सुरक्षित।">&copy; 2025 நாட்டுமருந்து வைத்தியம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="me-3" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" class="me-3" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" class="me-3" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Switcher
+        const languageSelector = document.getElementById('languageSelector');
+        const translatable = document.querySelectorAll('[data-tamil]');
+
+        languageSelector.addEventListener('change', () => {
+            const lang = languageSelector.value;
+            translatable.forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    el.innerText = el.getAttribute(`data-${lang}`);
+                }
+            });
+
+            // Update page title
+            if (lang === 'tamil') {
+                document.title = 'பாதுகாப்பு - நாட்டுமருந்து வைத்தியம்';
+            } else if (lang === 'english') {
+                document.title = 'Safety - Traditional Tamil Medicine';
+            } else if (lang === 'hindi') {
+                document.title = 'सुरक्षा - पारंपरिक तमिल चिकित्सा';
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'var(--dark-green)';
+            } else {
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Emergency button functionality
+        document.querySelector('.emergency-contact .btn').addEventListener('click', function() {
+            if (confirm('Are you experiencing a medical emergency? Please call 108 or go to the nearest hospital immediately!')) {
+                // In a real application, this would call emergency services
+                console.log('Emergency assistance requested');
+            }
+        });
+    </script>
+</body>
+
+</html>
